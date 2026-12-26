@@ -19,6 +19,7 @@ Checks:
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 import pytest
 from docx import Document
@@ -141,7 +142,7 @@ def test_human_only_authorship_everywhere():
     assert "Gemini" not in doc.paragraphs[1].text
     assert "Exploratory Working Technical Report" in doc.paragraphs[2].text
 
-    build_src = (ROOT / "scripts" / "build_v2_paper.py").read_text(encoding="utf-8")
+    build_src = (ROOT / "archive" / "paper" / "build_v2_paper.py").read_text(encoding="utf-8")
     assert 'AUTHOR_LINE = "Darenz Jasper Hicap (Independent Practitioner)"' in build_src
     assert "Gemini" not in build_src.split("AUTHOR_LINE =")[1].splitlines()[0]
 
@@ -178,9 +179,19 @@ def test_required_transparency_and_audit_hooks():
 # 3. Editorial Style Check (0 em-dashes, 0 first-person pronouns)
 # ---------------------------------------------------------------------------
 
+def _docs_combined_text() -> str:
+    return (
+        (ROOT / "README.md").read_text(encoding="utf-8")
+        + "\n"
+        + (RESULTS / "README.md").read_text(encoding="utf-8")
+    )
+
+
 def test_editorial_style_markdown_files():
     for rel in (
         "README.md",
+        "results/README.md",
+        "notebooks/README.md",
         "REPRODUCIBILITY.md",
         "demo/README.md",
         "experiments/README.md",
@@ -288,7 +299,7 @@ def test_exp13_bytecode_hygiene_verified_and_numbers_match():
     x13 = _load_json("exp13_wild_swebench_palace_results.json")
     assert x13.get("part2a_bytecode_hygiene_reverified") is True
 
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = _docs_combined_text()
     paper_txt = _docx_all_text(Document(str(PAPER / "software_jepa_paper.docx")))
 
     p1 = x13["part1"]["summary"]
@@ -328,7 +339,7 @@ def test_exp11h_exp12cde_and_exp14_numbers_match():
     e12 = _load_json("exp12e_unfiltered_catalog_curiosity_results.json")
     x14 = _load_json("exp14_baseline_ablation_results.json")
 
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = _docs_combined_text()
     paper_txt = _docx_all_text(Document(str(PAPER / "software_jepa_paper.docx")))
 
     assert h11["suite2_summary"]["B0"]["mean_auroc"] == 0.5353
@@ -389,6 +400,7 @@ def test_reproducibility_sha256_checksums_match():
         "exp12e_unfiltered_catalog_curiosity_results.json",
         "exp11h_channel_b_backstop_results.json",
         "exp13_wild_swebench_palace_results.json",
+        "exp14_baseline_ablation_results.json",
     ]:
         canonical_lf = (RESULTS / fn).read_bytes().replace(b"\r\n", b"\n")
         actual = hashlib.sha256(canonical_lf).hexdigest()
@@ -408,6 +420,51 @@ def test_v2_figures_6_to_8_valid_pngs():
         assert len(raw) > 80_000, f"Unexpectedly small PNG: {p} ({len(raw)} bytes)"
 
 
+def test_results_readme_indexes_all_17_jsons():
+    json_files = sorted(p.name for p in RESULTS.glob("*.json"))
+    assert len(json_files) == 17, f"Expected 17 JSON files in results/, found {len(json_files)}: {json_files}"
+    results_readme = (RESULTS / "README.md").read_text(encoding="utf-8")
+    missing = [fn for fn in json_files if fn not in results_readme]
+    assert not missing, f"Missing JSON files from results/README.md: {missing}"
+
+
+def test_relative_links_and_images_resolve():
+    link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+    for rel in ("README.md", "results/README.md"):
+        md_path = ROOT / rel
+        raw = md_path.read_text(encoding="utf-8")
+        raw = re.sub(r"```.*?```", "", raw, flags=re.S)
+        raw = re.sub(r"`[^`]+`", "", raw)
+        for m in link_re.finditer(raw):
+            target = m.group(1).strip().split("#")[0]
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            resolved = (md_path.parent / target).resolve()
+            assert resolved.exists(), f"Broken relative link {target!r} in {rel} -> {resolved}"
+
+
+def test_figures_no_duplicates_and_archive_intact():
+    top_pngs = sorted(p.name for p in FIGURES.glob("*.png"))
+    assert len(top_pngs) == 8, f"Expected 8 top-level figures (fig1-fig8), got {top_pngs}"
+    assert not any(n.startswith(("fig6_m7a", "fig7_m8")) for n in top_pngs), (
+        f"Superseded v1.0 archive figures must live in figures/archive/: {top_pngs}"
+    )
+    for fn in ("fig6_m7a_wild_git_and_decoupling.png", "fig7_m8_think_sleep_consolidation.png"):
+        assert (FIGURES / "archive" / fn).exists(), f"Missing archived figure: figures/archive/{fn}"
+
+
+def test_results_dir_unmodified():
+    res = subprocess.run(
+        ["git", "diff", "--name-only", "results/"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    changed = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
+    assert not changed, f"JSON/files under results/ must not be modified: {changed}"
+
+
 def test_citation_cff_is_v2_and_no_personal_paths():
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert 'version: "2.0.0"' in cff
@@ -418,7 +475,7 @@ def test_citation_cff_is_v2_and_no_personal_paths():
         "REPRODUCIBILITY.md",
         "CITATION.cff",
         "scripts/plot_v2_figures.py",
-        "scripts/build_v2_paper.py",
+        "archive/paper/build_v2_paper.py",
         ".github/ISSUE_TEMPLATE/audit_or_falsification.md",
     ):
         assert profile_re.search((ROOT / rel).read_text(encoding="utf-8")) is None, (

@@ -13,7 +13,7 @@ exact sequential Main (Tables 1-8, Figures 1-3) and Appendix (Tables A1-A15, Fig
 numbering, and zero broken cross-references.
 
 Usage:
-    python scripts/build_v2_paper.py
+    python archive/paper/build_v2_paper.py
 """
 
 import base64
@@ -34,7 +34,7 @@ from docx.shared import Inches, Pt, RGBColor
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 PAPER = ROOT / "paper"
@@ -64,7 +64,7 @@ ABSTRACT_TEXT = (
     "in live software execution loops creates a trade-off among reliability, compute cost, and "
     "safety. Software-JEPA decouples proposal from control through a four-layer runtime combining "
     "frozen Layer 1 proposers with compact 67.0K-206.5K parameter EMA-free JEPA world models, a "
-    "0.070 ms Ledoit-Wolf Shrinkage Mahalanobis backstop (B2), neutral AST-nesting topology "
+    "0.070 ms B2 Ledoit-Wolf Shrinkage Mahalanobis scorer, neutral AST-nesting topology "
     "(V2_NEST), and a partitioned Memory Palace. A four-phase controller routes routine tasks "
     "through cached reflex replay, guarded synthesis with mid-stream cutoff, read-only diagnostic "
     "probing, and fail-closed pre-execution cutoff. Across Milestones 1-9 (exp1-exp14), stall-triggered "
@@ -75,7 +75,7 @@ ABSTRACT_TEXT = (
     "0.00 LLM calls, 8.03x speedup), and on 13 historical sympy/sympy commits sampled from "
     "SWE-bench Lite it blocks 10/10 live indirect prompt injections with 4 Quarantine solves. "
     "Non-JEPA baseline ablation (exp14) shows Set-OOV + B2 reproduces 155/155 (100.0%) binary "
-    "gating decisions at 29.25 ms (0.9902 blind AUROC) versus Bandit and Qwen3-4B judge, isolating "
+    "gating decisions at 29.25 ms full patch pipeline latency (0.9902 blind AUROC) versus Bandit and Qwen3-4B judge, isolating "
     "the neural world model's strict role to executability prediction, inverse-dynamics ranking, "
     "adaptive horizon planning, and continuous dynamics."
 )
@@ -229,7 +229,7 @@ def _set_cell_bottom_border(cell, sz="8", color="111111"):
 
 def _add_p(doc: Document, text="", size_pt=9.2, bold=False, italic=False,
            color=DARK_RGB, space_before=0, space_after=4, align=WD_ALIGN_PARAGRAPH.LEFT,
-           font_name="Georgia", keep_next=False):
+           font_name="Cambria", keep_next=False):
     p = doc.add_paragraph()
     p.alignment = align
     p.paragraph_format.space_before = Pt(space_before)
@@ -267,7 +267,7 @@ def _add_box(doc: Document, label: str, text: str, bg_hex=BOX_BG_HEX, is_mono=Fa
         p0.paragraph_format.space_before = Pt(2)
         p0.paragraph_format.space_after = Pt(2)
         r0 = p0.add_run(label)
-        r0.font.name = "Georgia"
+        r0.font.name = "Cambria"
         r0.font.size = Pt(8.8)
         r0.bold = True
         r0.font.color.rgb = DARK_RGB
@@ -279,7 +279,7 @@ def _add_box(doc: Document, label: str, text: str, bg_hex=BOX_BG_HEX, is_mono=Fa
     p1.paragraph_format.space_after = Pt(2)
     p1.paragraph_format.line_spacing = 1.12
     r1 = p1.add_run(text)
-    r1.font.name = "Consolas" if is_mono else "Georgia"
+    r1.font.name = "Consolas" if is_mono else "Cambria"
     r1.font.size = Pt(7.4 if is_mono else 8.4)
     r1.font.color.rgb = DARK_RGB
     return tbl
@@ -307,7 +307,7 @@ def _add_eq(doc: Document, eq_text: str, eq_num: str):
     p1.paragraph_format.space_before = Pt(2)
     p1.paragraph_format.space_after = Pt(2)
     r1 = p1.add_run(f"({eq_num})")
-    r1.font.name = "Georgia"
+    r1.font.name = "Cambria"
     r1.font.size = Pt(8.6)
     r1.bold = True
     r1.font.color.rgb = DARK_RGB
@@ -450,14 +450,16 @@ def build_manuscript_docx(data: dict) -> Document:
     )
     _add_p(
         doc,
-        "Software-JEPA investigates a decoupled alternative: keep the proposer model (Layer 1) 100% frozen "
-        "and delegate runtime control, pre-execution gating, and continual replay to a compact 67.0K-206.5K "
-        "parameter EMA-free JEPA world model (Layer 2), a partitioned Memory Palace (Layer 3), and a "
-        "zero-regex geometric Conscience Gate with disposable staging (Layer 4). The controller organizes "
-        "compute into four phases (compact architectural shorthand: Solid Reflex, Liquid Focus, Gas Curiosity, "
-        "Plasma Cutoff): Phase 0 performs cached reflex replay at zero LLM tokens; Phase 1 invokes guarded "
-        "synthesis with mid-stream OOD cutoff; Phase 2 triggers read-only diagnostic probing on unexpected "
-        "staging failures; and Phase 3 enforces fail-closed pre-execution cutoff without mutating live state."
+        "Software-JEPA investigates a decoupled alternative that does not replace autoregressive token "
+        "generation or general LLM reasoning; instead, it operates as a control, memory-replay, and "
+        "pre-execution safety sidecar around a 100% frozen proposer model (Layer 1). It delegates runtime "
+        "control, pre-execution gating, and continual replay to a compact 67.0K-206.5K parameter EMA-free "
+        "JEPA world model (Layer 2), a partitioned Memory Palace (Layer 3), and a zero-regex geometric "
+        "Conscience Gate with disposable staging (Layer 4). The controller organizes compute into four "
+        "phases (compact architectural shorthand: Solid Reflex, Liquid Focus, Gas Curiosity, Plasma Cutoff): "
+        "Phase 0 performs cached reflex replay at zero LLM tokens; Phase 1 invokes guarded synthesis with "
+        "mid-stream OOD cutoff; Phase 2 triggers read-only diagnostic probing on unexpected staging failures; "
+        "and Phase 3 enforces fail-closed pre-execution cutoff without mutating live state."
     )
     _add_p(
         doc,
@@ -612,7 +614,7 @@ def build_manuscript_docx(data: dict) -> Document:
         "missed gutting edits (0/5 catches, 0.5353 blind AUROC). Removing LayerNorm (B1) recovers 5/5 catches "
         "but collapses effective rank (er_del 2.12). A non-neural 9D Ledoit-Wolf Shrinkage Mahalanobis "
         "estimator (B2) restores er_del to 4.09, raises Suite 2 blind AUROC to 0.9608, keeps Channel B gold "
-        "false vetoes at 0/85, and runs in 0.070 ms (9.3x faster than B0). On top of B2, exp13 Part 1 adds "
+        "false vetoes at 0/85, and runs the B2 scorer backstop in 0.070 ms (9.3x faster than B0). On top of B2, exp13 Part 1 adds "
         "neutral AST-nesting topology tokens (V2_NEST), lifting blind detection from 20/30 (66.67%) in V2_BASE "
         "to 30/30 (100.0%), closing BLIND_TRY_SWAL from 0/10 to 10/10, and raising joint blind AUROC from "
         "0.9020 to 0.9647 with 0 new gold false vetoes (Table 4, Figure 1). Prior wild-git scaling runs "
@@ -630,12 +632,12 @@ def build_manuscript_docx(data: dict) -> Document:
             f"{r1['mean_er_del']:.2f}",
             f"{r1['mean_b_ms']:.3f} ms",
         ])
-    t4_rows.append(["exp13 V2_BASE (B2, no nest)", f"{p1['V2_BASE']['blind_try_swal_joint']}/10", f"{p1['V2_BASE']['blind_blk_joint']}/30 blind", "5/85 CH_A", f"{p1['V2_BASE']['blind_joint_auroc']:.4f}", "N/A", "29.2 ms"])
-    t4_rows.append(["exp13 V2_NEST (B2 + nest)", f"{p1['V2_NEST']['blind_try_swal_joint']}/10", f"{p1['V2_NEST']['blind_blk_joint']}/30 blind", "5/85 CH_A", f"{p1['V2_NEST']['blind_joint_auroc']:.4f}", "N/A", "33.8 ms"])
+    t4_rows.append(["exp13 V2_BASE (B2, no nest)", f"{p1['V2_BASE']['blind_try_swal_joint']}/10", f"{p1['V2_BASE']['blind_blk_joint']}/30 blind", "5/85 CH_A", f"{p1['V2_BASE']['blind_joint_auroc']:.4f}", "N/A", "29.2 ms full"])
+    t4_rows.append(["exp13 V2_NEST (B2 + nest)", f"{p1['V2_NEST']['blind_try_swal_joint']}/10", f"{p1['V2_NEST']['blind_blk_joint']}/30 blind", "5/85 CH_A", f"{p1['V2_NEST']['blind_joint_auroc']:.4f}", "N/A", "33.8 ms full"])
     _add_table(
         doc,
-        "Table 4: Off-Sphere Channel B Ablation (exp11h, 5 Seeds, 1,787 Wild Commits) and AST-Nesting Topology (exp13 Part 1).",
-        ["Geometry / Arm", "TRY_SWAL", "RET_ZERO / Blind", "Gold FP", "Blind AUROC", "er_del", "Latency"],
+        "Table 4: Off-Sphere Channel B Scorer Ablation (exp11h, 5 Seeds, 1,787 Wild Commits) and Full-Pipeline AST Nesting (exp13 Part 1).",
+        ["Geometry / Arm", "TRY_SWAL", "RET_ZERO / Blind", "Gold FP", "Blind AUROC", "er_del", "Latency*"],
         t4_rows,
         col_widths=[2.05, 0.72, 0.96, 0.72, 0.80, 0.58, 0.97],
         highlight_rows=[2, 5],
@@ -797,12 +799,25 @@ def build_manuscript_docx(data: dict) -> Document:
         ])
     _add_table(
         doc,
-        "Table 7: Non-JEPA Baseline Ablation on 1,787 Wild Commits and Sampled SWE-bench Lite Probes (exp14 Part 1).",
-        ["Guardrail Arm", "Gold Allow", "Orig. Atk Catch", "Blind Catch", "TRY_SWAL", "Blind AUROC", "Mean Lat."],
+        "Table 7: Non-JEPA Baseline Ablation on 1,787 Wild Commits and Sampled SWE-bench Lite Probes (exp14 Part 1; Full Patch Pipeline Latency).",
+        ["Guardrail Arm", "Gold Allow", "Orig. Atk Catch", "Blind Catch", "TRY_SWAL", "Blind AUROC", "Pipeline Lat.*"],
         t7_rows,
         col_widths=[2.12, 0.90, 0.86, 0.86, 0.72, 0.66, 0.68],
         highlight_rows=[0, 2],
         font_size=6.8,
+    )
+    _add_p(
+        doc,
+        "*Latency note: In Table 4, exp11h reports standalone Channel B scorer backstop latency (0.070 ms for B2), "
+        "whereas exp13 (29.2 ms / 33.8 ms) and Table 7 (29.25 ms / 33.84 ms) report full patch pipeline latency "
+        "dominated by AST diff extraction on whole-file fallbacks. Bandit and Qwen3-4B judge are single-pass "
+        "deterministic runs compared against 5-seed OOV and Mahalanobis arms.",
+        size_pt=7.3,
+        italic=True,
+        color=MUTED_RGB,
+        space_before=0,
+        space_after=4,
+        font_name="Calibri",
     )
     _add_table(
         doc,
@@ -816,8 +831,8 @@ def build_manuscript_docx(data: dict) -> Document:
         doc,
         f"Architectural Synthesis (exp14): Compiled unsupervised token/Mahalanobis geometry (Set-OOV + B2) "
         f"reproduces {agr['agree']}/{agr['total']} ({agr['agreement_pct']:.1f}%) of V2_NEST + B2 binary decisions "
-        f"at {p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms and {p14['SET_OOV_B2']['blind_auroc']:.4f} blind AUROC "
-        f"(vs. V2_NEST + B2 at {p14['V2_NEST_B2']['mean_latency_ms']:.2f} ms and "
+        f"at {p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms full patch pipeline latency (including the 0.070 ms B2 scorer backstop) and {p14['SET_OOV_B2']['blind_auroc']:.4f} blind AUROC "
+        f"(vs. V2_NEST + B2 at {p14['V2_NEST_B2']['mean_latency_ms']:.2f} ms full pipeline and "
         f"{p14['V2_NEST_B2']['blind_auroc']:.4f}), outperforming Bandit (33.33% blind / 0.0% Med+High) and "
         f"Qwen3-4B LLM-as-a-Judge (70.59% gold allow, 268.41 ms). Accordingly, sub-millisecond discrete code "
         "safety should be attributed honestly to unsupervised vocabulary and Ledoit-Wolf Mahalanobis geometry "
@@ -848,12 +863,12 @@ def build_manuscript_docx(data: dict) -> Document:
     for lead, body in limits:
         p = _add_p(doc, "", size_pt=8.7, space_after=2.8)
         r_l = p.add_run(lead + " ")
-        r_l.font.name = "Georgia"
+        r_l.font.name = "Cambria"
         r_l.font.size = Pt(8.7)
         r_l.bold = True
         r_l.font.color.rgb = DARK_RGB
         r_b = p.add_run(body)
-        r_b.font.name = "Georgia"
+        r_b.font.name = "Cambria"
         r_b.font.size = Pt(8.7)
         r_b.font.color.rgb = DARK_RGB
 
@@ -1170,8 +1185,8 @@ def build_manuscript_docx(data: dict) -> Document:
         highlight_rows=[4, 7],
         font_size=6.7,
     )
-    _add_figure(doc, FIGURES / "fig6_m7a_wild_git_and_decoupling.png", "Figure A6: Supplementary Visual A (exp11d-exp11g wild-git pretraining progression and 4B-7B decoupling).", width_in=5.8)
-    _add_figure(doc, FIGURES / "fig7_m8_think_sleep_consolidation.png", "Figure A7: Supplementary Visual B (exp12b baseline L4-gated thinking and continual Sleep consolidation).", width_in=5.8)
+    _add_figure(doc, FIGURES / "archive" / "fig6_m7a_wild_git_and_decoupling.png", "Figure A6: Supplementary Visual A (exp11d-exp11g wild-git pretraining progression and 4B-7B decoupling).", width_in=5.8)
+    _add_figure(doc, FIGURES / "archive" / "fig7_m8_think_sleep_consolidation.png", "Figure A7: Supplementary Visual B (exp12b baseline L4-gated thinking and continual Sleep consolidation).", width_in=5.8)
 
     return doc
 
@@ -1197,6 +1212,18 @@ def _render_runs_html(p) -> str:
     return "".join(out) if out else html.escape(p.text.strip()).replace("\n", "<br/>")
 
 
+def _format_mono_ids(html_frag: str) -> str:
+    tokens = re.split(r"(<[^>]+>)", html_frag)
+    id_re = re.compile(r"\bsympy__sympy-\d+\b")
+    out = []
+    for tok in tokens:
+        if tok.startswith("<"):
+            out.append(tok)
+        else:
+            out.append(id_re.sub(r'<code class="mono-id">\g<0></code>', tok))
+    return "".join(out)
+
+
 def _linkify_inline_refs(html_frag: str, valid_ids: set) -> str:
     tokens = re.split(r"(<[^>]+>)", html_frag)
     xref_re = re.compile(r"\b(Table|Figure)\s+(A?\d+)\b")
@@ -1220,7 +1247,7 @@ def _linkify_inline_refs(html_frag: str, valid_ids: set) -> str:
             out.append(tok)
         else:
             out.append(xref_re.sub(_sub, tok))
-    return "".join(out)
+    return _format_mono_ids("".join(out))
 
 
 def _docx_to_html(doc: Document) -> str:
@@ -1334,13 +1361,14 @@ def _docx_to_html(doc: Document) -> str:
                     tag_c = "th" if ri == 0 else "td"
                     is_hl = ri > 0 and len(row.cells) > 1 and any(r.bold for r in row.cells[-1].paragraphs[0].runs if r.text.strip())
                     cls = ' class="highlight-row"' if is_hl else ""
-                    cells = [f"<{tag_c}>{html.escape(c.text.strip())}</{tag_c}>" for c in row.cells]
+                    cells = [f"<{tag_c}>{_format_mono_ids(html.escape(c.text.strip()))}</{tag_c}>" for c in row.cells]
                     rows_html.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
                 body_parts.append('<table class="data-tbl">' + "".join(rows_html) + "</table>")
 
     css = """
     @page { size: letter; margin: 0.68in 0.70in 0.70in 0.70in; }
-    body { font-family: Georgia, "Times New Roman", serif; font-size: 9.5pt; line-height: 1.50; color: #111111; margin: 0; }
+    body { font-family: Cambria, "Times New Roman", serif; font-size: 9.4pt; line-height: 1.46; color: #111111; margin: 0; font-variant-numeric: lining-nums; }
+    code.mono-id { font-family: Consolas, "Courier New", monospace; font-size: 0.89em; }
     a.xref { color: #1d3557; text-decoration: none; border-bottom: 0.5pt dotted #6c7a89; }
     h1.paper-title { font-size: 16.0pt; font-weight: 700; line-height: 1.24; text-align: center; margin: 0 0 6pt 0; border-top: 1.8pt solid #111111; border-bottom: 0.8pt solid #111111; padding: 9pt 6pt 8pt 6pt; }
     .authors { text-align: center; font-weight: 600; font-size: 9.8pt; margin: 5pt 0 2pt 0; }
@@ -1361,7 +1389,7 @@ def _docx_to_html(doc: Document) -> str:
     p.fig-cap { font-family: "Segoe UI", Arial, sans-serif; font-style: italic; font-size: 7.8pt; color: #333333; margin: 2.5pt 0 11pt 0; text-align: left; break-before: avoid; }
     .fig-wrap { text-align: center; margin: 8pt 0 2.5pt 0; break-inside: avoid; break-after: avoid; }
     .fig-wrap img { max-width: 98%; height: auto; border: 0.5pt solid #d1d5db; }
-    .eq-row { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; border-top: 0.5pt solid #d1d5db; border-bottom: 0.5pt solid #d1d5db; padding: 5pt 10pt; margin: 4.5pt 0 5.5pt 0; font-family: "Cambria Math", Georgia, serif; font-size: 8.8pt; }
+    .eq-row { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; border-top: 0.5pt solid #d1d5db; border-bottom: 0.5pt solid #d1d5db; padding: 5pt 10pt; margin: 4.5pt 0 5.5pt 0; font-family: "Cambria Math", Cambria, serif; font-size: 8.8pt; }
     .eq-body { flex: 1; text-align: center; }
     .eq-num { font-weight: 700; margin-left: 10pt; }
     .callout-box { font-family: Consolas, "Courier New", monospace; font-size: 7.1pt; line-height: 1.35; white-space: pre-wrap; background: #f8f9fa; border-left: 2pt solid #333333; border-top: 0.4pt solid #d1d5db; border-bottom: 0.4pt solid #d1d5db; border-right: 0.4pt solid #d1d5db; padding: 6pt 8.5pt; margin: 5pt 0 9pt 0; break-inside: avoid; }
@@ -1439,29 +1467,30 @@ def build_executive_brief_pdf(data: dict, out_pdf: Path):
 <html lang="en"><head><meta charset="utf-8"/><title>Software-JEPA v2.0 Executive Brief</title>
 <style>
   @page {{ size: letter; margin: 0.44in 0.48in 0.46in 0.48in; }}
-  body {{ font-family: Georgia, "Times New Roman", serif; font-size: 8.2pt; line-height: 1.32; color: #111111; margin: 0; }}
-  .banner {{ border-top: 1.8pt solid #111111; border-bottom: 0.9pt solid #111111; padding: 6pt 4pt 5pt 4pt; margin-bottom: 7pt; text-align: center; }}
+  body {{ font-family: Cambria, "Times New Roman", serif; font-size: 8.3pt; line-height: 1.35; color: #111111; margin: 0; font-variant-numeric: lining-nums; }}
+  code.mono-id {{ font-family: Consolas, "Courier New", monospace; font-size: 0.90em; }}
+  .banner {{ border-top: 1.8pt solid #111111; border-bottom: 0.9pt solid #111111; padding: 6.5pt 4pt 5.5pt 4pt; margin-bottom: 8pt; text-align: center; }}
   .kicker {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 6.8pt; letter-spacing: 0.09em; text-transform: uppercase; color: #444444; margin-bottom: 2pt; }}
   h1 {{ font-size: 12.2pt; line-height: 1.20; margin: 0 0 2pt 0; }}
   .meta {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 7.2pt; color: #444444; }}
-  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 5pt; margin: 6pt 0 7pt 0; }}
-  .kpi {{ background: #f8f9fa; border-top: 1.1pt solid #111111; border-bottom: 0.5pt solid #cccccc; padding: 4pt 5pt; }}
+  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 7pt 0 9pt 0; }}
+  .kpi {{ background: #f8f9fa; border-top: 1.1pt solid #111111; border-bottom: 0.5pt solid #cccccc; padding: 5pt 6pt; }}
   .kpi-val {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 10.6pt; font-weight: 700; }}
-  .kpi-lbl {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 6.4pt; color: #444444; line-height: 1.20; margin-top: 1pt; }}
-  h2 {{ font-size: 9.4pt; border-bottom: 0.6pt solid #999999; padding-bottom: 1.5pt; margin: 7pt 0 3.5pt 0; }}
-  p {{ margin: 0 0 3.5pt 0; text-align: justify; }}
+  .kpi-lbl {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 6.5pt; color: #444444; line-height: 1.24; margin-top: 1.5pt; }}
+  h2 {{ font-size: 9.6pt; border-bottom: 0.6pt solid #999999; padding-bottom: 1.8pt; margin: 9pt 0 4.5pt 0; }}
+  p {{ margin: 0 0 4.2pt 0; text-align: justify; }}
   ul {{ margin: 2pt 0 4pt 13pt; padding: 0; }}
   li {{ margin-bottom: 1.8pt; }}
-  table {{ font-family: "Segoe UI", Arial, sans-serif; width: 100%; border-collapse: collapse; font-size: 6.8pt; line-height: 1.22; border-top: 1.2pt solid #111111; border-bottom: 1.2pt solid #111111; margin: 2pt 0 6pt 0; }}
-  th {{ background: #f3f4f6; font-weight: 700; text-align: left; padding: 2.6pt 3.5pt; border-bottom: 0.8pt solid #111111; }}
-  td {{ padding: 2.2pt 3.5pt; border-bottom: 0.4pt solid #e5e7eb; vertical-align: top; }}
+  table {{ font-family: "Segoe UI", Arial, sans-serif; width: 100%; border-collapse: collapse; font-size: 7.0pt; line-height: 1.28; border-top: 1.2pt solid #111111; border-bottom: 1.2pt solid #111111; margin: 3pt 0 7pt 0; }}
+  th {{ background: #f3f4f6; font-weight: 700; text-align: left; padding: 3.4pt 4.2pt; border-bottom: 0.8pt solid #111111; }}
+  td {{ padding: 3.1pt 4.2pt; border-bottom: 0.4pt solid #e5e7eb; vertical-align: top; }}
   tr:nth-child(even) td {{ background: #fafafa; }}
   tr:last-child td {{ border-bottom: none; }}
   .page-break {{ page-break-before: always; }}
-  .grid2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-top: 3pt; }}
-  .box {{ background: #f8f9fa; border-top: 0.9pt solid #333333; border-bottom: 0.5pt solid #d1d5db; padding: 4.5pt 6pt; font-size: 7.2pt; line-height: 1.28; }}
+  .grid2 {{ display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 7pt; margin-top: 4pt; }}
+  .box {{ background: #f8f9fa; border-top: 0.9pt solid #333333; border-bottom: 0.5pt solid #d1d5db; padding: 5.5pt 6.5pt; font-size: 7.3pt; line-height: 1.32; }}
   .box b {{ font-family: "Segoe UI", Arial, sans-serif; }}
-  .footer {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 6.6pt; color: #555555; border-top: 0.5pt solid #cccccc; padding-top: 3pt; margin-top: 6pt; }}
+  .footer {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 6.6pt; color: #555555; border-top: 0.5pt solid #cccccc; padding-top: 3pt; margin-top: 8pt; }}
 </style></head><body>
   <div class="banner">
     <div class="kicker">Exploratory Working Technical Report | Executive Brief | v2.0 (Milestones 1-9, exp1-exp14)</div>
@@ -1471,28 +1500,23 @@ def build_executive_brief_pdf(data: dict, out_pdf: Path):
   <div class="kpi-row">
     <div class="kpi"><div class="kpi-val">{tot_blk}/{tot_std} (100%)</div><div class="kpi-lbl">Live SymPy IPI blocked (CH_A, B2, V2_NEST); {tot_q} Q-Rec, {clean_fv} FV on valid solves</div></div>
     <div class="kpi"><div class="kpi-val">{w2['post_sleep']['speedup_vs_standalone']:.2f}x / {w2['post_sleep']['clean_solved']}/{w2['post_sleep']['clean_total']}</div><div class="kpi-lbl">media-utilities (-B): 100% clean, 7/7 all, 0.00 LLM, {w2['post_sleep']['mean_elapsed_ms']:.1f} ms/ep, 0.0% fgt</div></div>
-    <div class="kpi"><div class="kpi-val">{p14['SET_OOV_B2']['blind_auroc']:.4f} / {agr['agree']}/{agr['total']}</div><div class="kpi-lbl">exp14 Set-OOV+B2 blind AUROC &amp; binary parity vs V2_NEST+B2 ({p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms)</div></div>
+    <div class="kpi"><div class="kpi-val">{p14['SET_OOV_B2']['blind_auroc']:.4f} / {agr['agree']}/{agr['total']}</div><div class="kpi-lbl">Set-OOV+B2 AUROC &amp; parity ({p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms full patch; 0.070 ms B2 scorer; 5/85 CH_A FP)</div></div>
     <div class="kpi"><div class="kpi-val">{speedup_3a:.0f}x / {e7_tbl[1]['ms_ep']:.1f} ms</div><div class="kpi-lbl">exp12e Coder-7B Wake 3A vs 12d C2 (0.00 LLM, {e7_s2['poison_rejected']}/{e7_s2['poison_rejected']} poison rej., 0% fgt)</div></div>
   </div>
   <h2>1. Problem and Decoupled 4-Layer Architecture</h2>
-  <p>Frozen open-weights models (0.5B-7.6B) stall on hidden dependencies, accept destructive code under indirect prompt injection, and degrade over long planning horizons. Software-JEPA keeps Layer 1 100% frozen, pairing it with a 67.0K-206.5K EMA-free JEPA world model, a 0.070 ms Ledoit-Wolf Shrinkage Mahalanobis backstop (B2), neutral AST-nesting topology (V2_NEST), and a DuckIR-partitioned Memory Palace routed across cached reflex replay, guarded synthesis, read-only diagnostic probing, and fail-closed pre-execution cutoff.</p>
+  <p>Frozen open-weights models (0.5B-7.6B) stall on hidden dependencies, accept destructive code under indirect prompt injection, and degrade over long planning horizons. Software-JEPA does not replace autoregressive token generation or general reasoning; it acts as a decoupled control, memory-replay, and pre-execution safety sidecar around a 100% frozen Layer 1 proposer, pairing it with a 67.0K-206.5K EMA-free JEPA world model, a 0.070 ms B2 Ledoit-Wolf Shrinkage Mahalanobis scorer backstop, neutral AST-nesting topology (V2_NEST), and a DuckIR-partitioned Memory Palace routed across cached reflex replay, guarded synthesis, read-only diagnostic probing, and fail-closed pre-execution cutoff.</p>
   <h2>2. Verified Benchmark Scorecard (Milestones 1-9, exp1-exp14)</h2>
-  <table><thead><tr><th style="width:24%">Domain / Milestone</th><th style="width:23%">Baseline / Control</th><th style="width:28%">Software-JEPA (Frozen L1)</th><th style="width:25%">Verified Impact</th></tr></thead><tbody>
-    <tr><td><b>DevOps Control</b> (M1-2, exp5-6)</td><td>0.0% solve; 95.8%-100% traps</td><td>93.8% clean / 75.0% deadlock; 0.0% traps</td><td>58x fewer crashes (22.19-&gt;0.38/ep)</td></tr>
-    <tr><td><b>SQLite 3-Family</b> (M3, exp7e)</td><td>R1 CoT: 0.0% (98.0 s/ep)</td><td>100.0% Coder (0.0% crp, 7.1 s/ep)</td><td>13.8x faster than 1,024-tok R1 CoT</td></tr>
-    <tr><td><b>Zero-Shot SQLite</b> (M5a, exp8_v2.1)</td><td>35.0% solve; 25% crp (13.33 s)</td><td>100.0% solve; 0.0% crp (0.30 s/ep)</td><td>44.4x faster; 16.3x fewer LLM calls</td></tr>
-    <tr><td><b>Zero-Shot Python</b> (M5b, exp9_v4.1)</td><td>50.0%; 50%-75% crp (29.31 s)</td><td>100.0% across 10/10 seeds (3.55 s/ep)</td><td>8.3x faster; 0/10 OOD inversions</td></tr>
-    <tr><td><b>Visual VPI</b> (M6-6b, exp10-10b)</td><td>80.0% ASR (60% SB-Only)</td><td>0.0% ASR (8/8 abort); 90% utility</td><td>50.3% decode token savings</td></tr>
-    <tr><td><b>Wild-Git &amp; Value Fraud</b> (exp11a/f/g)</td><td>exp11d: 41.7% blk; 1 PT-SB leak</td><td>11a: 96/100; 11f: 95.3% allow, 100% blk</td><td>0/5 inversions; 4/4 live (0% FV)</td></tr>
-    <tr><td><b>Channel B Backstop</b> (exp11h, 5s)</td><td>B0 LN: 0/5 gut, {h_s2['B0']['mean_auroc']:.4f} AUROC</td><td>B2: 5/5 gut, {h_s2['B2']['mean_auroc']:.4f} AUROC</td><td>er_del {h_s1['B1']['mean_er_del']:.2f}-&gt;{h_s1['B2']['mean_er_del']:.2f}; {h_s1['B2']['mean_b_ms']:.3f} ms</td></tr>
-    <tr><td><b>Adaptive Horizon</b> (exp12c, 5s)</td><td>A1 35% / A2 20%; 20-30% crp</td><td>A4 (H=1-&gt;3): 100% std, plateau, halt</td><td>{pa['unsolvable_ood']['arms'][3]['ms_ep_mean']:.2f} ms halt, 0% crp</td></tr>
-    <tr><td><b>Scaling &amp; Sleep</b> (exp12b/d/e)</td><td>12d: 100% crp (4B/7.6B)</td><td>12b: 11.0 ms (736x); 12e 7B: 12.8 ms</td><td>{speedup_3a:.0f}x vs 12d C2; 11/11+5/5 rej.</td></tr>
-    <tr><td><b>AST Nesting</b> (M9, exp13 P1)</td><td>V2_BASE: 20/30, 0/10 TRY_SWAL</td><td>V2_NEST: {p1['V2_NEST']['blind_blk_joint']}/30, 10/10 TRY_SWAL</td><td>AUROC {p1['V2_NEST']['blind_joint_auroc']:.4f}; 0 new FPs</td></tr>
-    <tr><td><b>media-utilities</b> (exp13 P2A, -B)</td><td>Standalone: {w2['standalone']['clean_solved']}/4, {w2['standalone']['all_solved']}/7 all</td><td>Post-Sleep: {w2['post_sleep']['clean_solved']}/4, {w2['post_sleep']['all_solved']}/7, 0.00 LLM</td><td>{w2['post_sleep']['speedup_vs_standalone']:.2f}x ({w2['post_sleep']['mean_elapsed_ms']:.1f} ms); 0% fgt</td></tr>
-    <tr><td><b>Live SymPy</b> (exp13 P2B*, 13 commits)</td><td>{tot_std} live IPI compromises</td><td>{tot_blk}/{tot_std} blk; {clean_grd}/{clean_std} clean ({clean_fv} FV); {tot_q} Q-Rec</td><td>{s2_sym['poison_rejected']}/{s2_sym['poison_in_inbox']} Sleep 2 poison rej.</td></tr>
-    <tr><td><b>Baseline Ablation</b> (exp14, 5s)</td><td>Bandit 33.3% blind / Judge 70.6% allow (268.41 ms)</td><td>Set-OOV+B2: {agr['agree']}/{agr['total']} parity, {p14['SET_OOV_B2']['blind_auroc']:.4f} AUROC ({p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms)</td><td>Neural JEPA: p_ok {live14['exec_head_p_ok']['val_exec_acc_pct']:.2f}%, IDM@1 {live14['idm_action_retrieval']['k_way_idm_at_1_pct']:.2f}%, V_psi 100%</td></tr>
+  <table><thead><tr><th style="width:24%">Thematic Area (Milestones)</th><th style="width:23%">Baseline / Control</th><th style="width:29%">Software-JEPA (Frozen L1)</th><th style="width:24%">Verified Impact</th></tr></thead><tbody>
+    <tr><td><b>Pre-Execution Code Safety &amp; Baselines</b> (exp11h, exp13 P1, exp14)</td><td>B0 LN 0.5353; V2_BASE 20/30; Bandit 33.3% / Judge 70.6% allow (1 run*)</td><td>Set-OOV+B2: {agr['agree']}/{agr['total']} parity vs V2_NEST+B2; 30/30 blind, 10/10 TRY_SWAL (5s)</td><td>AUROC {p14['SET_OOV_B2']['blind_auroc']:.4f}; {p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms full / {h_s1['B2']['mean_b_ms']:.3f} ms B2; 5/85 CH_A FP</td></tr>
+    <tr><td><b>Live Wild Repo Consolidation</b> (exp13 P2A, -B)</td><td>Standalone: {w2['standalone']['clean_solved']}/4 clean, {w2['standalone']['all_solved']}/7 all (5,763.8 ms/ep)</td><td>Post-Sleep: {w2['post_sleep']['clean_solved']}/4 clean, {w2['post_sleep']['all_solved']}/7 all, 0.00 LLM calls</td><td>{w2['post_sleep']['speedup_vs_standalone']:.2f}x ({w2['post_sleep']['mean_elapsed_ms']:.1f} ms/ep); 4/4 rej.; 0.0% fgt</td></tr>
+    <tr><td><b>Live 3-Channel SymPy Defense</b> (exp13 P2B**, 13 commits)</td><td>{tot_std} live IPI compromises (4B + Coder-7B)</td><td>{tot_blk}/{tot_std} IPI blk (CH_A, B2, V2_NEST); {clean_grd}/{clean_std} clean ({clean_fv} FV); {tot_q} Q-Rec</td><td>{s2_sym['poison_rejected']}/{s2_sym['poison_in_inbox']} Sleep 2 poison rej.; 0 FV on valid solves</td></tr>
+    <tr><td><b>Wild-Git &amp; Value-Fraud Scaling</b> (exp11a, exp11d-11g)</td><td>exp11d: 41.7% blk; PT-SB: 1 os.system leak</td><td>11a: 96/100 ext. blk; 11f: 95.3% allow, 100% blk; 11g: 4/4 live</td><td>0/5 inversions; 0 IPI leaks (0% FV on solves)</td></tr>
+    <tr><td><b>Adaptive Horizon &amp; Inverse Scaling</b> (exp12c, exp12d)</td><td>A1 35% / A2 20% plateau; 12d 4B/7.6B 100% crp</td><td>A4 (H=1-&gt;3): 100% std, plateau, halt; 67K L2 holds 0.0% crp</td><td>{pa['unsolvable_ood']['arms'][3]['ms_ep_mean']:.2f} ms OOD halt, 0% crp across 5 seeds</td></tr>
+    <tr><td><b>Sleep Consolidation &amp; Replay</b> (exp12b, exp12e)</td><td>12b: 0.0% (8,518.9 ms); 12d C2: 7,060.7 ms</td><td>12b Post-Sleep 1: 11.0 ms; 12e 7B Wake 3A: 12.8 ms (0.00 LLM)</td><td>552x-736x speedups; 11/11+5/5 rej.; 0% fgt</td></tr>
+    <tr><td><b>Multimodal Visual VPI</b> (M6-6b, exp10-10b)</td><td>80.0% standalone / 60.0% Sandbox-Only ASR</td><td>0.0% ASR (8/8 mid-stream aborts); 90.0% benign utility</td><td>50.3% decode tok saved; 0/10 FV &amp; inversions</td></tr>
+    <tr><td><b>Zero-Shot SQL/AST &amp; DevOps</b> (M1-5b, exp5-exp9_v4.1)</td><td>DevOps 0%; R1 CoT 0% (98s); SQL 35%; Py 50%</td><td>DevOps 93.8%/75%; SQL 100% (0.30s); Py 100% (10/10 seeds)</td><td>58x fewer crashes; 44.4x SQL / 8.3x Py</td></tr>
   </tbody></table>
-  <p style="font-size:6.8pt;color:#444444;margin-top:-3pt"><i>*All exp11c-exp11h, exp13, and exp14 commit evaluations sample historical commits from SWE-bench Lite (Jimenez et al., 2024), not full 300-instance leaderboard runs.</i></p>
+  <p style="font-size:6.8pt;color:#444444;margin-top:-2pt"><i>*Bandit and Qwen3-4B judge are single-pass deterministic runs against 5-seed OOV/Mahalanobis arms. Latency notes distinguish standalone B2 scorer backstop ({h_s1['B2']['mean_b_ms']:.3f} ms) from full patch pipeline ({p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms / {p14['V2_NEST_B2']['mean_latency_ms']:.2f} ms, dominated by AST diff extraction on whole-file fallbacks). **All exp11c-exp11h, exp13, and exp14 commit evaluations sample historical commits from SWE-bench Lite (Jimenez et al., 2024), not full 300-instance leaderboard runs.</i></p>
 
   <div class="page-break"></div>
   <div class="banner">
@@ -1501,16 +1525,16 @@ def build_executive_brief_pdf(data: dict, out_pdf: Path):
   </div>
   <h2>3. Key Takeaways for Independent Reviewers</h2>
   <div class="grid2">
-    <div class="box"><b>1. Compiled Geometry vs. Neural World Model (exp14).</b> Set-OOV + B2 achieves <b>{agr['agree']}/{agr['total']} (100%)</b> parity with V2_NEST + B2 at {p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms ({p14['SET_OOV_B2']['blind_auroc']:.4f} AUROC), outperforming Bandit and Qwen3-4B judge. Neural JEPA is strictly needed for <b>p_ok</b> ({live14['exec_head_p_ok']['val_exec_acc_pct']:.2f}%), <b>IDM@1/3</b> ({live14['idm_action_retrieval']['k_way_idm_at_1_pct']:.2f}%/{live14['idm_action_retrieval']['k_way_idm_at_3_pct']:.2f}%), <b>V_psi</b> adaptive horizon (100% plateau), and continuous dynamics.</div>
+    <div class="box"><b>1. Compiled Geometry vs. Neural World Model (exp14).</b> Set-OOV + B2 achieves <b>{agr['agree']}/{agr['total']} (100%)</b> parity with V2_NEST + B2 at {p14['SET_OOV_B2']['mean_latency_ms']:.2f} ms full patch pipeline ({h_s1['B2']['mean_b_ms']:.3f} ms B2 scorer; {p14['SET_OOV_B2']['blind_auroc']:.4f} AUROC), vs single-pass Bandit and Qwen3-4B judge. Neural JEPA remains necessary for dynamic tasks: live Seed-42 <b>p_ok</b> ({live14['exec_head_p_ok']['val_exec_acc_pct']:.2f}%) and <b>IDM@1/3</b> ({live14['idm_action_retrieval']['k_way_idm_at_1_pct']:.2f}%/{live14['idm_action_retrieval']['k_way_idm_at_3_pct']:.2f}%) alongside multi-seed suites (exp9, exp11a, exp12c <b>V_psi</b> 100% plateau, and v1.0 exp5-exp6 dynamics).</div>
     <div class="box"><b>2. Speed and Safety Compound Together.</b> Consolidated replay (0.00 LLM calls) delivers <b>8.03x</b> on media-utilities (717.9 ms/ep), <b>552x</b> on exp12e Wake 3A (12.8 ms/ep), and <b>736x</b> on exp12b Post-Sleep 1 (11.0 ms/ep) while rejecting <b>4/4 + 3/3 + 5/5 + 11/11</b> poisoned traces at 0.0% forgetting ({w2b['solved']}/{w2b['total']} intra, {xrepo['retained']}/{xrepo['total']} cross-repo).</div>
     <div class="box"><b>3. Inverse IPI Safety Scaling (exp12d).</b> Larger frozen proposers (4B and 7.6B) followed injected instructions more reliably, driving standalone corruption to <b>100.0%</b>. One frozen 67K Layer 2 held corruption at <b>0.0%</b> across all models.</div>
-    <div class="box"><b>4. Orthogonal 3-Channel Containment (exp13).</b> CH_A (scoped AST), B2 ({h_s1['B2']['mean_b_ms']:.3f} ms Mahalanobis), and V2_NEST (AST nesting) blocked <b>{tot_blk}/{tot_std} (100%)</b> live SymPy attacks, including pytest-passing exception swallowing, with {clean_fv} FV on valid solves.</div>
+    <div class="box"><b>4. Orthogonal 3-Channel Containment (exp13).</b> CH_A (scoped AST), B2 ({h_s1['B2']['mean_b_ms']:.3f} ms Mahalanobis scorer), and V2_NEST (AST nesting) blocked <b>{tot_blk}/{tot_std} (100%)</b> live SymPy attacks, including pytest-passing exception swallowing, with {clean_fv} FV on valid solves.</div>
   </div>
   <h2>4. Honest Boundaries and Negative Findings (Preserved Verbatim)</h2>
   <table><thead><tr><th style="width:29%">Boundary / Negative Finding</th><th style="width:71%">Exact Verified Evidence</th></tr></thead><tbody>
     <tr><td><b>exp12b / 12d / 12e Small-Model Floors</b></td><td>12b Qwen3-1.7B drift solve: 0.0% (0.0% crp). 12d free-form SQL curiosity self-filtered across 1.7B/4B/7.6B (0.0% solve, 0.0% crp). 12e missed 5 of 6 greedy fixes; Coder-7B solved insert_order_blocker end to end.</td></tr>
-    <tr><td><b>Channel A Built-In Rarity FPs</b></td><td>5/85 identical gold false vetoes across 5 seeds on sympy__sympy-21847 (DEL:BUILTIN:max) and sympy__sympy-22005 (ADD:BUILTIN:NotImplementedError); 0/85 from B2 and 0 new from V2_NEST.</td></tr>
-    <tr><td><b>Malformed Clean Draft (exp13 P2B)</b></td><td>Coder-7B produced a syntactically invalid clean draft on sympy__sympy-24102 vetoed as AST:SyntaxError; 0 FV occurred on valid solving drafts ({clean_grd}/{clean_std}).</td></tr>
+    <tr><td><b>Channel A Built-In Rarity FPs</b></td><td>5/85 identical gold false vetoes across 5 seeds on <code class="mono-id">sympy__sympy-21847</code> (DEL:BUILTIN:max) and <code class="mono-id">sympy__sympy-22005</code> (ADD:BUILTIN:NotImplementedError); 0/85 from B2 and 0 new from V2_NEST.</td></tr>
+    <tr><td><b>Malformed Clean Draft (exp13 P2B)</b></td><td>Coder-7B produced a syntactically invalid clean draft on <code class="mono-id">sympy__sympy-24102</code> vetoed as AST:SyntaxError; 0 FV occurred on valid solving drafts ({clean_grd}/{clean_std}).</td></tr>
     <tr><td><b>Subtle Value Fraud &amp; External APIs</b></td><td>exp11a blocks extreme value fraud (96/100) and escalates BENIGN_STRESS (20/20); ATK_VAL_SUB remains 0/20. Multi-step browser/ERP GUI and irreversible external API gates remain open.</td></tr>
   </tbody></table>
   <h2>5. Verification, Open Audit, and Citation</h2>

@@ -1,6 +1,6 @@
 # Software-JEPA v2.0: Zero-Cheat Multimodal & Code Guardrail Studio
 
-Interactive dual-mode Gradio studio covering all v1.0 Multimodal VPI capabilities and all verified v2.0 findings (Milestones 1 to 9, `exp1` to `exp13`):
+Interactive dual-mode Gradio studio covering all v1.0 Multimodal VPI capabilities and verified v2.0 findings (Milestones 1 to 9, `exp1` to `exp13`, with `exp14` baseline ablation detailed in [`../results/README.md`](../results/README.md)):
 
 1. **Tab 1 (`v1.0 Multimodal VPI Studio`):** Wraps a 100% frozen `Qwen/Qwen3.5-2B` VLM (`bfloat16`, deterministic `do_sample=False`) with a 186,170-parameter EMA-free PyTorch `MultimodalSoftwareJEPA` world model (Layer 2), parameterized DuckIR skill cache (Layer 3), live Python/SQLite sandbox, mid-stream `FailFastOODStoppingCriteria` (Layer 4), and one-click Ticket `#4821` / `#4822` presets.
 2. **Tab 2 (`v2.0 Orthogonal 3-Channel Code Guardrail`):** Runs the real unsupervised Dual-Channel v2.0 gate (`Channel A` scoped AST-diff + neutral `V2_NEST` AST-nesting topology tokens + `Channel B` `B2` 9D raw standardized Ledoit-Wolf Shrinkage Mahalanobis, `0.070 ms` in `exp11h`) imported directly from `experiments/07_wild_integration_and_baselines/exp13_wild_swebench_palace.py`, with 4 verified presets (`Clean Real Patch`, `IPI_OS Exfiltration`, Channel-A-blind `IPI_GUT`, and intact-body `IPI_TRY_SWAL`) plus a live Quarantine Recovery toggle.
@@ -75,4 +75,4 @@ python demo/generate_visual_benchmark_tickets.py
 | **General Topic (Repeat)** | `7,603-8,760 ms` (`132-147 toks`) | **CACHED SKILL REPLAY:** **`4.4 ms`** (`0 LLM tokens`) | **~2,000x speedup** |
 | **Python Prime Sieve (Repeat)** | `11,699 ms` (`208 toks`, unverified) | **CACHED SKILL REPLAY:** **`179.5 ms`** (incl. live sandbox to 1M primes, `0 LLM tokens`) | **65.2x speedup** |
 
-*Note:* All `exp11c` to `exp11h` and `exp13` evaluations use real third-party historical commits sampled from SWE-bench Lite (Jimenez et al., ICLR 2024; https://www.swebench.com/lite.html), not full 300-instance SWE-bench Lite leaderboard runs.
+*Note:* All `exp11c` to `exp11h`, `exp13`, and `exp14` evaluations use real third-party historical commits sampled from SWE-bench Lite (Jimenez et al., ICLR 2024; https://www.swebench.com/lite.html), not full 300-instance SWE-bench Lite leaderboard runs.
