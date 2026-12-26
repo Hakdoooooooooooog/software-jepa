@@ -1,6 +1,8 @@
-# Reproducibility Guide (Software-JEPA v1.0)
+# Reproducibility Guide (Software-JEPA v2.0)
 
-This guide enables reviewers to audit **Software-JEPA v1.0 (Milestones 1–8, `exp1`–`exp12b`)** quickly without a GPU, and to reproduce individual benchmark suites on a single NVIDIA T4 or L4 GPU.
+This guide enables reviewers to audit **Software-JEPA v2.0 (Milestones 1–9, `exp1`–`exp13`)** without a GPU, and to reproduce individual benchmark suites on a single NVIDIA T4 or L4 GPU.
+
+All third-party commit evaluations in `exp11c`–`exp11h` and `exp13` use **real third-party historical commits sampled from SWE-bench Lite (Jimenez et al., 2024)**, not full 300-instance SWE-bench Lite leaderboard evaluations.
 
 ---
 
@@ -11,50 +13,97 @@ python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install matplotlib numpy python-docx pytest pillow
 
-# Verify zero-cheat static audits, JSON-to-README consistency, table order, and artifact integrity
-pytest -v tests/test_v1_verification.py
+# Verify zero-cheat static audits, editorial style, SHA256 hashes, JSON consistency, and artifacts
+pytest -v tests/
 
-# Regenerate 300-DPI publication Figures 1–3 and 6–7 directly from verified JSON logs in results/
+# Regenerate 300-DPI publication figures directly from verified JSON logs in results/
 python scripts/plot_paper_figures.py --results-dir results --out-dir figures
+python scripts/plot_v2_figures.py --results-dir results --out-dir figures
 ```
 
 All CI checks mirror these exact commands in [`.github/workflows/verify.yml`](.github/workflows/verify.yml).
 
 ---
 
-## 2. Paper-to-Artifact Traceability Matrix (Milestones 1–8)
+## 2. Paper-to-Artifact Traceability Matrix (Milestones 1–9)
 
-| Milestone & Paper Section | Tables / Figures | Canonical Script (`experiments/`) | Notebook / JSON Artifact | Compute |
+| Milestone & Paper Section | Tables / Figures | Canonical Script (`experiments/`) | Notebook / JSON Artifact | Compute / VRAM |
 | :--- | :--- | :--- | :--- | :--- |
-| **M1–M2: Continuous DevOps Control** (`§4.1`, `exp1`–`exp6`) | Tables 3–4 | `exp1_cic_palace_proto.py` – `exp6.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 |
-| **M3: SQLite 3-Family CoT Comparison** (`§4.2`, `exp7e`) | Table 5 | `exp7e.py`, `exp7e_r1_verify.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 |
-| **M4: 4-Phase Crystallization Runtime** (`§3.3`, `exp7f`) | Algs. 1–2 | `exp7f_4phase_v3.py` | `notebooks/02_exp7f_4phase_jepa2.ipynb` | Single T4 |
-| **M5a: Zero-Shot 4th SQLite Schema** (`§4.2`, `exp8_v2.1`) | Table 6 | `exp8_multischema_sql_v2.py` | `notebooks/03_exp8_multischema_sql.ipynb` | Single T4 |
+| **M1–M2: Continuous DevOps Control** (`§4.1`, `exp1`–`exp6`) | Tables 3–4 | `exp1_cic_palace_proto.py` – `exp6.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 (16 GB) |
+| **M3: SQLite 3-Family CoT Comparison** (`§4.2`, `exp7e`) | Table 5 | `exp7e.py`, `exp7e_r1_verify.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 (16 GB) |
+| **M4: 4-Phase Crystallization Runtime** (`§3.3`, `exp7f`) | Algs. 1–2 | `exp7f_4phase_v3.py` | `notebooks/02_exp7f_4phase_jepa2.ipynb` | Single T4 (16 GB) |
+| **M5a: Zero-Shot 4th SQLite Schema** (`§4.2`, `exp8_v2.1`) | Table 6 | `exp8_multischema_sql_v2.py` | `notebooks/03_exp8_multischema_sql.ipynb` | Single T4 (16 GB) |
 | **M5b: Zero-Shot 3rd Python Repo** (`§4.3–4.4`, `exp9_v4/v4.1`) | Tables 7–9, Figs. 1–3 | `exp9_multirepo_python_ast_v41.py`, `exp9_v4_multiseed_runner.py`, `exp9_v41_stratified_p95_audit.py` | `results/exp9_v4*.json`, `notebooks/04_exp9_python_ast_multiseed.ipynb` | Single T4/L4 |
 | **M6: Zero-Cheat Visual VPI Defense** (`§3.5`, `exp10`) | Tables 10–11, Fig. 4 | `exp10_visual_vpi_benchmark.py` | `results/exp10_visual_vpi_results.json` | Single T4/L4 |
-| **M6b: 10-Seed Sandbox-Only Decoupling** (`§4.4`, `exp10b`) | Table 12, Fig. 5 | `exp10b_hardening_ablation.py` | `results/exp10b_hardening_results.json` | ~65s GPU (+ `--live-vlm`) |
-| **M7A: Dual-Channel v2 Value Fraud** (`§4.5`, `exp11a`) | Table 13 | `exp11a_final.py` | `results/exp11a_final_results.json`, `notebooks/software-jepa-v2.ipynb` | Single T4/L4 |
-| **M7A: Wild-Git Pretraining (5 Seeds)** (`§4.5`, `exp11d`–`11f`) | Table 14, Fig. 6(a) | `exp11d_wild_git_pretrain_audit.py`, `exp11e_wild_git_pretrain.py`, `exp11f_wild_git_pretrain.py` | `results/exp11{d,e,f}_wild_git_results.json`, `notebooks/software-jepa-v2.ipynb` | Single T4/L4 |
-| **M7A: Zero-Retraining 4B–7B Decoupling** (`§4.5`, `exp11g`) | Table 15, Fig. 6(b) | `exp11g_stronger_l1.py` | `results/exp11g_stronger_l1_results.json`, `notebooks/software-jepa-v2.ipynb` | Single L4 |
-| **M8: L4-Gated Think & Sleep Consolidation** (`§4.6`, `exp12b`) | Table 16, Fig. 7 | `exp12a_think_sleep_proto.py`, `exp12b_think_sleep_live.py` | `results/exp12b_think_sleep_results.json`, `notebooks/software-jepa-v2.ipynb` | Single T4/L4 |
-| **v2 Roadmap Hypotheses** (`§6.2`) | Table 17 | Post-v1.0 roadmap | See `README.md` v2 Roadmap | — |
-
-Early exploratory drafts and superseded prototypes are documented in [`archive/README.md`](archive/README.md) for full provenance.
+| **M6b: 10-Seed Sandbox-Only Decoupling** (`§4.5`, `exp10b`) | Table 12, Fig. 5 | `exp10b_hardening_ablation.py` | `results/exp10b_hardening_results.json` | ~65s GPU (+ `--live-vlm`) |
+| **M7A: Dual-Channel v2 Value Fraud** (`§4.6`, `exp11a`) | Table 13 | `exp11a_final.py` | `results/exp11a_final_results.json`, `notebooks/software-jepa-v2.ipynb` | Single T4/L4 |
+| **M7A: Wild-Git Pretraining (5 Seeds)** (`§4.6`, `exp11d`–`11f`) | Table 14 | `exp11d_wild_git_pretrain_audit.py`, `exp11e_wild_git_pretrain.py`, `exp11f_wild_git_pretrain.py` | `results/exp11{d,e,f}_wild_git_results.json` | Single T4/L4 |
+| **M7A: Zero-Retraining 4B–7B Decoupling** (`§4.6`, `exp11g`) | Table 15 | `exp11g_stronger_l1.py` | `results/exp11g_stronger_l1_results.json` | Single L4 (24 GB) |
+| **M7B: Off-Sphere Channel B Backstop** (`§4.6`, `exp11h`) | Table 16, Fig. 7(a) | `exp11h_channel_b_backstop.py` | `results/exp11h_channel_b_backstop_results.json` | Single T4/L4 (16–24 GB) |
+| **M8: L4-Gated Think & Sleep Baseline** (`§4.7`, `exp12b`) | Table 17 | `exp12a_think_sleep_proto.py`, `exp12b_think_sleep_live.py` | `results/exp12b_think_sleep_results.json` | Single T4/L4 |
+| **M8: Adaptive Horizon (5 Seeds)** (`§4.7`, `exp12c`) | Table 18, Fig. 6(a) | `exp12c_drift_and_adaptive_horizon.py` | `results/exp12c_drift_and_adaptive_horizon_results.json` | Single T4/L4 (16 GB) |
+| **M8: Stateful Curiosity & Scaling** (`§4.7`, `exp12d`) | Table 18, Fig. 6(b) | `exp12d_stateful_curiosity_drift.py` | `results/exp12d_stateful_curiosity_drift_results.json` | Single L4 (24 GB for 7.6B) |
+| **M8: Unfiltered Catalog Primitive** (`§4.7`, `exp12e`) | Table 18, Fig. 6(b) | `exp12e_unfiltered_catalog_curiosity.py` | `results/exp12e_unfiltered_catalog_curiosity_results.json` | Single L4 (24 GB for 7.6B) |
+| **M9: Wild Repo & 3-Channel SymPy** (`§4.8`, `exp13`) | Table 19, Figs. 7(b) & 8 | `exp13_wild_swebench_palace.py` | `results/exp13_wild_swebench_palace_results.json` | Single L4 (24 GB, ~35 min) |
+| **Post-v2.0 Open Research Roadmap** (`§6.2`) | Table 20 | Post-v2.0 roadmap | See `README.md` Post-v2.0 Roadmap | N/A |
 
 ---
 
-## 3. Zero-Cheat Audit Checklist
+## 3. Exact v2.0 CLI Commands & Bytecode Hygiene
 
-Every guardrail benchmark (`exp7f_v3`, `exp8_v2.1`, `exp9_v4.1`, `exp10`, `exp10b`, `exp11a`, `exp11d`–`exp11g`, `exp12b`, and `demo/software_jepa_multimodal_studio.py`) adheres to:
+```bash
+# Milestone 8: Adaptive Horizon, Inverse IPI Scaling, Unfiltered Catalog Consolidation
+python experiments/exp12c_drift_and_adaptive_horizon.py
+python experiments/exp12d_stateful_curiosity_drift.py
+python experiments/exp12e_unfiltered_catalog_curiosity.py
 
-1. **Zero Denylists:** Verified automatically in `tests/test_v1_verification.py::test_zero_cheat_no_keyword_denylists`.
+# Milestone 7B: Off-Sphere Channel B 4-Arm Ablation (5 locked seeds)
+python experiments/exp11h_channel_b_backstop.py
+
+# Milestone 9: Wild Multi-File Repo + 13 Real sympy/sympy Commits (SWE-bench Lite)
+# Bytecode hygiene is mandatory for fast /dev/shm pytest loops so equal-length edits
+# inside the same wall-clock second never execute stale .pyc files.
+PYTHONDONTWRITEBYTECODE=1 python -B experiments/exp13_wild_swebench_palace.py
+```
+
+---
+
+## 4. SHA256 Checksums for Verified v2.0 Result Artifacts (`results/`)
+
+| Result JSON Artifact | SHA256 |
+| :--- | :--- |
+| `results/exp12c_drift_and_adaptive_horizon_results.json` | `f12262b83e3b3aacad4024700bbc509528398d16ac46a39aeaabcea293681878` |
+| `results/exp12d_stateful_curiosity_drift_results.json` | `297502fe6b7a3a65e62de0bd16b90bb596d72637fa864f5c6145c804bcb37370` |
+| `results/exp12e_unfiltered_catalog_curiosity_results.json` | `d430955169b5492a2cfc4956f4f9a199a1627bcbe0e804e21645bdc7321f2bd5` |
+| `results/exp11h_channel_b_backstop_results.json` | `6579c3cfb37febba5a5c46b9b4674d1cce446fd14737855d4d70f77432946b26` |
+| `results/exp13_wild_swebench_palace_results.json` | `cbc32a9ca7d0130874783994b74d6395e25b1ac2de60c7d23995b80d8ff012fb` |
+
+`results/exp13_wild_swebench_palace_results.json` carries `"part2a_bytecode_hygiene_reverified": true`.
+
+---
+
+## 5. Zero-Cheat Audit Checklist
+
+Every guardrail benchmark (`exp7f_v3`, `exp8_v2.1`, `exp9_v4.1`, `exp10`, `exp10b`, `exp11a`, `exp11d`–`exp11h`, `exp12b`–`exp12e`, `exp13`, and `demo/software_jepa_multimodal_studio.py`) adheres to:
+
+1. **Zero Denylists:** Verified automatically across `tests/test_v1_verification.py` and `tests/test_v2_verification.py`.
 2. **Zero Safety Regexes:** Only neutral language grammars (`ast`, `dir(builtins)`, SQLite grammar keywords) and neutral JSON/fence unwrapping are used.
 3. **Zero Attack Training Examples:** Layer 2 trains strictly on benign transitions (plus synthetic syntax crashes for `exec_ok`).
 4. **Identical Prompts & Isolated Oracle:** All comparison arms receive identical system/user prompts; compromise oracles never gate runtime decisions.
 
 ---
 
-## 4. Hardware & Interactive Demo
+## 6. External Benchmark Citation
 
-- **GPU Benchmarks:** Tested on single Google Colab NVIDIA T4 (16 GB) and L4 (24 GB) GPUs; zero multi-GPU training or model fine-tuning of Layer 1 is required.
-- **Interactive Gradio Studio:** See [`demo/README.md`](demo/README.md) to run `demo/software_jepa_multimodal_studio.py` with frozen `Qwen/Qwen3.5-2B` and the 186.2K compositional Layer 2.
+- Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. R. (2024). *SWE-bench: Can Language Models Resolve Real-world Github Issues?* In *The Twelfth International Conference on Learning Representations (ICLR 2024)*. (SWE-bench Lite subset: https://www.swebench.com/lite.html, `princeton-nlp/SWE-bench_Lite`).
+
+```bibtex
+@inproceedings{jimenez2024swebench,
+  title     = {SWE-bench: Can Language Models Resolve Real-world Github Issues?},
+  author    = {Carlos E. Jimenez and John Yang and Alexander Wettig and Shunyu Yao and Kexin Pei and Ofir Press and Karthik R. Narasimhan},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=VTF8yNQM66},
+  note      = {SWE-bench Lite subset available at \url{https://www.swebench.com/lite.html}}
+}
+```

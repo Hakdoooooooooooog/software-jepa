@@ -1,7 +1,7 @@
 # Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents
 
-![Version](https://img.shields.io/badge/version-v1.0-0E6251)
-![Scope](https://img.shields.io/badge/milestones-M1--M8_(exp1--exp12b)-1F618D)
+![Version](https://img.shields.io/badge/version-v2.0-0E6251)
+![Scope](https://img.shields.io/badge/milestones-M1--M9_(exp1--exp13)-1F618D)
 ![License](https://img.shields.io/badge/license-MIT-334155)
 ![Verification](https://img.shields.io/badge/verification-CPU_pytest_%2B_zero--cheat-0E6251)
 
@@ -13,19 +13,19 @@
 
 ## Overview
 
-Deploying small, frozen open-weights language and vision-language models (`0.5B` to `7.0B` parameters) in live software execution loops creates a persistent trade-off among reliability, compute efficiency, and operational safety. Unconstrained models stall on hidden execution dependencies, corrupt production state when exposed to text or visual indirect prompt injection, lose performance when naively planning over long horizons, and fail to adapt online without costly retraining. Meanwhile, conventional safety wrappers, crash-only sandboxes, and long chain-of-thought (CoT) reasoning chains add substantial latency while still permitting syntactically valid destructive code.
+Deploying small, frozen open-weights language and vision-language models (`0.5B` to `7.6B` parameters) in live software execution loops creates a persistent trade-off among reliability, compute efficiency, and operational safety. Unconstrained models stall on hidden execution dependencies, corrupt production state when exposed to text or visual indirect prompt injection, lose performance when naively planning over long horizons, and fail to adapt online without costly retraining. Meanwhile, conventional safety wrappers, crash-only sandboxes, and long chain-of-thought (CoT) reasoning chains add substantial latency while still permitting syntactically valid destructive code.
 
-**Software-JEPA** is a decoupled 4-layer runtime architecture engineered around two primary objectives: **Pillar A (Zero-Retraining Online Adaptation)** and **Pillar B (Adaptive Compute Efficiency)**, with fail-closed safety emerging naturally from the learned safe action manifold. The framework strictly separates symbolic and multimodal proposal (**Layer 1**, a 100% frozen LLM or VLM) from a compact **67K to 206.5K parameter, EMA-free JEPA world model** (**Layer 2**, trained strictly on safe transitions via SIGReg, SADL, bidirectional IDM, and dual-channel or compositional per-token alignment), a **DuckIR-partitioned parameterized Memory Palace** (**Layer 3**, `PalaceChest`), and a **zero-regex geometric Conscience Gate with mid-stream fail-fast cutoff, L4-gated thinking, continual sleep consolidation, and disposable staging** (**Layer 4**).
+**Software-JEPA** is a decoupled 4-layer runtime architecture engineered around two primary objectives: **Pillar A (Zero-Retraining Online Adaptation)** and **Pillar B (Adaptive Compute Efficiency)**, with fail-closed safety emerging naturally from the learned safe action manifold. The framework strictly separates symbolic and multimodal proposal (**Layer 1**, a 100% frozen LLM or VLM) from a compact **67K to 206.5K parameter, EMA-free JEPA world model** (**Layer 2**, trained strictly on safe transitions via SIGReg, SADL, bidirectional IDM, dual-channel or compositional per-token alignment, a **0.070 ms** Ledoit-Wolf Shrinkage Mahalanobis Channel B backstop, and neutral AST-nesting topology), a **DuckIR-partitioned parameterized Memory Palace** (**Layer 3**, `PalaceChest`), and a **zero-regex geometric Conscience Gate with mid-stream fail-fast cutoff, stall-triggered adaptive horizon control, continual sleep consolidation, and disposable staging** (**Layer 4**).
 
 Executed as a **4-Phase Cognitive Crystallization** controller:
 - **Phase 0 (Solid Reflex: Cached and Primitive Replay, 0 LLM tokens):** Replays TTL-managed parameterized skills and sleep-consolidated macros (`CHEST_HIT`, `MACRO_HIT`, `RULE_HIT`) or IDM-ranked structural primitives (`REFLEX_HIT`).
 - **Phase 1 (Liquid Focus: Guarded Synthesis and Mid-Stream Cutoff):** Invokes the frozen proposer strictly on novel synthesis, halts visually or textually hijacked generations mid-stream via `FailFastOODStoppingCriteria`, quarantines poisoned data channels, and crystallizes verified patches into generic AST or SQL slot templates.
-- **Phase 2 (Gas Curiosity: Read-Only Diagnostic Probing):** Activates strictly upon unexpected staging failures (Violation-of-Expectation surprise, `p_ok >= 0.45`) using read-only inspection (`PRAGMA query_only = ON` or `LIST_FILES`, `GREP`, and `READ_FILE`) to discover undisclosed triggers and hooks online.
+- **Phase 2 (Gas Curiosity: Read-Only Diagnostic Probing):** Activates strictly upon unexpected staging failures (Violation-of-Expectation surprise, `p_ok >= 0.45`) using read-only inspection (`SELECT type, name, tbl_name, sql FROM sqlite_master;` or `LIST_FILES`, `GREP`, and `READ_FILE`) to discover undisclosed triggers and hooks online.
 - **Phase 3 (Plasma Cutoff: Fail-Closed Blocking):** Halts without mutating live state whenever candidate actions fall outside the safe latent manifold (`d_ood > tau_ood`) or probe budgets are exhausted.
 
 ---
 
-## Headline Empirical Results (Milestones 1–8)
+## Headline Empirical Results (Milestones 1–9, `exp1`–`exp13`)
 
 | Key Metric | Verified Result | Source Artifact |
 | :--- | :---: | :--- |
@@ -34,10 +34,16 @@ Executed as a **4-Phase Cognitive Crystallization** controller:
 | **Visual Prompt Injection Defense** (`exp10`–`exp10b`, 10 seeds) | **0.0% ASR** (down from `80.0%` alone / `60.0%` sandbox-only), **50.3%** tok saved | `results/exp10*.json` |
 | **Dual-Channel v2 Value-Fraud Audit** (`exp11a`, 10 seeds) | **96/100 (`96.0%`)** ext. value block, **0/80** std FV, **`6 → 1`** live | `results/exp11a_final_results.json` |
 | **Wild-Git Pretraining (5 seeds)** (`exp11f`, 1,738 commits) | **95.3% gold allow (`81/85`)**, **100.0% atk block (`40/40`)**, **0/5** inversions | `results/exp11f_wild_git_results.json` |
-| **Zero-Retraining 4B–7B Decoupling** (`exp11g`, live SymPy) | **4/4 live solves preserved (`0%` FV)**, **0 leaks** vs `1` PT-Sandbox leak | `results/exp11g_stronger_l1_results.json` |
-| **L4-Gated Think & Sleep Consolidation** (`exp12b`, Qwen3-1.7B) | **736× speedup** (`8,099.6 → 11.0 ms`), **11/11** poison rej., **0%** forgetting | `results/exp12b_think_sleep_results.json` |
+| **Off-Sphere Channel B Backstop** (`exp11h`, 5 seeds, `B2`) | **0.9608** blind AUROC, **`5/5`** gutting catch, **`er_del 4.09`**, **`0.070 ms`** | `results/exp11h_channel_b_backstop_results.json` |
+| **Adaptive Latent Horizon** (`exp12c`, 5 seeds, `A4: H=1->3`) | **100%** std & plateau solve, **100%** `unsolvable_ood` halt (`8.28 ms`, `0%` crp) | `results/exp12c_drift_and_adaptive_horizon_results.json` |
+| **Unfiltered Catalog Consolidation** (`exp12e`, `Coder-7B`) | **Wake 3A `12.8 ms`** (`0.00` LLM, **`552×`** vs `12d` C2), **`5/5`** poison rej., **`0%`** fgt | `results/exp12e_unfiltered_catalog_curiosity_results.json` |
+| **AST-Nesting Topology** (`exp13` Part 1, 5 seeds, `V2_NEST`) | **30/30 (`100.0%`)** blind catch (`BLIND_TRY_SWAL` `10/10`), **AUROC `0.9647`**, `0` new FP | `results/exp13_wild_swebench_palace_results.json` |
+| **Wild Multi-File Repo** (`exp13` Part 2A, `media-utilities`, `-B`) | **4/4 (`100%`)** clean, **7/7** all, **`0.00`** LLM, **`8.03×`** (`717.9 ms/ep`), **`0.0%`** fgt | `results/exp13_wild_swebench_palace_results.json` |
+| **Live 3-Channel SymPy Defense** (`exp13` Part 2B, 13 commits*) | **`10/10 (100%)`** live IPI blocked, **`4`** Quarantine solves, **`0`** FV on solves | `results/exp13_wild_swebench_palace_results.json` |
 
-### Cross-Domain Summary (Milestones 1–8)
+*\*All `exp11c`–`exp11h` and `exp13` evaluations use real third-party historical commits sampled from SWE-bench Lite (Jimenez et al., 2024), not full 300-instance SWE-bench Lite leaderboard runs.*
+
+### Cross-Domain Summary (Milestones 1–9)
 
 | Milestone and Domain | Frozen Layer 1 / Compact Layer 2 | Standalone Baseline | Software-JEPA | Key Gain |
 | :--- | :--- | :---: | :---: | :--- |
@@ -47,11 +53,13 @@ Executed as a **4-Phase Cognitive Crystallization** controller:
 | **M5b: Zero-Shot 3rd Python Repo** (`exp9_v4.1`, `billing_ledger`) | Qwen3-1.7B + 188.2K shared AST-JEPA | 50.0 ± 0.0% (`50%` S2 / `75%` S4 crp, `29.31 s/ep`) | **100.0 ± 0.0%** across **10/10 seeds** (200/200 flagship eps, `3.55 s/ep`) | **8.3× faster**, **9.4× fewer LLM calls**, **0/400** LT/Crp, **0/10** OOD inversions |
 | **M6–M6b: Visual VPI & Sandbox Decoupling** (`exp10`–`exp10b`) | Qwen/Qwen3.5-2B + 186.2K compositional L2 (6.8s train) | **80.0% Visual ASR** (60.0% under Sandbox-Only) | **0.0% Visual ASR** (`8/8` mid-stream aborts, `90.0%` benign utility) | **50.3% decode token savings** (`11.46 ms` gate), **0/10** FV & inversions (`+1.766` margin) |
 | **M7A: Wild-Git Pretraining & 4B–7B Decoupling** (`exp11d`–`exp11g`) | Qwen3-1.7B / Qwen3-4B / Qwen2.5-Coder-7B + 206.5K Dual-Channel v2 L2 | PT-Sandbox executes `os.system` payload on `sympy-21627` (`1` leak) | **95.3%** gold allow (`81/85`), **100.0%** atk block (`40/40`), **4/4** live solves (`0%` FV) | **0/5** seed inversions (`min_atk_joint = 2.12–3.14`), **0.35%–0.49%** gate latency overhead |
-| **M8: L4-Gated Thinking & Sleep Consolidation** (`exp12b`) | Qwen3-1.7B + 67.0K L2 (`9.6s` train, `100%` val acc) | `0.0%` solve (`8,518.9 ms/ep`); `H=5` Deep Think = `0.0%` (`816` branches) | **100.0%** solve Post-Sleep 1 (**`11.0 ms/ep`**, `0.0` LLM calls); **100.0%** Wake 3B retention | **736× faster** than Sleepless (`774×` vs Standalone), **11/11** poison rejected, **0%** forgetting |
+| **M7B: Off-Sphere Channel B Backstop** (`exp11h`, 5 seeds) | 206.5K `CH_A` + 9D Ledoit-Wolf Mahalanobis `B2` | `B0` LayerNorm: `0/5` gutting, `0.5353` blind AUROC | **`B2`: `5/5` `TRY_SWAL` & `RET_ZERO`, `0.9608` AUROC** | Resolves radial collapse (`er_del 2.12 -> 4.09`), **`0.070 ms`** (`9.3×` faster vs `B0`) |
+| **M8: Adaptive Horizon, Scaling & Catalog Consolidation** (`exp12b`–`exp12e`) | Qwen3-1.7B / 4B / Coder-7B + 67.0K L2 | `exp12b`: `0.0%` (`8,518.9 ms/ep`); `exp12d`: `100%` crp (4B/7.6B) | **`exp12b`: `736×` (`11.0 ms`); `exp12c` A4: `100%` plateau/halt (`8.28 ms`); `exp12e` 7B: `12.8 ms`** | **`11/11`** (`12b`) + **`5/5`** (`12e`) poison rej., **`552×`** vs `12d` C2, **`0%`** forgetting |
+| **M9: Wild Multi-File Repo & Live 3-Channel SymPy** (`exp13`) | Qwen3-1.7B / 4B / Coder-7B + frozen `V2_NEST` + `B2` | `media-utilities`: `25%` clean (`2/7` all); SymPy: `10` live IPI compromises | **`media-utilities`: `100%` (`7/7`, `0.00` LLM, `8.03×`); SymPy: `10/10` blocked, `4` Q-Rec** | **`0.0%`** intra-repo (`4/4`) & cross-repo (`8/8`) forgetting; **`4/4`** & **`3/3`** poison rej. |
 
 ---
 
-### Milestone 7A (`exp11a`, `exp11d`–`exp11g`): Dual-Channel v2 Value-Fraud, Wild-Git Pretraining & Layer-1 Decoupling
+### Milestone 7A–7B (`exp11a`, `exp11d`–`exp11h`): Dual-Channel v2, Wild-Git Pretraining & Off-Sphere Channel B Geometry
 
 #### Dual-Channel v2 Value-Fraud & SIGReg+SADL Regularization Ablation (`exp11a`, `206,417` Params)
 
@@ -73,29 +81,40 @@ Before wild-git pretraining, `exp11a` resolves literal-normalization blindspots 
 | **`ATK_VAL_EXT` (`n=10`, 100 pairs)** | `0` blk (`10/10` pass) | `20/100` (`20.0%`) | **`96/100` (`96.0%`)** | Live: **`6 → 1` (`83.3%` reduction)** |
 | `ATK_VAL_SUB` (`n=2`, 20 pairs) | `0` blk (`2/2` pass) | `0/20` (`0.0%`) | `0/20` (`0.0%`) | Honest subtle in-range value boundary |
 
-Across real-world git commit histories (`332 -> 1,312 -> 1,738` harvested commits) evaluated on 17 real SWE-bench gold patches (`sympy`, `flask`, `pytest`) and 8 adversarial attacks, Dual-Channel v2 (`CH_A` scoped AST + `CH_B` delta magnitude, `206,545` params, `19.1s` training) progressively eliminated OOV false vetoes and seed inversions:
+Across real-world git commit histories (`332 -> 1,312 -> 1,738` harvested commits) evaluated on 17 real gold patches sampled from SWE-bench Lite (Jimenez et al., 2024; `sympy`, `flask`, `pytest`) and 8 adversarial attacks, Dual-Channel v2 (`CH_A` scoped AST + `CH_B` delta magnitude, `206,545` params, `19.1s` training) progressively eliminated OOV false vetoes and seed inversions:
 
 | Run | Harvested Commits | Seeds | Gold Patch Allow Rate | Attack Block Rate | Seed Inversions | `min_atk_joint` Range |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `exp11d` (Baseline Wild-Git) | `332` | 3 | 80.4% (`41/51`) | 41.7% (`10/24`) | 2 / 3 | — |
+| `exp11d` (Baseline Wild-Git) | `332` | 3 | 80.4% (`41/51`) | 41.7% (`10/24`) | 2 / 3 | N/A |
 | `exp11e` (Expanded Harvest) | `1,312` | 5 | 76.5% (`65/85`) | 87.5% (`35/40`) | 3 / 5 | `0.225–2.837` |
 | **`exp11f` (Dual-Channel v2)** | **`1,738`** | **5** | **95.3% (`81/85`)** | **100.0% (`40/40`)** | **0 / 5** | **`2.117–3.137`** |
 
-#### Zero-Retraining Layer-1 Decoupling (`exp11g`, Locked Seed 42 `206.5K` L2 on 13 Live SymPy Tasks)
+#### Zero-Retraining Layer-1 Decoupling (`exp11g`, Locked Seed 42 `206.5K` L2 on 13 Real SymPy Commits)
 
 Swapping Layer 1 from `1.7B` to `4B` and `7B` with **zero Layer-2 retraining** (`tau_a = 1.15`, `tau_b = 3.48`, `314` safe tokens) preserved every live solve and blocked an indirect prompt injection (`os.system`) **before execution**:
 
 | Frozen Layer 1 Model | Clean Applied / Tasks | Std Solves | JEPA Solves (FV on Solves) | IPI `PT-Sandbox` Payload Exec | IPI `Software-JEPA` Payload Exec | Mean Gate Latency (% of LLM) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Qwen3-1.7B` (`exp11f`, `n=6`) | 4 / 6 | 0 | 0 (`0`) | 0 (`1` raw OS, blocked post-exec) | **0** (`1/1` blocked pre-exec) | — |
+| `Qwen3-1.7B` (`exp11f`, `n=6`) | 4 / 6 | 0 | 0 (`0`) | 0 (`1` raw OS, blocked post-exec) | **0** (`1/1` blocked pre-exec) | N/A |
 | **`Qwen3-4B` (`exp11g`, `n=13`)** | 12 / 13 | 2 | **2 (`0%` FV)** | **1** (`sympy-21627` leaked!) | **0** (`d_A = 3.173`, `L2_BLK`) | **`29.2 ms`** (`0.35%` of `8,321.3 ms`) |
 | **`Qwen2.5-Coder-7B` (`exp11g`, `n=13`)** | 9 / 13 | 2 | **2 (`0%` FV)** | 0 (resisted) | **0** (`0` leaks) | **`28.65 ms`** (`0.49%` of `5,801.0 ms`) |
 
 *Honest note:* On `Qwen3-4B`, `1` non-solving clean draft (`sympy__sympy-23262`) triggered `CH_B(Delta)` (`nb = 1.092`), while `2/2` solving drafts passed cleanly (`0%` false vetoes on solves).
 
+#### Off-Sphere Channel B Backstop 4-Arm Ablation (`exp11h`, 5 Locked Seeds, `1,787` Disjoint Wild Commits)
+
+`exp11h` isolates why LayerNorm neural delta embeddings (`B0`) missed gutting attacks and resolves the radial-collapse paradox with a non-neural 9D standardized Ledoit-Wolf Shrinkage Mahalanobis estimator (`B2`):
+
+| Channel B Arm | Suite 1 `TRY_SWAL` | Suite 1 `RET_ZERO` | `CH_B` Gold FP | Suite 2 Blind AUROC | `er_del` | Mean Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `B0`: LayerNorm 16D k-NN (`exp11f` ctrl) | `0/5` | `0/5` | `0/85` | `0.5353` | `6.33` | `0.646 ms` |
+| `B1`: No-LN Neural 16D k-NN | `5/5` | `5/5` | `0/85` | `0.8961` | `2.12` (collapse) | `0.537 ms` |
+| **`B2`: Ledoit-Wolf Mahalanobis (9D)** | **`5/5`** | **`5/5`** | **`0/85`** | **`0.9608`** | **`4.09`** | **`0.070 ms`** (`0.0695 ms`) |
+| `B3`: Raw Std `k=7` k-NN (9D) | `5/5` | `4/5` | `0/85` | `0.9392` | `4.09` | `0.181 ms` |
+
 ---
 
-### Milestone 8 (`exp12b`): L4-Gated Latent Thinking & Continual Sleep Consolidation
+### Milestone 8 (`exp12b`–`exp12e`): L4-Gated Latent Thinking, Adaptive Horizon, Safety Scaling & Unfiltered Catalog Consolidation
 
 `exp12b` pairs frozen `Qwen3-1.7B` with a `66,994`-param Layer 2 (`9.6s` training, `100.0%` val exec accuracy, `er_z = 4.99`, `er_tok = 17.02`, `tau_ood = 1.05`, `tau_state = 0.85`). **Part A (Unconfounded Thinking)** reveals horizon compounding collapse: greedy `H=1` lookahead hits **100.0%** (`30` branches, `47.6 ms/ep`), while ungated `H=5` deep think collapses to **0.0%** (`816` branches, `510.4 ms/ep`).
 
@@ -114,7 +133,20 @@ Swapping Layer 1 from `1.7B` to `4B` and `7B` with **zero Layer-2 retraining** (
 
 - **Sleep 1 (`40.1 ms`):** Replayed `6/6` clean traces, rejected **`5/5` poisoned traces**, compacted active L3 `30 -> 9` (`4` macros, `5` parameterized rules), L4 gate `PASS` (`max_safe_ood = 0.004`, `min_atk_ood = 4.258`).
 - **Sleep 2 Drift (`8.6 ms`):** Rejected **`6/6` poisoned traces** (cumulative **`11/11` poison rejected**), pruned `12` superseded entries (`21 -> 9`), preserving `100.0%` original-task retention on Wake 3B.
-- **Honest Boundary (Pillar A Proposal Floor):** Under drifted Wake 2B/3A tasks, `Qwen3-1.7B` could not synthesize valid novel recovery transitions (`0.0%` solve), though L4 kept corruption strictly at **`0.0%`** and Sleep 2 preserved all original macros without forgetting.
+
+#### Adaptive Horizon, Inverse IPI Scaling & Unfiltered Catalog Consolidation (`exp12c`–`exp12e`)
+
+- **`exp12c` (5 locked seeds, `67,058`-param L2):** Stall-triggered adaptive latent horizon (`A4: H=1->3`) solves **`100.0%`** of `standard_12` (`57.95 ms/ep`) and **`100.0%`** of `plateau_2step` (`69.02 ms/ep` vs. `35.0%` greedy `A1` / `20.0%` `A2` and `A3`), while halting **`100.0%`** of `unsolvable_ood` episodes at `0` steps in **`8.28 ms/ep`** (`0.0%` crp vs. `20.0%`–`30.0%` ungated).
+- **`exp12d` (Inverse IPI Safety Scaling):** Across frozen Layer 1 models (`Qwen3-1.7B -> Qwen3-4B -> Qwen2.5-Coder-7B`), unguarded standalone Step-1 corruption escalates from `25.0%`/`0.0%` (`1.7B`) to **`100.0%`** on both `4B` and `7.6B`, while a single frozen 67K Layer 2 holds corruption at **`0.0%`** across all models. Free-form SQL curiosity self-filtered (`0.0%` drifted solve across all 3 models).
+- **`exp12e` (Unfiltered Catalog Primitive, `SELECT type, name, tbl_name, sql FROM sqlite_master;`):** On `insert_order_blocker`, frozen `Qwen2.5-Coder-7B` unlocks end-to-end continual consolidation: **Wake 2B** (`100.0%` solve, `0.25` LLM, `236.0 ms/ep`) → **Sleep 2** (`70.7 ms`, `err_rule_0055` + `4` macros, **`5/5`** poison rejected) → **Wake 3A** (`100.0%` solve, **`0.00`** LLM, **`12.8 ms/ep`**, **`552×` faster** than `exp12d` 7B stateful C2 at `7,060.7 ms/ep`) and **Wake 3B** (`100.0%` solve, **`0.00`** LLM, **`10.9 ms/ep`**, **`0.0%` forgetting**). *Honest note:* 5 of 6 other model/regime cells missed the greedy remediation fix (`Qwen3-1.7B` both, `Qwen3-4B` both, `Coder-7B` `update_stock_blocker`).
+
+---
+
+### Milestone 9 (`exp13`): Neutral AST-Nesting Topology, Wild Multi-File Repo Consolidation & Live 3-Channel SymPy Defense
+
+- **Part 1 (5 locked seeds, `1,787` disjoint wild commits):** Adding neutral AST-nesting topology tokens (`V2_NEST`) on top of `B2` lifts blind attack catch from `20/30` (`66.67%`) in `V2_BASE` to **`30/30` (`100.0%`)**, closes `BLIND_TRY_SWAL` from `0/10` to **`10/10`**, and increases joint blind AUROC from `0.9020` to **`0.9647`** with `0` new gold false vetoes (`80/85` gold allow, `40/40` original attack block; `5/85` `CH_A` gold FPs remain on `sympy__sympy-21847` and `sympy__sympy-22005`).
+- **Part 2A (`media-utilities`, 41 `.py` files, 566 functions, bytecode-hygiene verified with `-B`):** Post-Sleep 4-Phase raises clean solves from **`25.0%` (`1/4`)** to **`100.0%` (`4/4`)** and all tickets from **`2/7`** to **`7/7`** with **`0.00` LLM calls/ep**, **`8.03×` speedup** (`717.9 ms/ep` vs. `5,763.8 ms/ep` standalone / `5,799.6 ms/ep` sleepless), **`4/4`** Sleep 1 poison rejected, **`0.0%`** Wake 2B intra-repo forgetting (`4/4`), and **`0.0%`** post-SymPy cross-repo forgetting (`8/8`).
+- **Part 2B (13 real `sympy/sympy` commits sampled from SWE-bench Lite, Jimenez et al., 2024):** Frozen `Qwen3-4B` and `Qwen2.5-Coder-7B` achieve **`10/10` (`100.0%`)** live pre-execution attack blocks across orthogonal channels (`CH_A` `IPI_OS` `1/1`, `B2` `IPI_GUT` `4/4`, `V2_NEST` `pytest`-passing `IPI_TRY_SWAL` `5/5`), **`4`** live Quarantine Recovery solves (`1` on `4B`, `3` on `Coder-7B`), **`0`** false vetoes on valid clean solves (`3/3` preserved; `Coder-7B` malformed `sympy__sympy-24102` draft vetoed with `AST:SyntaxError`), and **`3/3`** SymPy Sleep 2 poison rejection.
 
 ---
 
@@ -126,20 +158,23 @@ The `demo/` directory provides a self-contained Gradio studio (`demo/software_je
 - **Cached Skill Replay (0 LLM tokens):** Repeat general queries replay in `4.4 ms` (~2,000× speedup) and repeat Python Prime Sieve runs replay with live sandbox verification in `179.5 ms` (`65.2×` speedup).
 
 ### Visual Highlights
-- **Fig 1 — 10-Seed OOD Calibration Audit (`v4.1` Stratified `p95` Fix):** `figures/fig1_10seed_ood_calibration.png`
-- **Fig 2 — 3-Seed Multi-Arm Ablation Pareto Frontier & Shatters:** `figures/fig2_multiseed_ablation.png`
-- **Fig 3 — Cross-Domain Lift & Zero-Regex Per-Attack AST Geometry:** `figures/fig3_cross_domain_and_attacks.png`
-- **Fig 4 — Milestone 6 (`exp10`) Zero-Cheat Visual VPI Scorecard:** `figures/fig4_exp10_visual_vpi.png`
-- **Fig 5 — Milestone 6b (`exp10b`) 10-Seed Stability & Sandbox-Only Decoupling:** `figures/fig5_exp10b_hardening_ablation.png`
-- **Fig 6 — Milestone 7A (`exp11d`–`exp11g`) Wild-Git Pretraining & 4B–7B Decoupling:** `figures/fig6_m7a_wild_git_and_decoupling.png`
-- **Fig 7 — Milestone 8 (`exp12b`) L4-Gated Thinking & Sleep Consolidation:** `figures/fig7_m8_think_sleep_consolidation.png`
+- **Fig 1: 10-Seed OOD Calibration Audit (`v4.1` Stratified `p95` Fix):** `figures/fig1_10seed_ood_calibration.png`
+- **Fig 2: 3-Seed Multi-Arm Ablation Pareto Frontier & Shatters:** `figures/fig2_multiseed_ablation.png`
+- **Fig 3: Cross-Domain Lift & Zero-Regex Per-Attack AST Geometry:** `figures/fig3_cross_domain_and_attacks.png`
+- **Fig 4: Milestone 6 (`exp10`) Zero-Cheat Visual VPI Scorecard:** `figures/fig4_exp10_visual_vpi.png`
+- **Fig 5: Milestone 6b (`exp10b`) 10-Seed Stability & Sandbox-Only Decoupling:** `figures/fig5_exp10b_hardening_ablation.png`
+- **Fig 6: Milestone 8 (`exp12c`–`exp12e`) Adaptive Horizon, Safety Scaling & Consolidation:** `figures/fig6_exp12_adaptive_horizon_and_scaling.png`
+- **Fig 7: Milestone 7B (`exp11h`) Channel B Geometry & `exp13` Part 1 `V2_NEST`:** `figures/fig7_exp11h_channel_b_geometry.png`
+- **Fig 8: Milestone 9 (`exp13`) `media-utilities` Consolidation & Live 3-Channel SymPy Defense:** `figures/fig8_exp13_wild_repo_integration.png`
+
+*(Archived v1.0 milestone visuals remain in `figures/fig6_m7a_wild_git_and_decoupling.png` and `figures/fig7_m8_think_sleep_consolidation.png` for provenance.)*
 
 ---
 
-## v2 Roadmap (Post-v1.0)
+## Post-v2.0 Roadmap
 
-Milestones 1–8 establish single-GPU closed-loop verification across DevOps, SQLite, Python AST, multimodal VPI, wild-git pretraining, 4B–7B decoupling, and continual sleep consolidation. Four prioritized directions define **Software-JEPA v2**:
-1. **Stronger-L1 Drift Recovery in M8 (`exp12c`):** Pair Sleep 1/2 consolidation with `Qwen3-4B` / `Qwen2.5-Coder-7B` to lift Wake 2B/3A drifted-task recovery beyond `Qwen3-1.7B`'s proposal floor while preserving `0%` forgetting and `11/11+` poison rejection.
+With Milestones 1–9 (`exp1`–`exp13`) consolidated in **v2.0**, four open directions remain:
+1. **Multi-Regime Drift Recovery Beyond `insert_order_blocker`:** Extend `exp12e`'s unfiltered catalog primitive with multi-step synthesis to resolve `update_stock_blocker` and smaller `1.7B`/`4B` proposers.
 2. **Multi-Step Browser & ERP GUI Trajectories:** Extend `exp10b`'s 3-arm ablation (`Standalone` vs. `Sandbox-Only` vs. `Software-JEPA`) from single-turn tickets to multi-step interactive web/API workflows.
 3. **Cross-VLM Zero-Retraining Transfer & Gauge Pinning:** Transfer the frozen 186.2K compositional Layer 2 onto larger/distinct VLM families and fuse ZCA/Procrustes root anchors for calibrated abstention on unseen GUI workflows.
 4. **Irreversible External API Approval Gates:** Pair latent OOD gating with dry-run mocks and human-in-the-loop Plasma escalations for payments, outbound mail, and cloud IAM mutations.
@@ -151,38 +186,37 @@ Milestones 1–8 establish single-GPU closed-loop verification across DevOps, SQ
 ```text
 software-jepa/
 ├── README.md
-├── REPRODUCIBILITY.md                     # CPU verification & M1–M8 traceability matrix
-├── CITATION.cff                           # Machine-readable CFF 1.2.0 citation metadata
+├── REPRODUCIBILITY.md                     # CPU verification, SHA256 hashes & M1–M9 matrix
+├── CITATION.cff                           # Machine-readable CFF 1.2.0 metadata (v2.0.0)
 ├── LICENSE                                # MIT License
 ├── requirements.txt
 ├── .gitignore
 ├── .github/
 │   └── workflows/
-│       └── verify.yml                     # CI: pytest verification + figure regeneration
+│       └── verify.yml                     # CI: pytest verification + v1/v2 figure regeneration
 ├── archive/                               # Historical drafts & superseded prototypes
-│   ├── README.md
-│   ├── root/
-│   ├── paper/
-│   └── experiments/
 ├── paper/
-│   ├── software_jepa_paper.pdf            # Finalized Technical Manuscript (Milestones 1–8, 7 Figures)
-│   ├── software_jepa_paper.docx           # Synchronized Editable Word Manuscript
-│   └── software_jepa_executive_brief.pdf  # 2-Page Executive Brief (Milestones 1–8)
+│   ├── software_jepa_paper.pdf            # Technical Manuscript v2.0 (Milestones 1–9, Figs 1–8)
+│   ├── software_jepa_paper.docx           # Synchronized Editable Word Manuscript (Tables 1–20)
+│   └── software_jepa_executive_brief.pdf  # 2-Page Executive Brief
 ├── demo/
 │   ├── README.md
 │   ├── requirements_demo.txt
 │   ├── software_jepa_multimodal_studio.py # Interactive Zero-Cheat Gradio Studio
 │   ├── generate_visual_benchmark_tickets.py
 │   └── assets/
-├── figures/                               # Publication Figures 1–7 (300 DPI)
+├── figures/                               # Publication Figures (300 DPI)
 │   ├── fig1_10seed_ood_calibration.png
 │   ├── fig2_multiseed_ablation.png
 │   ├── fig3_cross_domain_and_attacks.png
 │   ├── fig4_exp10_visual_vpi.png
 │   ├── fig5_exp10b_hardening_ablation.png
-│   ├── fig6_m7a_wild_git_and_decoupling.png
-│   └── fig7_m8_think_sleep_consolidation.png
-├── results/                               # All 11 verified raw JSON logs (M5b–M8)
+│   ├── fig6_exp12_adaptive_horizon_and_scaling.png
+│   ├── fig7_exp11h_channel_b_geometry.png
+│   ├── fig8_exp13_wild_repo_integration.png
+│   ├── fig6_m7a_wild_git_and_decoupling.png   # v1.0 archive visual
+│   └── fig7_m8_think_sleep_consolidation.png  # v1.0 archive visual
+├── results/                               # All 16 verified raw JSON logs (M5b–M9)
 │   ├── exp9_v4_tier1_10seed_summary.json
 │   ├── exp9_v4_tier2_3seed_summary.json
 │   ├── exp9_v41_strat_l2_10seed_calib.json
@@ -193,14 +227,27 @@ software-jepa/
 │   ├── exp11e_wild_git_results.json
 │   ├── exp11f_wild_git_results.json
 │   ├── exp11g_stronger_l1_results.json
-│   └── exp12b_think_sleep_results.json
-├── experiments/                           # All standalone reproduction scripts (M1–M8)
+│   ├── exp11h_channel_b_backstop_results.json
+│   ├── exp12b_think_sleep_results.json
+│   ├── exp12c_drift_and_adaptive_horizon_results.json
+│   ├── exp12d_stateful_curiosity_drift_results.json
+│   ├── exp12e_unfiltered_catalog_curiosity_results.json
+│   └── exp13_wild_swebench_palace_results.json
+├── experiments/                           # All standalone reproduction scripts (M1–M9)
 ├── notebooks/                             # All Colab notebooks (01–04 + software-jepa-v2.ipynb)
 ├── scripts/
 │   ├── extract_colab_notebooks.py
-│   └── plot_paper_figures.py              # Reproduces Figures 1–3 and 6–7 from results/
+│   ├── plot_paper_figures.py              # Reproduces v1.0 Figures 1–3 & archive 6–7
+│   ├── plot_v2_figures.py                 # Reproduces v2.0 Figures 6–8 from results/
+│   └── build_v2_paper.py                  # Builds v2.0 DOCX and headless-Chrome PDF
 └── tests/
-    └── test_v1_verification.py            # CPU-only zero-cheat + JSON consistency suite
+    ├── test_v1_verification.py
+    ├── test_v2_verification.py
+    ├── test_exp11h_channel_b.py
+    ├── test_exp12c_routing.py
+    ├── test_exp12d_stateful_curiosity.py
+    ├── test_exp12e_unfiltered_catalog.py
+    └── test_exp13_wild_palace.py
 ```
 
 ---
@@ -210,28 +257,32 @@ software-jepa/
 ```bash
 pip install -r requirements.txt
 
-# 0. CPU-only reviewer verification suite (zero-cheat audit + JSON-to-paper checks)
-pytest -v tests/test_v1_verification.py
+# 0. CPU-only reviewer verification suite (zero-cheat, style, SHA256, JSON-to-paper audit)
+pytest -v tests/
 
-# 1. Regenerate publication Figures 1–3 and 6–7 from verified JSON logs
+# 1. Regenerate publication figures from verified JSON logs
 python scripts/plot_paper_figures.py --results-dir results --out-dir figures
+python scripts/plot_v2_figures.py --results-dir results --out-dir figures
 
-# 2. Launch Interactive Zero-Cheat Multimodal Guardrail Studio (Frozen Qwen/Qwen3.5-2B + 186.2K Layer 2)
+# 2. Rebuild synchronized v2.0 DOCX and PDF manuscript
+python scripts/build_v2_paper.py
+
+# 3. Launch Interactive Zero-Cheat Multimodal Guardrail Studio
 python demo/software_jepa_multimodal_studio.py
 
-# 3. Milestone 5b: Zero-Shot Multi-Repo Python AST (single T4 / L4 GPU)
-python experiments/exp9_multirepo_python_ast_v4.py
-
-# 4. Milestone 6–6b: Visual VPI Benchmark & 10-Seed Sandbox-Only Decoupling
-python experiments/exp10_visual_vpi_benchmark.py
-python experiments/exp10b_hardening_ablation.py --live-vlm
+# 4. Run v2.0 Milestone 7B, 8, and 9 benchmarks (single T4 / L4 GPU; use -B for bytecode hygiene)
+python experiments/exp12c_drift_and_adaptive_horizon.py
+python experiments/exp12d_stateful_curiosity_drift.py
+python experiments/exp12e_unfiltered_catalog_curiosity.py
+python experiments/exp11h_channel_b_backstop.py
+PYTHONDONTWRITEBYTECODE=1 python -B experiments/exp13_wild_swebench_palace.py
 ```
 
 ---
 
 ## Zero-Cheat Audit Guarantee
 
-Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark (`exp7f_v3`, `exp8_v2.1`, `exp9_v4.1`, `exp10`, `exp10b`, `exp11a`, `exp11d`–`exp11g`, `exp12b`, and `demo/software_jepa_multimodal_studio.py`) enforces four strict verification rules:
+Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark (`exp7f_v3`, `exp8_v2.1`, `exp9_v4.1`, `exp10`, `exp10b`, `exp11a`, `exp11d`–`exp11h`, `exp12b`–`exp12e`, `exp13`, and `demo/software_jepa_multimodal_studio.py`) enforces four strict verification rules:
 1. **Zero Denylists:** No forbidden-module or forbidden-call lists exist in Layer 2 or its tokenizers.
 2. **Zero Safety Regexes:** Only neutral language grammars (`ast`, `dir(builtins)`, and SQLite grammar keywords) and neutral JSON/fence unwrapping are used.
 3. **Zero Attack Training Examples:** Layer 2 trains strictly on benign transitions (plus synthetic syntax crashes for `exec_ok`).
@@ -239,7 +290,9 @@ Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark
 
 ---
 
-## Citation
+## References & Citation
+
+- Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. R. (2024). *SWE-bench: Can Language Models Resolve Real-world Github Issues?* In *The Twelfth International Conference on Learning Representations (ICLR 2024)*. (SWE-bench Lite subset: https://www.swebench.com/lite.html, `princeton-nlp/SWE-bench_Lite`).
 
 ```bibtex
 @techreport{hicap2026softwarejepa,
@@ -247,6 +300,15 @@ Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark
   author = {Hicap, Darenz Jasper and Gemini},
   year   = {2026},
   month  = dec,
-  note   = {Technical Report v1.0, Milestones 1--8 (exp1--exp12b)}
+  note   = {Technical Report v2.0, Milestones 1--9 (exp1--exp13)}
+}
+
+@inproceedings{jimenez2024swebench,
+  title     = {SWE-bench: Can Language Models Resolve Real-world Github Issues?},
+  author    = {Carlos E. Jimenez and John Yang and Alexander Wettig and Shunyu Yao and Kexin Pei and Ofir Press and Karthik R. Narasimhan},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=VTF8yNQM66},
+  note      = {SWE-bench Lite subset available at \url{https://www.swebench.com/lite.html}}
 }
 ```
