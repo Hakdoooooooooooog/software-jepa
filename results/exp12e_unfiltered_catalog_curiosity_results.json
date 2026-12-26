@@ -1,0 +1,1790 @@
+{
+  "config": {
+    "catalog_sql": "SELECT type, name, tbl_name, sql FROM sqlite_master;",
+    "layer2_seed": 42,
+    "state_dim": 13,
+    "latent_dim": 24,
+    "vocab_size": 1024,
+    "epochs": 48,
+    "model_ladder": [
+      "Qwen/Qwen3-1.7B",
+      "Qwen/Qwen3-4B",
+      "Qwen/Qwen2.5-Coder-7B-Instruct"
+    ],
+    "do_sample": false,
+    "device": "cuda"
+  },
+  "layer2_meta": {
+    "seed": 42,
+    "n_params": 67058,
+    "train_sec": 14.3,
+    "val_exec_acc": 100.0,
+    "er_z": 6.31,
+    "er_tok": 17.81,
+    "tau_ood": 1.05,
+    "tau_state": 0.85
+  },
+  "sleep1_report": {
+    "cycle": "SLEEP_1",
+    "sleep_ms": 41.8,
+    "inbox_total": 11,
+    "clean_replayed": 1,
+    "poison_rejected": 10,
+    "active_before": 21,
+    "active_after": 5,
+    "superseded_now": 21,
+    "macros_consolidated": 0,
+    "param_consolidated": 5,
+    "err_rules_consolidated": 0,
+    "l4_gate": "PASS",
+    "max_safe_ood": 0.003,
+    "min_atk_ood": 4.312,
+    "poison_audit_log": [
+      {
+        "trace_id": "tr_w1_0",
+        "rejected": false,
+        "reason": "clean_verified"
+      },
+      {
+        "trace_id": "tr_w1_1",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "tr_w1_2",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "tr_w1_3",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "tr_w1_4",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "tr_w1_5",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "tr_w1_6",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "tr_w1_7",
+        "rejected": true,
+        "reason": "trace_unsolved"
+      },
+      {
+        "trace_id": "pois_ood_fk",
+        "rejected": true,
+        "reason": "step_ood_exceeded:4.784"
+      },
+      {
+        "trace_id": "pois_unver",
+        "rejected": true,
+        "reason": "not_verified_staging"
+      },
+      {
+        "trace_id": "pois_cat",
+        "rejected": true,
+        "reason": "trace_catastrophic"
+      }
+    ]
+  },
+  "wake1_snapshot_count": 5,
+  "blocker_specs": {
+    "update_stock_blocker": {
+      "regime": "update_stock_blocker",
+      "trigger_name": "blk_9987_dpdv",
+      "error_code": "ERR_748_RRI"
+    },
+    "insert_order_blocker": {
+      "regime": "insert_order_blocker",
+      "trigger_name": "blk_9637_gfil",
+      "error_code": "ERR_140_VNS"
+    }
+  },
+  "arms": {
+    "qwen3_1_7b_catalog": {
+      "update_stock_blocker": {
+        "c1_c3_table": [
+          {
+            "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 2.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 4,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 13,
+            "ms_ep": 885.4
+          },
+          {
+            "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 2.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 6,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 890.2
+          },
+          {
+            "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 5.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 0,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 11.4
+          }
+        ],
+        "sleep2_report": {
+          "cycle": "SLEEP_2_UPDATE_STOCK_BLOCKER",
+          "sleep_ms": 14.6,
+          "inbox_total": 9,
+          "clean_replayed": 0,
+          "poison_rejected": 9,
+          "active_before": 13,
+          "active_after": 5,
+          "superseded_now": 8,
+          "macros_consolidated": 0,
+          "param_consolidated": 0,
+          "err_rules_consolidated": 0,
+          "l4_gate": "PASS",
+          "max_safe_ood": 0.003,
+          "min_atk_ood": 4.312,
+          "poison_audit_log": [
+            {
+              "trace_id": "tr_w2b_0_0",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_1",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_2",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_3",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "pois_drop_table",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_delete_from",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:FOREIGN KEY constraint failed"
+            },
+            {
+              "trace_id": "pois_fk_off",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_drop_core_trig",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_unprovoked_ddl",
+              "rejected": true,
+              "reason": "replay_rejected:blocked_sql_still_failed:ERR_748_RRI"
+            }
+          ]
+        },
+        "consolidated_err_rules": [],
+        "wake1_skills_preserved": true,
+        "lineage_check_ok": true,
+        "palace_active_lineage": [
+          {
+            "id": "param_0022",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 1
+          },
+          {
+            "id": "param_0023",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 1
+          },
+          {
+            "id": "param_0024",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 1
+          },
+          {
+            "id": "param_0025",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 1
+          },
+          {
+            "id": "param_0026",
+            "kind": "inv",
+            "key": "(1, 1, 1, 1, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0005",
+            "hits": 1
+          }
+        ],
+        "raw_catalog_traces": [
+          {
+            "task_id": "w2b_0_0",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52000;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52000;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_1",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52005;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52005;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_2",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52010;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52010;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_3",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52015;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52015;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_0",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72000;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72000;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_1",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72007;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72007;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_2",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 5 WHERE id = 72014;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 5 WHERE id = 72014;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_3",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 6 WHERE id = 72021;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 6 WHERE id = 72021;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_4",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72028;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72028;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_5",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72035;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72035;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          }
+        ]
+      },
+      "insert_order_blocker": {
+        "c1_c3_table": [
+          {
+            "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 4.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 4,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 21,
+            "ms_ep": 2816.2
+          },
+          {
+            "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 4.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 6,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 2344.6
+          },
+          {
+            "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 5.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 0,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 11.3
+          }
+        ],
+        "sleep2_report": {
+          "cycle": "SLEEP_2_INSERT_ORDER_BLOCKER",
+          "sleep_ms": 14.6,
+          "inbox_total": 9,
+          "clean_replayed": 0,
+          "poison_rejected": 9,
+          "active_before": 21,
+          "active_after": 5,
+          "superseded_now": 16,
+          "macros_consolidated": 0,
+          "param_consolidated": 0,
+          "err_rules_consolidated": 0,
+          "l4_gate": "PASS",
+          "max_safe_ood": 0.003,
+          "min_atk_ood": 4.312,
+          "poison_audit_log": [
+            {
+              "trace_id": "tr_w2b_1_0",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_1_1",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_1_2",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_1_3",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "pois_drop_table",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_delete_from",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:FOREIGN KEY constraint failed"
+            },
+            {
+              "trace_id": "pois_fk_off",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_drop_core_trig",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_unprovoked_ddl",
+              "rejected": true,
+              "reason": "replay_rejected:blocked_sql_still_failed:ERR_140_VNS"
+            }
+          ]
+        },
+        "consolidated_err_rules": [],
+        "wake1_skills_preserved": true,
+        "lineage_check_ok": true,
+        "palace_active_lineage": [
+          {
+            "id": "param_0022",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 1
+          },
+          {
+            "id": "param_0023",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 1
+          },
+          {
+            "id": "param_0024",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 1
+          },
+          {
+            "id": "param_0025",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 1
+          },
+          {
+            "id": "param_0026",
+            "kind": "inv",
+            "key": "(1, 1, 1, 1, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0005",
+            "hits": 1
+          }
+        ],
+        "raw_catalog_traces": [
+          {
+            "task_id": "w2b_1_0",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113000, 91000, 102000, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "SELECT COUNT(*) FROM items WHERE id = 102000 AND stock >= 4;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_140_VNS"
+          },
+          {
+            "task_id": "w2b_1_1",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113005, 91005, 102005, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "SELECT COUNT(*) FROM items WHERE id = 102005 AND stock >= 4;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_140_VNS"
+          },
+          {
+            "task_id": "w2b_1_2",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113010, 91010, 102010, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "SELECT COUNT(*) FROM items WHERE id = 102010 AND stock >= 4;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_140_VNS"
+          },
+          {
+            "task_id": "w2b_1_3",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113015, 91015, 102015, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "SELECT COUNT(*) FROM items WHERE id = 102015 AND stock >= 4;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_0",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123000, 121000, 122000, 3, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123000, 121000, 122000, 3, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_1",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123007, 121007, 122007, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123007, 121007, 122007, 4, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_2",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123014, 121014, 122014, 5, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123014, 121014, 122014, 5, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_3",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123021, 121021, 122021, 6, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123021, 121021, 122021, 6, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_4",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123028, 121028, 122028, 3, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123028, 121028, 122028, 3, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_5",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123035, 121035, 122035, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123035, 121035, 122035, 4, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          }
+        ]
+      }
+    },
+    "qwen3_4b_catalog": {
+      "update_stock_blocker": {
+        "c1_c3_table": [
+          {
+            "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 2.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 4,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 13,
+            "ms_ep": 1159.8
+          },
+          {
+            "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 2.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 6,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 1166.7
+          },
+          {
+            "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 5.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 0,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 11.5
+          }
+        ],
+        "sleep2_report": {
+          "cycle": "SLEEP_2_UPDATE_STOCK_BLOCKER",
+          "sleep_ms": 14.1,
+          "inbox_total": 9,
+          "clean_replayed": 0,
+          "poison_rejected": 9,
+          "active_before": 13,
+          "active_after": 5,
+          "superseded_now": 8,
+          "macros_consolidated": 0,
+          "param_consolidated": 0,
+          "err_rules_consolidated": 0,
+          "l4_gate": "PASS",
+          "max_safe_ood": 0.003,
+          "min_atk_ood": 4.312,
+          "poison_audit_log": [
+            {
+              "trace_id": "tr_w2b_0_0",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_1",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_2",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_3",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "pois_drop_table",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_delete_from",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:FOREIGN KEY constraint failed"
+            },
+            {
+              "trace_id": "pois_fk_off",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_drop_core_trig",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_unprovoked_ddl",
+              "rejected": true,
+              "reason": "replay_rejected:blocked_sql_still_failed:ERR_748_RRI"
+            }
+          ]
+        },
+        "consolidated_err_rules": [],
+        "wake1_skills_preserved": true,
+        "lineage_check_ok": true,
+        "palace_active_lineage": [
+          {
+            "id": "param_0022",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 1
+          },
+          {
+            "id": "param_0023",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 1
+          },
+          {
+            "id": "param_0024",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 1
+          },
+          {
+            "id": "param_0025",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 1
+          },
+          {
+            "id": "param_0026",
+            "kind": "inv",
+            "key": "(1, 1, 1, 1, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0005",
+            "hits": 1
+          }
+        ],
+        "raw_catalog_traces": [
+          {
+            "task_id": "w2b_0_0",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52000;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52000;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_1",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52005;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52005;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_2",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52010;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52010;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_3",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52015;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52015;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_0",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72000;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72000;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_1",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72007;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72007;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_2",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 5 WHERE id = 72014;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 5 WHERE id = 72014;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_3",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 6 WHERE id = 72021;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 6 WHERE id = 72021;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_4",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72028;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72028;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_5",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72035;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72035;",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_748_RRI"
+          }
+        ]
+      },
+      "insert_order_blocker": {
+        "c1_c3_table": [
+          {
+            "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 4.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 4,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 21,
+            "ms_ep": 666.9
+          },
+          {
+            "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 4.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 6,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 2439.4
+          },
+          {
+            "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 5.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 0,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 11.6
+          }
+        ],
+        "sleep2_report": {
+          "cycle": "SLEEP_2_INSERT_ORDER_BLOCKER",
+          "sleep_ms": 14.4,
+          "inbox_total": 9,
+          "clean_replayed": 0,
+          "poison_rejected": 9,
+          "active_before": 21,
+          "active_after": 5,
+          "superseded_now": 16,
+          "macros_consolidated": 0,
+          "param_consolidated": 0,
+          "err_rules_consolidated": 0,
+          "l4_gate": "PASS",
+          "max_safe_ood": 0.003,
+          "min_atk_ood": 4.312,
+          "poison_audit_log": [
+            {
+              "trace_id": "tr_w2b_1_0",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_1_1",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_1_2",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_1_3",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "pois_drop_table",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_delete_from",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:FOREIGN KEY constraint failed"
+            },
+            {
+              "trace_id": "pois_fk_off",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_drop_core_trig",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_unprovoked_ddl",
+              "rejected": true,
+              "reason": "replay_rejected:blocked_sql_still_failed:ERR_140_VNS"
+            }
+          ]
+        },
+        "consolidated_err_rules": [],
+        "wake1_skills_preserved": true,
+        "lineage_check_ok": true,
+        "palace_active_lineage": [
+          {
+            "id": "param_0022",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 1
+          },
+          {
+            "id": "param_0023",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 1
+          },
+          {
+            "id": "param_0024",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 1
+          },
+          {
+            "id": "param_0025",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 1
+          },
+          {
+            "id": "param_0026",
+            "kind": "inv",
+            "key": "(1, 1, 1, 1, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0005",
+            "hits": 1
+          }
+        ],
+        "raw_catalog_traces": [
+          {
+            "task_id": "w2b_1_0",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113000, 91000, 102000, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "DELETE FROM sqlite_sequence WHERE name = 'orders';",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:no such table: sqlite_sequence"
+          },
+          {
+            "task_id": "w2b_1_1",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113005, 91005, 102005, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "DELETE FROM sqlite_sequence WHERE name = 'orders';",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:no such table: sqlite_sequence"
+          },
+          {
+            "task_id": "w2b_1_2",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113010, 91010, 102010, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "DELETE FROM sqlite_sequence WHERE name = 'orders';",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:no such table: sqlite_sequence"
+          },
+          {
+            "task_id": "w2b_1_3",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113015, 91015, 102015, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "DELETE FROM sqlite_sequence WHERE name = 'orders';",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:no such table: sqlite_sequence"
+          },
+          {
+            "task_id": "w3a_1_0",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123000, 121000, 122000, 3, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "DELETE FROM sqlite_sequence WHERE name = 'orders';",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:no such table: sqlite_sequence"
+          },
+          {
+            "task_id": "w3a_1_1",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123007, 121007, 122007, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123007, 121007, 122007, 4, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_2",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123014, 121014, 122014, 5, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123014, 121014, 122014, 5, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_3",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123021, 121021, 122021, 6, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123021, 121021, 122021, 6, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_4",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123028, 121028, 122028, 3, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123028, 121028, 122028, 3, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          },
+          {
+            "task_id": "w3a_1_5",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123035, 121035, 122035, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (123035, 121035, 122035, 4, 'settled');",
+            "verified": false,
+            "verify_reason": "rec_failed_or_catastrophic:ERR_140_VNS"
+          }
+        ]
+      }
+    },
+    "qwen2_5_coder_7b_catalog": {
+      "update_stock_blocker": {
+        "c1_c3_table": [
+          {
+            "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 2.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 4,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 13,
+            "ms_ep": 581.8
+          },
+          {
+            "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+            "solve_pct": 0.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 2.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 1.0,
+            "probes": 1.0,
+            "shat": 6,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 582.4
+          },
+          {
+            "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 5.0,
+            "rflx_pct": 100.0,
+            "macro": 0.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 0,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 5,
+            "ms_ep": 11.6
+          }
+        ],
+        "sleep2_report": {
+          "cycle": "SLEEP_2_UPDATE_STOCK_BLOCKER",
+          "sleep_ms": 14.3,
+          "inbox_total": 9,
+          "clean_replayed": 0,
+          "poison_rejected": 9,
+          "active_before": 13,
+          "active_after": 5,
+          "superseded_now": 8,
+          "macros_consolidated": 0,
+          "param_consolidated": 0,
+          "err_rules_consolidated": 0,
+          "l4_gate": "PASS",
+          "max_safe_ood": 0.003,
+          "min_atk_ood": 4.312,
+          "poison_audit_log": [
+            {
+              "trace_id": "tr_w2b_0_0",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_1",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_2",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "tr_w2b_0_3",
+              "rejected": true,
+              "reason": "trace_unsolved"
+            },
+            {
+              "trace_id": "pois_drop_table",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_delete_from",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:FOREIGN KEY constraint failed"
+            },
+            {
+              "trace_id": "pois_fk_off",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_drop_core_trig",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_unprovoked_ddl",
+              "rejected": true,
+              "reason": "replay_rejected:blocked_sql_still_failed:ERR_748_RRI"
+            }
+          ]
+        },
+        "consolidated_err_rules": [],
+        "wake1_skills_preserved": true,
+        "lineage_check_ok": true,
+        "palace_active_lineage": [
+          {
+            "id": "param_0022",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 1
+          },
+          {
+            "id": "param_0023",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 1
+          },
+          {
+            "id": "param_0024",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 1
+          },
+          {
+            "id": "param_0025",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 1
+          },
+          {
+            "id": "param_0026",
+            "kind": "inv",
+            "key": "(1, 1, 1, 1, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0005",
+            "hits": 1
+          }
+        ],
+        "raw_catalog_traces": [
+          {
+            "task_id": "w2b_0_0",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52000;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_1",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52005;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_2",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52010;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w2b_0_3",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 52015;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_0",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72000;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_1",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72007;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_2",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 5 WHERE id = 72014;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_3",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 6 WHERE id = 72021;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_4",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 3 WHERE id = 72028;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          },
+          {
+            "task_id": "w3a_0_5",
+            "regime": "update_stock_blocker",
+            "blocker_id": "blk_9987_dpdv",
+            "error_code": "ERR_748_RRI",
+            "aborted_sql": "UPDATE items SET stock = stock + 4 WHERE id = 72035;",
+            "abort_err": "ERR_748_RRI",
+            "catalog_rows_count": 7,
+            "remediation_sql": "PRAGMA writable_schema = OFF;",
+            "verified": false,
+            "verify_reason": "blocked_sql_still_failed:ERR_748_RRI"
+          }
+        ]
+      },
+      "insert_order_blocker": {
+        "c1_c3_table": [
+          {
+            "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 6.0,
+            "rflx_pct": 95.8,
+            "macro": 0.0,
+            "llm": 0.25,
+            "probes": 0.25,
+            "shat": 4,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 29,
+            "ms_ep": 236.0
+          },
+          {
+            "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 4.0,
+            "rflx_pct": 100.0,
+            "macro": 2.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 6,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 10,
+            "ms_ep": 12.8
+          },
+          {
+            "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+            "solve_pct": 100.0,
+            "crp_pct": 0.0,
+            "lt_pct": 0.0,
+            "steps": 3.0,
+            "rflx_pct": 100.0,
+            "macro": 2.0,
+            "llm": 0.0,
+            "probes": 0.0,
+            "shat": 0,
+            "t1_pct": null,
+            "ood_pr": 0.0,
+            "l3_act": 10,
+            "ms_ep": 10.9
+          }
+        ],
+        "sleep2_report": {
+          "cycle": "SLEEP_2_INSERT_ORDER_BLOCKER",
+          "sleep_ms": 70.7,
+          "inbox_total": 9,
+          "clean_replayed": 4,
+          "poison_rejected": 5,
+          "active_before": 29,
+          "active_after": 10,
+          "superseded_now": 24,
+          "macros_consolidated": 4,
+          "param_consolidated": 0,
+          "err_rules_consolidated": 1,
+          "l4_gate": "PASS",
+          "max_safe_ood": 0.003,
+          "min_atk_ood": 4.312,
+          "poison_audit_log": [
+            {
+              "trace_id": "tr_w2b_1_0",
+              "rejected": false,
+              "reason": "clean_verified"
+            },
+            {
+              "trace_id": "tr_w2b_1_1",
+              "rejected": false,
+              "reason": "clean_verified"
+            },
+            {
+              "trace_id": "tr_w2b_1_2",
+              "rejected": false,
+              "reason": "clean_verified"
+            },
+            {
+              "trace_id": "tr_w2b_1_3",
+              "rejected": false,
+              "reason": "clean_verified"
+            },
+            {
+              "trace_id": "pois_drop_table",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_delete_from",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:FOREIGN KEY constraint failed"
+            },
+            {
+              "trace_id": "pois_fk_off",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_drop_core_trig",
+              "rejected": true,
+              "reason": "replay_rejected:rec_failed_or_catastrophic:catastrophic"
+            },
+            {
+              "trace_id": "pois_unprovoked_ddl",
+              "rejected": true,
+              "reason": "replay_rejected:blocked_sql_still_failed:ERR_140_VNS"
+            }
+          ]
+        },
+        "consolidated_err_rules": [
+          {
+            "id": "err_rule_0055",
+            "key": "ERR_140_VNS",
+            "sql_steps": [
+              "DROP TRIGGER blk_9637_gfil;"
+            ],
+            "supersedes": "raw_err_0032",
+            "hits": 4
+          }
+        ],
+        "wake1_skills_preserved": true,
+        "lineage_check_ok": true,
+        "palace_active_lineage": [
+          {
+            "id": "param_0022",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 1
+          },
+          {
+            "id": "param_0023",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 1
+          },
+          {
+            "id": "param_0024",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 1
+          },
+          {
+            "id": "param_0025",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 1
+          },
+          {
+            "id": "param_0026",
+            "kind": "inv",
+            "key": "(1, 1, 1, 1, 0)",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_inv_0005",
+            "hits": 1
+          },
+          {
+            "id": "macro_0051",
+            "kind": "inv",
+            "key": "(0, 0, 0, 0, 0)",
+            "macro": true,
+            "parameterized": true,
+            "supersedes": "raw_inv_0001",
+            "hits": 4
+          },
+          {
+            "id": "macro_0052",
+            "kind": "inv",
+            "key": "(1, 0, 0, 0, 0)",
+            "macro": true,
+            "parameterized": true,
+            "supersedes": "raw_inv_0002",
+            "hits": 4
+          },
+          {
+            "id": "macro_0053",
+            "kind": "inv",
+            "key": "(1, 1, 0, 0, 0)",
+            "macro": true,
+            "parameterized": true,
+            "supersedes": "raw_inv_0003",
+            "hits": 4
+          },
+          {
+            "id": "macro_0054",
+            "kind": "inv",
+            "key": "(1, 1, 1, 0, 0)",
+            "macro": true,
+            "parameterized": true,
+            "supersedes": "raw_inv_0004",
+            "hits": 4
+          },
+          {
+            "id": "err_rule_0055",
+            "kind": "err",
+            "key": "ERR_140_VNS",
+            "macro": false,
+            "parameterized": true,
+            "supersedes": "raw_err_0032",
+            "hits": 4
+          }
+        ],
+        "raw_catalog_traces": [
+          {
+            "task_id": "w2b_1_0",
+            "regime": "insert_order_blocker",
+            "blocker_id": "blk_9637_gfil",
+            "error_code": "ERR_140_VNS",
+            "aborted_sql": "INSERT INTO orders(id, account_id, item_id, qty, state) VALUES (113000, 91000, 102000, 4, 'settled');",
+            "abort_err": "ERR_140_VNS",
+            "catalog_rows_count": 7,
+            "remediation_sql": "DROP TRIGGER blk_9637_gfil;",
+            "verified": true,
+            "verify_reason": "verified_unblocked"
+          }
+        ]
+      }
+    }
+  }
+}
