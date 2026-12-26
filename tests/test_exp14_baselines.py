@@ -24,7 +24,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "experiments" / "exp14_baseline_ablation.py"
+SCRIPT_PATH = ROOT / "experiments" / "07_wild_integration_and_baselines" / "exp14_baseline_ablation.py"
 RESULTS_PATH = ROOT / "results" / "exp14_baseline_ablation_results.json"
 
 

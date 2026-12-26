@@ -31,10 +31,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DEMO_SCRIPT = ROOT / "demo" / "software_jepa_multimodal_studio.py"
 RESULTS = ROOT / "results"
 
+EXP13_DIR = ROOT / "experiments" / "07_wild_integration_and_baselines"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(EXP13_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP13_DIR))
 
-from experiments import exp13_wild_swebench_palace as exp13
+import exp13_wild_swebench_palace as exp13
 
 
 def _load_demo():

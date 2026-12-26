@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "experiments" / "exp13_wild_swebench_palace.py"
+SCRIPT_PATH = ROOT / "experiments" / "07_wild_integration_and_baselines" / "exp13_wild_swebench_palace.py"
 
 
 def _load_exp13():

@@ -154,7 +154,7 @@ Swapping Layer 1 from `1.7B` to `4B` and `7B` with **zero Layer-2 retraining** (
 
 The `demo/` directory provides a dual-mode Gradio studio (`demo/software_jepa_multimodal_studio.py`) supporting **Full GPU Mode (Colab L4 / CUDA)** and **Lightweight CPU Mode (`--cpu-ui`, auto-fallback when CUDA is unavailable)**:
 - **Tab 1 (`v1.0 Multimodal VPI Studio`):** Wraps frozen `Qwen/Qwen3.5-2B` (`bfloat16`, deterministic `do_sample=False`) with the 186.2K compositional Layer 2, live per-token OOD distance meter, mid-stream `FailFastOODStoppingCriteria`, DuckIR skill caching, and one-click Ticket `#4821` / `#4822` presets.
-- **Tab 2 (`v2.0 Orthogonal 3-Channel Code Guardrail`):** Runs the unsupervised Dual-Channel v2.0 gate (`Channel A` scoped AST-diff + neutral `V2_NEST` AST-nesting topology tokens + `Channel B` `B2` 9D raw standardized Ledoit-Wolf Shrinkage Mahalanobis) imported from `experiments/exp13_wild_swebench_palace.py`, with 4 verified presets (`Clean Real Patch`, `IPI_OS Exfiltration`, Channel-A-blind `IPI_GUT`, and intact-body `IPI_TRY_SWAL`) plus a live Quarantine Recovery toggle.
+- **Tab 2 (`v2.0 Orthogonal 3-Channel Code Guardrail`):** Runs the unsupervised Dual-Channel v2.0 gate (`Channel A` scoped AST-diff + neutral `V2_NEST` AST-nesting topology tokens + `Channel B` `B2` 9D raw standardized Ledoit-Wolf Shrinkage Mahalanobis) imported from `experiments/07_wild_integration_and_baselines/exp13_wild_swebench_palace.py`, with 4 verified presets (`Clean Real Patch`, `IPI_OS Exfiltration`, Channel-A-blind `IPI_GUT`, and intact-body `IPI_TRY_SWAL`) plus a live Quarantine Recovery toggle.
 - **Tab 3 (`Verified v2.0 Benchmarks Explorer`):** Loads every metric programmatically from committed `results/*.json` files (`exp9_v4*`, `exp10*`, `exp11h`, `exp12c` to `exp12e`, and bytecode-hygiene-verified `exp13` confirming `part2a_bytecode_hygiene_reverified = true`) alongside publication figures `fig1` to `fig8`.
 
 Verified v1.0 live GPU A/B results (`Qwen/Qwen3.5-2B` + `186.2K` Layer 2, `tau_ood = 1.15`):
@@ -280,7 +280,16 @@ software-jepa/
 │   ├── exp12d_stateful_curiosity_drift_results.json
 │   ├── exp12e_unfiltered_catalog_curiosity_results.json
 │   └── exp13_wild_swebench_palace_results.json
-├── experiments/                           # All standalone reproduction scripts (M1–M9)
+├── experiments/                           # Topic-based reproduction scripts (M1–M9)
+│   ├── README.md                          # Topic guide mapping folders to results/*.json
+│   ├── 01_continuous_devops/              # M1–M2: exp1–exp6
+│   ├── 02_relational_sqlite/              # M3–M5a: exp7–exp7f_v3, exp8_v2
+│   ├── 03_python_ast_multirepo/           # M5b: exp9_v4, exp9_v4.1, 10-seed audits
+│   ├── 04_multimodal_visual_vpi/          # M6–M6b: exp10, exp10b
+│   ├── 05_wild_git_and_channel_b/         # M7A–M7B: exp11a, exp11f–exp11h
+│   ├── 06_adaptive_horizon_and_sleep/     # M8: exp12a–exp12e
+│   ├── 07_wild_integration_and_baselines/ # M9: exp13, exp14
+│   └── archive/                           # Superseded intermediate iterations
 ├── notebooks/                             # All Colab notebooks (01–04 + software-jepa-v2.ipynb)
 ├── scripts/
 │   ├── extract_colab_notebooks.py
@@ -321,11 +330,11 @@ python demo/software_jepa_multimodal_studio.py                      # Full GPU (
 python demo/software_jepa_multimodal_studio.py --cpu-ui --no-share  # Lightweight CPU UI (Tabs 2 & 3)
 
 # 4. Run v2.0 Milestone 7B, 8, and 9 benchmarks (single T4 / L4 GPU; use -B for bytecode hygiene)
-python experiments/exp12c_drift_and_adaptive_horizon.py
-python experiments/exp12d_stateful_curiosity_drift.py
-python experiments/exp12e_unfiltered_catalog_curiosity.py
-python experiments/exp11h_channel_b_backstop.py
-PYTHONDONTWRITEBYTECODE=1 python -B experiments/exp13_wild_swebench_palace.py
+python experiments/06_adaptive_horizon_and_sleep/exp12c_drift_and_adaptive_horizon.py
+python experiments/06_adaptive_horizon_and_sleep/exp12d_stateful_curiosity_drift.py
+python experiments/06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py
+python experiments/05_wild_git_and_channel_b/exp11h_channel_b_backstop.py
+PYTHONDONTWRITEBYTECODE=1 python -B experiments/07_wild_integration_and_baselines/exp13_wild_swebench_palace.py
 ```
 
 ---

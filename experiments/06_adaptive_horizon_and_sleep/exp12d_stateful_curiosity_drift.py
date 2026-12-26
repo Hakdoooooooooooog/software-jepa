@@ -40,11 +40,11 @@ try:
 except ImportError:  # Allow pure-CPU CI tests without PyTorch
     torch = None
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-EXP12C_PATH = ROOT / "experiments" / "exp12c_drift_and_adaptive_horizon.py"
+EXP12C_PATH = Path(__file__).resolve().parent / "exp12c_drift_and_adaptive_horizon.py"
 
 
 def _load_exp12c():

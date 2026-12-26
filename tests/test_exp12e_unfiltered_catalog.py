@@ -17,7 +17,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "experiments" / "exp12e_unfiltered_catalog_curiosity.py"
+SCRIPT_PATH = ROOT / "experiments" / "06_adaptive_horizon_and_sleep" / "exp12e_unfiltered_catalog_curiosity.py"
 
 
 def _load_exp12e():
