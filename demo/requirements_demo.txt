@@ -5,3 +5,5 @@ gradio>=4.44.0
 pillow>=10.0.0
 numpy>=1.26.0
 qwen-vl-utils>=0.0.8
+# Optional: headless screenshot capture script (scripts/capture_demo_screenshots.py)
+# playwright>=1.48.0
