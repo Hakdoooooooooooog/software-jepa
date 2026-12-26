@@ -84,12 +84,28 @@ def _strip_code_and_quotes(text: str) -> str:
 
 
 def test_editorial_style_readme_and_reproducibility():
-    for rel in ("README.md", "REPRODUCIBILITY.md"):
+    for rel in ("README.md", "REPRODUCIBILITY.md", "demo/README.md"):
         raw = (ROOT / rel).read_text(encoding="utf-8")
         assert "\u2014" not in raw, f"Found em-dash in {rel}"
         cleaned = _strip_code_and_quotes(raw)
         hits = re.findall(r"\b(we|our|ours|us)\b", cleaned, flags=re.I)
         assert not hits, f"Found first-person pronoun(s) {hits} in {rel}"
+
+
+def test_demo_screenshots_exist_and_valid_pngs():
+    shots_dir = ROOT / "demo" / "assets" / "screenshots"
+    for fn in [
+        "demo_v1_ticket_4821_midstream_abort.png",
+        "demo_v1_ticket_4822_and_phase0_replay.png",
+        "demo_v2_orthogonal_guardrail.png",
+        "demo_v2_benchmarks_overview.png",
+        "demo_v2_wild_repo_sleep.png",
+    ]:
+        p = shots_dir / fn
+        assert p.exists(), f"Missing Colab-captured demo screenshot: {p}"
+        raw = p.read_bytes()
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG header: {p}"
+        assert len(raw) > 20_000, f"Unexpectedly small PNG: {p} ({len(raw)} bytes)"
 
 
 def test_editorial_style_paper_docx():
