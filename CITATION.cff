@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use Software-JEPA or its benchmark artifacts, please cite this technical report."
+title: "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents"
+type: software
+version: "1.0.0"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/Hakdoooooooooooog/software-jepa"
+authors:
+  - family-names: "Hicap"
+    given-names: "Darenz Jasper"
+    affiliation: "Independent Researcher"
+  - name: "Gemini (AI Research Co-Partner)"
+keywords:
+  - world-models
+  - jepa
+  - llm-agents
+  - runtime-safety
+  - visual-prompt-injection
+  - continual-learning
+  - sleep-consolidation
+  - zero-retraining
+preferred-citation:
+  type: report
+  title: "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents"
+  authors:
+    - family-names: "Hicap"
+      given-names: "Darenz Jasper"
+    - name: "Gemini"
+  year: 2026
+  month: 12
+  notes: "Technical Report v1.0, Milestones 1--8 (exp1--exp12b)"

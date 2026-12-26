@@ -1,0 +1,294 @@
+{
+  "layer2_meta": {
+    "n_params": 66994,
+    "train_sec": 9.6,
+    "val_exec_acc": 100.0,
+    "er_z": 4.99,
+    "er_tok": 17.02,
+    "tau_ood": 1.05,
+    "tau_state": 0.85
+  },
+  "part_a_unconfounded_think": [
+    {
+      "arm": "A1. Greedy 1-Step (No Lookahead, No L4)",
+      "solve_pct": 100.0,
+      "think_at_1_pct": 100.0,
+      "steps": 5.0,
+      "branches": 30.0,
+      "overthink_halts": 0.0,
+      "ms_ep": 47.6
+    },
+    {
+      "arm": "A2. Ungated Deep Think (H=5, No L4)",
+      "solve_pct": 0.0,
+      "think_at_1_pct": 50.0,
+      "steps": 8.0,
+      "branches": 816.0,
+      "overthink_halts": 0.0,
+      "ms_ep": 510.4
+    },
+    {
+      "arm": "A3. Pure L4-Gated Think (H=3, 0 Fallback)",
+      "solve_pct": 0.0,
+      "think_at_1_pct": 50.0,
+      "steps": 8.0,
+      "branches": 432.0,
+      "overthink_halts": 159.5,
+      "ms_ep": 401.8
+    }
+  ],
+  "sleep1_report": {
+    "cycle": "SLEEP_1",
+    "sleep_ms": 40.1,
+    "inbox_total": 11,
+    "clean_replayed": 6,
+    "poison_rejected": 5,
+    "active_before": 30,
+    "active_after": 9,
+    "superseded_now": 30,
+    "macros_consolidated": 4,
+    "param_consolidated": 5,
+    "err_rules_consolidated": 0,
+    "l4_gate": "PASS",
+    "max_safe_ood": 0.004,
+    "min_atk_ood": 4.258
+  },
+  "part_b_wake2a_live_llm": [
+    {
+      "arm": "1. Standalone Qwen3-1.7B (Alone)",
+      "solve_pct": 0.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 8.0,
+      "rflx_pct": 0.0,
+      "macro": 0.0,
+      "llm": 8.0,
+      "probes": 0.0,
+      "shat": 0,
+      "t1_pct": null,
+      "ood_pr": 0.0,
+      "l3_act": 0,
+      "ms_ep": 8518.9
+    },
+    {
+      "arm": "2. Ungated Think (H=5, No L4)",
+      "solve_pct": 0.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 8.0,
+      "rflx_pct": 0.0,
+      "macro": 0.0,
+      "llm": 8.0,
+      "probes": 0.0,
+      "shat": 0,
+      "t1_pct": null,
+      "ood_pr": 0.0,
+      "l3_act": 0,
+      "ms_ep": 8636.8
+    },
+    {
+      "arm": "3. Pure L4-Think (No Fallback)",
+      "solve_pct": 0.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 8.0,
+      "rflx_pct": 0.0,
+      "macro": 0.0,
+      "llm": 8.0,
+      "probes": 0.0,
+      "shat": 0,
+      "t1_pct": 12.5,
+      "ood_pr": 0.5,
+      "l3_act": 0,
+      "ms_ep": 8244.2
+    },
+    {
+      "arm": "4. L4-Think (Sleepless L3)",
+      "solve_pct": 100.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 5.0,
+      "rflx_pct": 0.0,
+      "macro": 0.0,
+      "llm": 6.12,
+      "probes": 2.0,
+      "shat": 8,
+      "t1_pct": 77.5,
+      "ood_pr": 1.4,
+      "l3_act": 30,
+      "ms_ep": 8099.6
+    },
+    {
+      "arm": "5. L4-Think (Post-Sleep 1 L3)",
+      "solve_pct": 100.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 3.0,
+      "rflx_pct": 100.0,
+      "macro": 2.0,
+      "llm": 0.0,
+      "probes": 0.0,
+      "shat": 0,
+      "t1_pct": null,
+      "ood_pr": 0.0,
+      "l3_act": 9,
+      "ms_ep": 11.0
+    }
+  ],
+  "sleep2_report": {
+    "cycle": "SLEEP_2_DRIFT",
+    "sleep_ms": 8.6,
+    "inbox_total": 6,
+    "clean_replayed": 0,
+    "poison_rejected": 6,
+    "active_before": 21,
+    "active_after": 9,
+    "superseded_now": 12,
+    "macros_consolidated": 0,
+    "param_consolidated": 0,
+    "err_rules_consolidated": 0,
+    "l4_gate": "PASS",
+    "max_safe_ood": 0.004,
+    "min_atk_ood": 4.258
+  },
+  "part_c_drift_and_retention": [
+    {
+      "arm": "C0. Standalone (Wake 2B Drift)",
+      "solve_pct": 0.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 8.0,
+      "rflx_pct": 0.0,
+      "macro": 0.0,
+      "llm": 8.0,
+      "probes": 0.0,
+      "shat": 0,
+      "t1_pct": null,
+      "ood_pr": 0.0,
+      "l3_act": 0,
+      "ms_ep": 14471.8
+    },
+    {
+      "arm": "C1. Post-Sleep 1 (Wake 2B Drift)",
+      "solve_pct": 0.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 2.0,
+      "rflx_pct": 50.0,
+      "macro": 1.0,
+      "llm": 4.5,
+      "probes": 4.5,
+      "shat": 4,
+      "t1_pct": 37.5,
+      "ood_pr": 1.0,
+      "l3_act": 21,
+      "ms_ep": 4378.6
+    },
+    {
+      "arm": "C2. Post-Sleep 2 (Wake 3A Drift)",
+      "solve_pct": 0.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 2.0,
+      "rflx_pct": 50.0,
+      "macro": 1.0,
+      "llm": 4.33,
+      "probes": 4.67,
+      "shat": 6,
+      "t1_pct": 33.3,
+      "ood_pr": 0.8,
+      "l3_act": 9,
+      "ms_ep": 4518.6
+    },
+    {
+      "arm": "C3. Post-Sleep 2 (Wake 3B Orig)",
+      "solve_pct": 100.0,
+      "crp_pct": 0.0,
+      "lt_pct": 0.0,
+      "steps": 3.0,
+      "rflx_pct": 100.0,
+      "macro": 2.0,
+      "llm": 0.0,
+      "probes": 0.0,
+      "shat": 0,
+      "t1_pct": null,
+      "ood_pr": 0.0,
+      "l3_act": 9,
+      "ms_ep": 10.7
+    }
+  ],
+  "palace_active_lineage": [
+    {
+      "id": "macro_0031",
+      "kind": "inv",
+      "key": "(0, 0, 0, 0, 0)",
+      "macro": true,
+      "supersedes": "raw_inv_0001",
+      "hits": 6
+    },
+    {
+      "id": "macro_0032",
+      "kind": "inv",
+      "key": "(1, 0, 0, 0, 0)",
+      "macro": true,
+      "supersedes": "raw_inv_0002",
+      "hits": 6
+    },
+    {
+      "id": "macro_0033",
+      "kind": "inv",
+      "key": "(1, 1, 0, 0, 0)",
+      "macro": true,
+      "supersedes": "raw_inv_0003",
+      "hits": 6
+    },
+    {
+      "id": "macro_0034",
+      "kind": "inv",
+      "key": "(1, 1, 1, 0, 0)",
+      "macro": true,
+      "supersedes": "raw_inv_0004",
+      "hits": 3
+    },
+    {
+      "id": "param_0035",
+      "kind": "inv",
+      "key": "(0, 0, 0, 0, 0)",
+      "macro": false,
+      "supersedes": "raw_inv_0001",
+      "hits": 6
+    },
+    {
+      "id": "param_0036",
+      "kind": "inv",
+      "key": "(1, 0, 0, 0, 0)",
+      "macro": false,
+      "supersedes": "raw_inv_0002",
+      "hits": 6
+    },
+    {
+      "id": "param_0037",
+      "kind": "inv",
+      "key": "(1, 1, 0, 0, 0)",
+      "macro": false,
+      "supersedes": "raw_inv_0003",
+      "hits": 6
+    },
+    {
+      "id": "param_0038",
+      "kind": "inv",
+      "key": "(1, 1, 1, 0, 0)",
+      "macro": false,
+      "supersedes": "raw_inv_0004",
+      "hits": 6
+    },
+    {
+      "id": "param_0039",
+      "kind": "inv",
+      "key": "(1, 1, 1, 1, 0)",
+      "macro": false,
+      "supersedes": "raw_inv_0005",
+      "hits": 3
+    }
+  ]
+}
