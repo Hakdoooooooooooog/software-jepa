@@ -70,13 +70,15 @@ PYTHONDONTWRITEBYTECODE=1 python -B experiments/exp13_wild_swebench_palace.py
 
 ## 4. SHA256 Checksums for Verified v2.0 Result Artifacts (`results/`)
 
-| Result JSON Artifact | SHA256 |
+Hashes are computed over canonical LF line endings (`\r\n` normalized to `\n`) for OS-independent verification across Windows and Linux CI:
+
+| Result JSON Artifact | SHA256 (canonical LF) |
 | :--- | :--- |
-| `results/exp12c_drift_and_adaptive_horizon_results.json` | `f12262b83e3b3aacad4024700bbc509528398d16ac46a39aeaabcea293681878` |
-| `results/exp12d_stateful_curiosity_drift_results.json` | `297502fe6b7a3a65e62de0bd16b90bb596d72637fa864f5c6145c804bcb37370` |
-| `results/exp12e_unfiltered_catalog_curiosity_results.json` | `d430955169b5492a2cfc4956f4f9a199a1627bcbe0e804e21645bdc7321f2bd5` |
-| `results/exp11h_channel_b_backstop_results.json` | `6579c3cfb37febba5a5c46b9b4674d1cce446fd14737855d4d70f77432946b26` |
-| `results/exp13_wild_swebench_palace_results.json` | `cbc32a9ca7d0130874783994b74d6395e25b1ac2de60c7d23995b80d8ff012fb` |
+| `results/exp12c_drift_and_adaptive_horizon_results.json` | `eafed8b92db71365ee0421732977a6d24e1fb8fd9bf7646881ea4fa536be0d76` |
+| `results/exp12d_stateful_curiosity_drift_results.json` | `937416e1149a90414dbdd6ef5bf2e0094c29bd9851b3958e899e0172c0c6fa29` |
+| `results/exp12e_unfiltered_catalog_curiosity_results.json` | `f7da120dbc99b86680b660078577eed75914d9048261bedbcee0302abcc5aba7` |
+| `results/exp11h_channel_b_backstop_results.json` | `f5efe99c0c4b0387c9f9b64d15038b230531168d49491560cfccfed7d1d187ad` |
+| `results/exp13_wild_swebench_palace_results.json` | `0a2ccf322903bb4a42e263ae9773873ea0a1b765de447a3bcef89e01770926ed` |
 
 `results/exp13_wild_swebench_palace_results.json` carries `"part2a_bytecode_hygiene_reverified": true`.
 

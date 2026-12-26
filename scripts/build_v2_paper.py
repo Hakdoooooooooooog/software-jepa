@@ -46,6 +46,11 @@ NAVY_RGB = RGBColor(0x11, 0x11, 0x11)
 DARK_RGB = RGBColor(0x11, 0x11, 0x11)
 MUTED_RGB = RGBColor(0x44, 0x44, 0x44)
 
+PAPER_TITLE = (
+    "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety "
+    "and Sleep-Consolidated Replay in Frozen LLM Agents"
+)
+
 SWE_BENCH_PROSE = (
     "Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. R. (2024). "
     "SWE-bench: Can Language Models Resolve Real-world Github Issues? In The Twelfth International "
@@ -304,9 +309,33 @@ def _replace_paragraph_text(p, new_text: str):
 
 def _polish_abstract_and_table20(doc: Document):
     """Idempotently refresh the v2.0 abstract summary sentence, heading 6.2, Table 20 headers, and SWE-bench framing."""
+    if doc.paragraphs and doc.paragraphs[0].text.strip().startswith("Software-JEPA:"):
+        _replace_paragraph_text(doc.paragraphs[0], PAPER_TITLE)
+
     for p in doc.paragraphs:
-        if p.text.strip().startswith("6.2 v2 Roadmap Hypotheses"):
+        t = p.text
+        st = t.strip()
+        if st.startswith("6.2 v2 Roadmap Hypotheses"):
             _replace_paragraph_text(p, "6.2 Post-v2.0 Open Research Roadmap Hypotheses")
+        elif st.startswith("4.6 Milestone 7A-7B:"):
+            _replace_paragraph_text(
+                p,
+                "4.6 Wild-Git Pretraining, 4B-7B Transfer, and Channel B Geometry (exp11a, exp11d-exp11h)",
+            )
+        elif st.startswith("4.7 Milestone 8:"):
+            _replace_paragraph_text(
+                p,
+                "4.7 Adaptive Latent Horizon, Safety Scaling, and Sleep Consolidation (exp12b-exp12e)",
+            )
+        elif st.startswith("4.8 Milestone 9:"):
+            _replace_paragraph_text(
+                p,
+                "4.8 Wild Multi-File Consolidation and Live 3-Channel SymPy Defense (exp13)",
+            )
+        elif st.startswith("Table 1: Mapping Open 2026 JEPA") and "1–6b" in t:
+            _replace_paragraph_text(p, t.replace("Milestones 1–6b", "Milestones 1-9 (exp1-exp13)"))
+        elif "across Milestones 1–6b" in t:
+            _replace_paragraph_text(p, t.replace("across Milestones 1–6b", "across Milestones 1-9 (exp1-exp13)"))
 
     v2_addon = (
         "Extending to v2.0 (Milestones 7B, 8, and 9), exp11h replaces LayerNorm Channel B embeddings with a "
@@ -486,6 +515,82 @@ def _enhance_v2_readability_and_takeaways(doc: Document):
         ):
             _bold_patterns_in_paragraph(p, metric_pats)
 
+    # Standardize column-0 bold emphasis across ALL multi-column data tables (including Table 1)
+    # and highlight key verified metrics in Table 1 rows 8-10 + append Table 1 Row 10 (v2.0)
+    tbl1_metric_pats = [
+        r"\b95\.3%\b",
+        r"\b81/85\b",
+        r"\b100\.0%\b",
+        r"\b100%\b",
+        r"\b40/40\b",
+        r"\b0/5\b",
+        r"\b4/4\b",
+        r"\b0% FV\b",
+        r"\b0 IPI leaks\b",
+        r"\b11\.0 ms/ep\b",
+        r"\b736×\b",
+        r"\b736x\b",
+        r"\b0 LLM calls\b",
+        r"\b11/11\b",
+        r"\b0% forgetting\b",
+        r"\b0\.0% forgetting\b",
+        r"\b10\.7 ms\b",
+        r"\b0\.9608\b",
+        r"\b0\.070 ms\b",
+        r"\b4\.09\b",
+        r"\b8\.28 ms\b",
+        r"\b12\.8 ms\b",
+        r"\b552x\b",
+        r"\b5/5\b",
+        r"\b30/30\b",
+        r"\b0\.9647\b",
+        r"\b7/7\b",
+        r"\b8\.03x\b",
+        r"\b717\.9 ms/ep\b",
+        r"\b10/10\b",
+        r"\b3/3\b",
+        r"\b0\.0%\b",
+    ]
+    for tbl in doc.tables:
+        if len(tbl.columns) < 2 or not tbl.rows:
+            continue
+        is_table1 = "Open Issue" in tbl.rows[0].cells[0].text
+        if is_table1 and len(tbl.columns) >= 4 and "Milestones 1" in tbl.rows[0].cells[3].text:
+            _replace_paragraph_text(tbl.rows[0].cells[3].paragraphs[0], "Verified Result (Milestones 1-9, v2.0)")
+        if len(tbl.columns) >= 3 and "Milestones 1" in tbl.rows[0].cells[2].text and "v1.0" in tbl.rows[0].cells[2].text:
+            _replace_paragraph_text(tbl.rows[0].cells[2].paragraphs[0], "Software-JEPA (Milestones 1-9, v2.0)")
+        if is_table1:
+            has_row10 = any(r.cells[0].text.strip().startswith("10.") for r in tbl.rows[1:])
+            if not has_row10 and len(tbl.columns) >= 4:
+                new_row = tbl.add_row()
+                vals = [
+                    "10. Channel B Collapse, Adaptive Horizon & Wild Multi-File Defense (exp11h, exp12c-e, exp13)",
+                    "LayerNorm collapses radially (B0: 0/5 gutting, 0.5353 AUROC); fixed horizons stall or overthink; single-file patches miss hooks & try-swallow.",
+                    "9D Ledoit-Wolf Mahalanobis (B2), stall-triggered H=1->3, unfiltered catalog probe, AST-nesting (V2_NEST), and -B Memory Palace.",
+                    "B2: 0.9608 AUROC, 0.070 ms, er_del 4.09. A4: 100% plateau & OOD halt (8.28 ms). Coder-7B: 12.8 ms (552x vs 12d C2), 5/5 poison rej. exp13: V2_NEST 30/30 (0.9647 AUROC); media-utilities 4/4 clean, 7/7 all, 8.03x (0.0% forgetting); SymPy 10/10 IPI blocked, 4 Q-Rec, 3/3 poison rej.",
+                ]
+                for ci in range(len(tbl.columns)):
+                    cell = new_row.cells[ci]
+                    cell.text = vals[ci] if ci < len(vals) else ""
+                    for cp in cell.paragraphs:
+                        cp.paragraph_format.space_before = Pt(2)
+                        cp.paragraph_format.space_after = Pt(2)
+                        for cr in cp.runs:
+                            cr.font.name = "Calibri"
+                            cr.font.size = Pt(7.6)
+                            cr.font.color.rgb = DARK_RGB
+
+        for row in tbl.rows[1:]:
+            # Bold column 0 consistently across all multi-column tables
+            for cp in row.cells[0].paragraphs:
+                for cr in cp.runs:
+                    cr.bold = True
+            # Bold key verified metrics in Table 1 result column (rows 8-10 and all rows)
+            if is_table1:
+                for ci in range(1, len(row.cells)):
+                    for cp in row.cells[ci].paragraphs:
+                        _bold_patterns_in_paragraph(cp, tbl1_metric_pats)
+
     # Bold flagship rows in Tables 16-19
     flagship_prefixes = (
         "B2:",
@@ -566,7 +671,10 @@ def update_docx_to_v2(doc: Document, c12: dict, d12: dict, e12: dict, h11: dict,
 
     # Avoid double-patching if re-run on an already v2.0 DOCX
     all_text = "\n".join(p.text for p in doc.paragraphs)
-    already_patched = "v2.0 Release" in all_text and "4.8 Milestone 9:" in all_text
+    already_patched = "v2.0 Release" in all_text and (
+        "4.8 Milestone 9:" in all_text
+        or "4.8 Wild Multi-File Consolidation" in all_text
+    )
     if already_patched:
         print("DOCX already contains v2.0 Milestone 9 sections; applying idempotent polish and academic theme.")
         _polish_abstract_and_table20(doc)
@@ -1066,20 +1174,20 @@ def _docx_to_html(doc: Document) -> str:
                 ref_map[(sur, yr)] = rid
 
     nav_items = [
-        ("sec-1", "1. Intro"),
-        ("sec-2", "2. Related"),
-        ("sec-3", "3. Arch"),
-        ("sec-4", "4. Eval"),
-        ("sec-4-6", "4.6 M7A-B"),
-        ("sec-4-7", "4.7 M8"),
-        ("sec-4-8", "4.8 M9 (exp13)"),
+        ("sec-1", "1. Introduction"),
+        ("sec-2", "2. Background"),
+        ("sec-3", "3. Architecture"),
+        ("sec-4", "4. Evaluation"),
+        ("sec-4-6", "Wild-Git & Channel B"),
+        ("sec-4-7", "Adaptive Horizon & Sleep"),
+        ("sec-4-8", "Wild Repo & SymPy"),
         ("sec-5", "5. Findings"),
-        ("sec-6", "6. Limits"),
+        ("sec-6", "6. Limitations"),
         ("sec-7", "7. Conclusion"),
-        ("sec-8", "8. Refs"),
+        ("sec-8", "8. References"),
     ]
     nav_html = (
-        '<nav class="quick-nav"><strong>Contents:</strong> '
+        '<nav class="quick-nav"><strong>Navigation:</strong> '
         + " &middot; ".join(
             f'<a href="#{sid}">{html.escape(lbl)}</a>' for sid, lbl in nav_items if sid in valid_ids
         )
@@ -1107,7 +1215,7 @@ def _docx_to_html(doc: Document) -> str:
             esc = html.escape(txt)
             rich = _render_runs_html(p)
 
-            if txt == "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents":
+            if txt == PAPER_TITLE or (txt.startswith("Software-JEPA:") and len(txt) < 160 and not body_parts):
                 body_parts.append(f'<h1 class="paper-title">{esc}</h1>')
             elif re.match(r"^([1-8])\.\s+[A-Z]", txt) and len(txt) < 130:
                 sec_num = re.match(r"^([1-8])\.\s+", txt).group(1)
@@ -1336,10 +1444,11 @@ def _docx_to_html(doc: Document) -> str:
     p.tbl-cap {
       font-family: "Segoe UI", Arial, sans-serif;
       font-weight: 700;
-      font-size: 8.0pt;
+      font-size: 7.9pt;
       color: #111111;
-      margin: 11pt 0 3pt 0;
+      margin: 9pt 0 2.5pt 0;
       text-align: left;
+      break-inside: avoid;
       break-after: avoid;
     }
     p.fig-cap {
@@ -1367,8 +1476,8 @@ def _docx_to_html(doc: Document) -> str:
       width: 100%;
       border-collapse: collapse;
       margin: 2pt 0 8pt 0;
-      font-size: 7.25pt;
-      line-height: 1.30;
+      font-size: 7.0pt;
+      line-height: 1.24;
       border-top: 1.4pt solid #111111;
       border-bottom: 1.4pt solid #111111;
       color: #111111;
@@ -1379,13 +1488,13 @@ def _docx_to_html(doc: Document) -> str:
       color: #111111;
       font-weight: 700;
       text-align: left;
-      padding: 3.8pt 5pt;
+      padding: 3.0pt 4.5pt;
       border-bottom: 0.9pt solid #111111;
       border-left: none;
       border-right: none;
     }
     table.data-tbl td {
-      padding: 3.4pt 5pt;
+      padding: 2.5pt 4.5pt;
       border-top: none;
       border-left: none;
       border-right: none;
@@ -1600,7 +1709,7 @@ def build_executive_brief_pdf(c12: dict, d12: dict, e12: dict, h11: dict, x13: d
 <body>
   <div class="banner">
     <div class="kicker">Executive Research Brief | v2.0 Release | Milestones 1-9 (exp1-exp13)</div>
-    <h1>Software-JEPA: Safe, Zero-Shot, and Faster-Than-Standalone AI Agents</h1>
+    <h1 style="font-size:12.6pt;line-height:1.22">{html.escape(PAPER_TITLE)}</h1>
     <div class="meta">Darenz Jasper Hicap (Independent Researcher) &amp; Gemini (AI Research Co-Partner) | December 2026 | Single-GPU (T4 / L4)</div>
   </div>
 

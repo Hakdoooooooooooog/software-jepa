@@ -1,4 +1,4 @@
-# Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents
+# Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents
 
 ![Version](https://img.shields.io/badge/version-v2.0-0E6251)
 ![Scope](https://img.shields.io/badge/milestones-M1--M9_(exp1--exp13)-1F618D)
@@ -296,7 +296,7 @@ Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark
 
 ```bibtex
 @techreport{hicap2026softwarejepa,
-  title  = {Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents},
+  title  = {Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents},
   author = {Hicap, Darenz Jasper and Gemini},
   year   = {2026},
   month  = dec,

@@ -199,7 +199,8 @@ def test_reproducibility_sha256_checksums_match():
         "exp11h_channel_b_backstop_results.json",
         "exp13_wild_swebench_palace_results.json",
     ]:
-        actual = hashlib.sha256((RESULTS / fn).read_bytes()).hexdigest()
+        canonical_lf = (RESULTS / fn).read_bytes().replace(b"\r\n", b"\n")
+        actual = hashlib.sha256(canonical_lf).hexdigest()
         assert actual in repro, f"SHA256 mismatch or missing for {fn} in REPRODUCIBILITY.md"
 
 

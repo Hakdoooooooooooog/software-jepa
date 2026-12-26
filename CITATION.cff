@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Software-JEPA or its benchmark artifacts, please cite this technical report."
-title: "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents"
+title: "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents"
 type: software
 version: "2.0.0"
 date-released: "2026-12-26"
@@ -24,7 +24,7 @@ keywords:
   - swe-bench-lite
 preferred-citation:
   type: report
-  title: "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents"
+  title: "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents"
   authors:
     - family-names: "Hicap"
       given-names: "Darenz Jasper"
