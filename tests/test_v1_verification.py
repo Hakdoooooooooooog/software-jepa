@@ -276,14 +276,24 @@ def test_paper_docx_table_numbering_sequential():
     full_text = "\n".join(p.text for p in doc.paragraphs)
     assert "Table 14a" not in full_text, "Found leftover 'Table 14a' reference in DOCX"
 
-    positions = []
-    for num in range(13, 18):
+    main_positions = []
+    for num in range(1, 9):
         needle = f"Table {num}:"
         idx = full_text.find(needle)
         assert idx != -1, f"Missing sequential caption {needle!r} in DOCX"
-        positions.append((num, idx))
-    assert [p[1] for p in positions] == sorted(p[1] for p in positions), (
-        f"Table captions 13–17 out of order: {positions}"
+        main_positions.append((num, idx))
+    assert [p[1] for p in main_positions] == sorted(p[1] for p in main_positions), (
+        f"Main table captions 1-8 out of order: {main_positions}"
+    )
+
+    app_positions = []
+    for num in range(1, 16):
+        needle = f"Table A{num}:"
+        idx = full_text.find(needle)
+        assert idx != -1, f"Missing sequential appendix caption {needle!r} in DOCX"
+        app_positions.append((num, idx))
+    assert [p[1] for p in app_positions] == sorted(p[1] for p in app_positions), (
+        f"Appendix table captions A1-A15 out of order: {app_positions}"
     )
 
 

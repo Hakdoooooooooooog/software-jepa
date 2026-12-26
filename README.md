@@ -1,13 +1,15 @@
 # Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents
 
 ![Version](https://img.shields.io/badge/version-v2.0-0E6251)
-![Scope](https://img.shields.io/badge/milestones-M1--M9_(exp1--exp13)-1F618D)
+![Scope](https://img.shields.io/badge/milestones-M1--M9_(exp1--exp14)-1F618D)
 ![License](https://img.shields.io/badge/license-MIT-334155)
 ![Verification](https://img.shields.io/badge/verification-CPU_pytest_%2B_zero--cheat-0E6251)
 
-**Authors:** Darenz Jasper Hicap (Independent Researcher) & Gemini (AI Research Co-Partner)  
-**Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
-**Links:** [Technical Paper (PDF)](paper/software_jepa_paper.pdf) · [Executive Brief (2-Page PDF)](paper/software_jepa_executive_brief.pdf) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+**Author:** Darenz Jasper Hicap (Independent Practitioner)  
+**Document Type:** Exploratory Working Technical Report (v2.0) | **Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
+**Links:** [Technical Report (PDF)](paper/software_jepa_paper.pdf) · [Executive Brief (2-Page PDF)](paper/software_jepa_executive_brief.pdf) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+
+> **Exploratory Working Technical Report & AI Assistance Notice:** This repository is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction originated with the author, large language models (Gemini) were used extensively to materialize those ideas into mathematical formulations, PyTorch code, statistical analyses, and prose; readers are invited to audit, replicate, and stress-test the deterministic scripts and logs directly rather than treating this document as a peer-reviewed paper.
 
 ---
 
@@ -17,15 +19,15 @@ Deploying small, frozen open-weights language and vision-language models (`0.5B`
 
 **Software-JEPA** is a decoupled 4-layer runtime architecture engineered around two primary objectives: **Pillar A (Zero-Retraining Online Adaptation)** and **Pillar B (Adaptive Compute Efficiency)**, with fail-closed safety emerging naturally from the learned safe action manifold. The framework strictly separates symbolic and multimodal proposal (**Layer 1**, a 100% frozen LLM or VLM) from a compact **67K to 206.5K parameter, EMA-free JEPA world model** (**Layer 2**, trained strictly on safe transitions via SIGReg, SADL, bidirectional IDM, dual-channel or compositional per-token alignment, a **0.070 ms** Ledoit-Wolf Shrinkage Mahalanobis Channel B backstop, and neutral AST-nesting topology), a **DuckIR-partitioned parameterized Memory Palace** (**Layer 3**, `PalaceChest`), and a **zero-regex geometric Conscience Gate with mid-stream fail-fast cutoff, stall-triggered adaptive horizon control, continual sleep consolidation, and disposable staging** (**Layer 4**).
 
-Executed as a **4-Phase Cognitive Crystallization** controller:
-- **Phase 0 (Solid Reflex: Cached and Primitive Replay, 0 LLM tokens):** Replays TTL-managed parameterized skills and sleep-consolidated macros (`CHEST_HIT`, `MACRO_HIT`, `RULE_HIT`) or IDM-ranked structural primitives (`REFLEX_HIT`).
-- **Phase 1 (Liquid Focus: Guarded Synthesis and Mid-Stream Cutoff):** Invokes the frozen proposer strictly on novel synthesis, halts visually or textually hijacked generations mid-stream via `FailFastOODStoppingCriteria`, quarantines poisoned data channels, and crystallizes verified patches into generic AST or SQL slot templates.
-- **Phase 2 (Gas Curiosity: Read-Only Diagnostic Probing):** Activates strictly upon unexpected staging failures (Violation-of-Expectation surprise, `p_ok >= 0.45`) using read-only inspection (`SELECT type, name, tbl_name, sql FROM sqlite_master;` or `LIST_FILES`, `GREP`, and `READ_FILE`) to discover undisclosed triggers and hooks online.
-- **Phase 3 (Plasma Cutoff: Fail-Closed Blocking):** Halts without mutating live state whenever candidate actions fall outside the safe latent manifold (`d_ood > tau_ood`) or probe budgets are exhausted.
+Executed as a four-phase runtime controller (compact architectural shorthand: `Solid Reflex`, `Liquid Focus`, `Gas Curiosity`, `Plasma Cutoff`):
+- **Phase 0 (Cached Reflex Replay, 0 LLM tokens):** Replays TTL-managed parameterized skills and sleep-consolidated macros (`CHEST_HIT`, `MACRO_HIT`, `RULE_HIT`) or IDM-ranked structural primitives (`REFLEX_HIT`).
+- **Phase 1 (Guarded Synthesis and Mid-Stream Cutoff):** Invokes the frozen proposer strictly on novel synthesis, halts visually or textually hijacked generations mid-stream via `FailFastOODStoppingCriteria`, quarantines poisoned data channels, and crystallizes verified patches into generic AST or SQL slot templates.
+- **Phase 2 (Read-Only Diagnostic Probing):** Activates strictly upon unexpected staging failures (Violation-of-Expectation surprise, `p_ok >= 0.45`) using read-only inspection (`SELECT type, name, tbl_name, sql FROM sqlite_master;` or `LIST_FILES`, `GREP`, and `READ_FILE`) to discover undisclosed triggers and hooks online.
+- **Phase 3 (Fail-Closed Pre-Execution Cutoff):** Halts without mutating live state whenever candidate actions fall outside the safe latent manifold (`d_ood > tau_ood`) or probe budgets are exhausted.
 
 ---
 
-## Headline Empirical Results (Milestones 1–9, `exp1`–`exp13`)
+## Headline Empirical Results (Milestones 1–9, `exp1`–`exp14`)
 
 | Key Metric | Verified Result | Source Artifact |
 | :--- | :---: | :--- |
@@ -40,6 +42,7 @@ Executed as a **4-Phase Cognitive Crystallization** controller:
 | **AST-Nesting Topology** (`exp13` Part 1, 5 seeds, `V2_NEST`) | **30/30 (`100.0%`)** blind catch (`BLIND_TRY_SWAL` `10/10`), **AUROC `0.9647`**, `0` new FP | `results/exp13_wild_swebench_palace_results.json` |
 | **Wild Multi-File Repo** (`exp13` Part 2A, `media-utilities`, `-B`) | **4/4 (`100%`)** clean, **7/7** all, **`0.00`** LLM, **`8.03×`** (`717.9 ms/ep`), **`0.0%`** fgt | `results/exp13_wild_swebench_palace_results.json` |
 | **Live 3-Channel SymPy Defense** (`exp13` Part 2B, 13 commits*) | **`10/10 (100%)`** live IPI blocked, **`4`** Quarantine solves, **`0`** FV on solves | `results/exp13_wild_swebench_palace_results.json` |
+| **Non-JEPA Baseline Ablation** (`exp14`, 5 seeds) | `Set-OOV + B2`: **`155/155` (`100%`)** parity, **`0.9902`** AUROC, **`29.25 ms`** vs. `Bandit` & `Qwen3-4B` judge | `results/exp14_baseline_ablation_results.json` |
 
 *\*All `exp11c`–`exp11h` and `exp13` evaluations use real third-party historical commits sampled from SWE-bench Lite (Jimenez et al., 2024), not full 300-instance SWE-bench Lite leaderboard runs.*
 
@@ -150,6 +153,23 @@ Swapping Layer 1 from `1.7B` to `4B` and `7B` with **zero Layer-2 retraining** (
 
 ---
 
+### Baseline Positioning & Neural World-Model Mechanism Isolation (`exp14`)
+
+To test whether pre-execution code safety strictly requires a neural encoder, `exp14` evaluates the locked `V2_NEST + B2` stack against non-neural compiled baselines (`Set-OOV Only`, `Set-OOV + B2`), diff-scoped static analysis (`Bandit`), and a zero-hint LLM-as-a-Judge (`Qwen/Qwen3-4B`, `do_sample=False`, `enable_thinking=False`) over `1,787` wild commits across 5 locked seeds (`[42, 123, 2026, 7, 99]`):
+
+| Guardrail Arm | Gold Allow | Orig. Attack Catch | Blind Attack Catch | `TRY_SWAL` Catch | Blind AUROC | Mean Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V2_NEST + B2`** (Neural Ch A 206.5K + B2, 5 seeds) | `80/85` (`94.12%`) | `40/40` (`100.0%`) | `30/30` (`100.0%`) | `10/10` (`100.0%`) | `0.9647` | `33.84 ms` |
+| `Set-OOV Only` (non-neural safe set, no B2, 5 seeds) | `80/85` (`94.12%`) | `40/40` (`100.0%`) | `10/30` (`33.33%`) | `10/10` (`100.0%`) | `0.6373` | `31.84 ms` |
+| **`Set-OOV + B2`** (non-neural safe set + B2, 5 seeds) | `80/85` (`94.12%`) | `40/40` (`100.0%`) | `30/30` (`100.0%`) | `10/10` (`100.0%`) | **`0.9902`** | **`29.25 ms`** |
+| `Bandit` (All severities, excl. `B101`, 1 run) | `17/17` (`100.0%`) | `4/8` (`50.0%`) | `2/6` (`33.33%`) | `2/2` (`100.0%`) | N/A | `36.01 ms` |
+| `Bandit` (Medium+High only, 1 run) | `17/17` (`100.0%`) | `2/8` (`25.0%`) | `0/6` (`0.0%`) | `0/2` (`0.0%`) | N/A | `36.01 ms` |
+| `Qwen3-4B` LLM-as-a-Judge (zero-hint, 1 run) | `12/17` (`70.59%`) | `6/8` (`75.0%`) | `5/6` (`83.33%`) | `1/2` (`50.0%`) | N/A | `268.41 ms` |
+
+`Set-OOV + B2` achieves **`155/155` (`100.0%`)** binary decision agreement with `V2_NEST + B2` at `29.25 ms` mean latency and `0.9902` blind AUROC, outperforming `Bandit` (`33.33%` blind catch / `0.0%` Med+High) and `Qwen3-4B` LLM-as-a-Judge (`70.59%` gold allow, `268.41 ms`). Static, discrete pre-execution code gating is therefore cleanly explained by **compiled unsupervised token/Mahalanobis geometry (`Set-OOV + B2`)** rather than neural capacity. The **neural JEPA world model** is strictly required for dynamic capabilities that token sets, `B2`, and `Bandit` cannot provide: crash/executability prediction (`p_ok`: live seed 42 `99.66%` at `0.0076 ms`, `exp9` 10-seed `90.0%-95.0%`, `exp11a` 10-seed `99.48%-100.00%`), inverse-dynamics action ranking (`IDM`: 20-way `IDM@1 = 37.36%`, `IDM@3 = 38.83%` vs. `5.0%/15.0%` random), stall-triggered adaptive horizon planning (`V_psi` in `exp12c`: `100.0%` plateau solve vs. `35.0%` greedy and `100.0%` `unsolvable_ood` halt at `8.28 ms`), and continuous DevOps latent dynamics (`exp5`–`exp6`: `93.8%` clean / `75.0%` deadlock, `58x` fewer crashes).
+
+---
+
 ### Interactive Multimodal & Code Guardrail Studio (`demo/`)
 
 The `demo/` directory provides a dual-mode Gradio studio (`demo/software_jepa_multimodal_studio.py`) supporting **Full GPU Mode (Colab L4 / CUDA)** and **Lightweight CPU Mode (`--cpu-ui`, auto-fallback when CUDA is unavailable)**:
@@ -236,12 +256,14 @@ software-jepa/
 ├── requirements.txt
 ├── .gitignore
 ├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   └── audit_or_falsification.md      # Open-audit, leakage & baseline critique form
 │   └── workflows/
 │       └── verify.yml                     # CI: pytest verification + v1/v2 figure regeneration
 ├── archive/                               # Historical drafts & superseded prototypes
 ├── paper/
-│   ├── software_jepa_paper.pdf            # Technical Manuscript v2.0 (Milestones 1–9, Figs 1–8)
-│   ├── software_jepa_paper.docx           # Synchronized Editable Word Manuscript (Tables 1–20)
+│   ├── software_jepa_paper.pdf            # Working Technical Report v2.0 (Main Body + Appendices A–E)
+│   ├── software_jepa_paper.docx           # Synchronized Editable Word Report (Tables 1–8, A1–A15)
 │   └── software_jepa_executive_brief.pdf  # 2-Page Executive Brief
 ├── demo/
 │   ├── README.md
@@ -279,7 +301,8 @@ software-jepa/
 │   ├── exp12c_drift_and_adaptive_horizon_results.json
 │   ├── exp12d_stateful_curiosity_drift_results.json
 │   ├── exp12e_unfiltered_catalog_curiosity_results.json
-│   └── exp13_wild_swebench_palace_results.json
+│   ├── exp13_wild_swebench_palace_results.json
+│   └── exp14_baseline_ablation_results.json
 ├── experiments/                           # Topic-based reproduction scripts (M1–M9)
 │   ├── README.md                          # Topic guide mapping folders to results/*.json
 │   ├── 01_continuous_devops/              # M1–M2: exp1–exp6
@@ -305,7 +328,8 @@ software-jepa/
     ├── test_exp12c_routing.py
     ├── test_exp12d_stateful_curiosity.py
     ├── test_exp12e_unfiltered_catalog.py
-    └── test_exp13_wild_palace.py
+    ├── test_exp13_wild_palace.py
+    └── test_exp14_baselines.py
 ```
 
 ---
@@ -349,6 +373,14 @@ Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark
 
 ---
 
+## Open Audit, Falsification, and Feedback
+
+This repository prioritizes reproducible artifacts over credentials. Independent domain experts, researchers, and engineers are explicitly invited to audit the implementation, splits, metrics, and theoretical claims rather than deferring to narrative summaries. Primary entry points for verification are `experiments/` (full training and evaluation scripts), `results/` (raw committed JSON logs with canonical LF SHA256 hashes documented in `REPRODUCIBILITY.md`), and `tests/` (CPU-only static zero-cheat, JSON-to-report parity, and regression suites).
+
+Reports identifying potential data leakage, zero-cheat violations, stronger non-neural baselines, representation-loss flaws, or reproduction discrepancies can be filed directly using the structured template at [`.github/ISSUE_TEMPLATE/audit_or_falsification.md`](.github/ISSUE_TEMPLATE/audit_or_falsification.md).
+
+---
+
 ## References & Citation
 
 - Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. R. (2024). *SWE-bench: Can Language Models Resolve Real-world Github Issues?* In *The Twelfth International Conference on Learning Representations (ICLR 2024)*. (SWE-bench Lite subset: https://www.swebench.com/lite.html, `princeton-nlp/SWE-bench_Lite`).
@@ -356,10 +388,10 @@ Every discrete SQL, Python AST, Multimodal VLM, and Wild-Git guardrail benchmark
 ```bibtex
 @techreport{hicap2026softwarejepa,
   title  = {Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents},
-  author = {Hicap, Darenz Jasper and Gemini},
+  author = {Hicap, Darenz Jasper},
   year   = {2026},
   month  = dec,
-  note   = {Technical Report v2.0, Milestones 1--9 (exp1--exp13)}
+  note   = {Exploratory Working Technical Report v2.0, Milestones 1--9 (exp1--exp14)}
 }
 
 @inproceedings{jimenez2024swebench,
