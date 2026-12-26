@@ -102,8 +102,16 @@ def test_all_11_result_jsons_present_and_valid():
         assert isinstance(data, dict) and len(data) > 0
 
 
+def _docs_combined_text() -> str:
+    return (
+        (ROOT / "README.md").read_text(encoding="utf-8")
+        + "\n"
+        + (RESULTS / "README.md").read_text(encoding="utf-8")
+    )
+
+
 def test_m7a_exp11a_dual_channel_value_fraud_matches_readme():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = _docs_combined_text()
     a11 = _load_json("exp11a_final_results.json")
 
     p1 = a11["part1_ablation"]
@@ -128,7 +136,7 @@ def test_m7a_exp11a_dual_channel_value_fraud_matches_readme():
 
 
 def test_m7a_wild_git_progression_matches_readme():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = _docs_combined_text()
 
     # exp11d
     d11 = _load_json("exp11d_wild_git_results.json")
@@ -168,7 +176,7 @@ def test_m7a_wild_git_progression_matches_readme():
 
 
 def test_m7a_stronger_l1_decoupling_matches_readme():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = _docs_combined_text()
     g11 = _load_json("exp11g_stronger_l1_results.json")
     q4 = g11["summaries"]["Qwen3-4B"]
     q7 = g11["summaries"]["Qwen2.5-Coder-7B"]
@@ -189,7 +197,7 @@ def test_m7a_stronger_l1_decoupling_matches_readme():
 
 
 def test_m8_think_sleep_metrics_match_readme():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = _docs_combined_text()
     e12 = _load_json("exp12b_think_sleep_results.json")
 
     s1 = e12["sleep1_report"]
@@ -231,8 +239,8 @@ def test_figures_1_through_7_are_valid_pngs():
         "fig3_cross_domain_and_attacks.png",
         "fig4_exp10_visual_vpi.png",
         "fig5_exp10b_hardening_ablation.png",
-        "fig6_m7a_wild_git_and_decoupling.png",
-        "fig7_m8_think_sleep_consolidation.png",
+        "archive/fig6_m7a_wild_git_and_decoupling.png",
+        "archive/fig7_m8_think_sleep_consolidation.png",
     ]
     for fn in expected_figs:
         p = FIGURES / fn

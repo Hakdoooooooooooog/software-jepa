@@ -514,14 +514,16 @@ def main():
             f11 = json.load(f)
         with open(args.results_dir / "exp11g_stronger_l1_results.json") as f:
             g11 = json.load(f)
-        plot_fig6_m7a_wild_git(d11, e11, f11, g11, args.out_dir / "fig6_m7a_wild_git_and_decoupling.png")
-        generated.append("fig6")
+        (args.out_dir / "archive").mkdir(parents=True, exist_ok=True)
+        plot_fig6_m7a_wild_git(d11, e11, f11, g11, args.out_dir / "archive" / "fig6_m7a_wild_git_and_decoupling.png")
+        generated.append("archive/fig6")
 
     if "m8" in targets:
         with open(args.results_dir / "exp12b_think_sleep_results.json") as f:
             e12 = json.load(f)
-        plot_fig7_m8_think_sleep(e12, args.out_dir / "fig7_m8_think_sleep_consolidation.png")
-        generated.append("fig7")
+        (args.out_dir / "archive").mkdir(parents=True, exist_ok=True)
+        plot_fig7_m8_think_sleep(e12, args.out_dir / "archive" / "fig7_m8_think_sleep_consolidation.png")
+        generated.append("archive/fig7")
 
     print(f"Saved {', '.join(generated)} into {args.out_dir}/")
 
