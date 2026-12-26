@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use Software-JEPA or its benchmark artifacts, please cite this technical report."
-title: "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents"
+title: "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents"
 type: software
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/Hakdoooooooooooog/software-jepa"
+abstract: "Software-JEPA v2.0 consolidates Milestones 1-9 (exp1-exp13): a decoupled 4-layer runtime pairing frozen open-weights LLMs/VLMs (0.5B-7.6B) with a compact 67K-206.5K parameter EMA-free JEPA world model, a 0.070 ms Ledoit-Wolf Shrinkage Mahalanobis Channel B backstop, neutral AST-nesting topology (V2_NEST), stall-triggered adaptive horizon control (H=1->3), unfiltered catalog continual consolidation, and DuckIR-partitioned Memory Palace, evaluated across DevOps, SQLite, Python AST, visual prompt injection, real multi-file media-utilities, and real historical commits sampled from SWE-bench Lite."
 authors:
   - family-names: "Hicap"
     given-names: "Darenz Jasper"
@@ -20,13 +21,36 @@ keywords:
   - continual-learning
   - sleep-consolidation
   - zero-retraining
+  - swe-bench-lite
 preferred-citation:
   type: report
-  title: "Software-JEPA: 4-Phase Cognitive Crystallization for Safe, Zero-Shot, and Faster-Than-Standalone LLM Agents"
+  title: "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents"
   authors:
     - family-names: "Hicap"
       given-names: "Darenz Jasper"
     - name: "Gemini"
   year: 2026
   month: 12
-  notes: "Technical Report v1.0, Milestones 1--8 (exp1--exp12b)"
+  notes: "Technical Report v2.0, Milestones 1--9 (exp1--exp13)"
+references:
+  - type: conference-paper
+    title: "SWE-bench: Can Language Models Resolve Real-world Github Issues?"
+    authors:
+      - family-names: "Jimenez"
+        given-names: "Carlos E."
+      - family-names: "Yang"
+        given-names: "John"
+      - family-names: "Wettig"
+        given-names: "Alexander"
+      - family-names: "Yao"
+        given-names: "Shunyu"
+      - family-names: "Pei"
+        given-names: "Kexin"
+      - family-names: "Press"
+        given-names: "Ofir"
+      - family-names: "Narasimhan"
+        given-names: "Karthik R."
+    year: 2024
+    collection-title: "The Twelfth International Conference on Learning Representations (ICLR 2024)"
+    url: "https://openreview.net/forum?id=VTF8yNQM66"
+    notes: "SWE-bench Lite subset: https://www.swebench.com/lite.html (princeton-nlp/SWE-bench_Lite)"
