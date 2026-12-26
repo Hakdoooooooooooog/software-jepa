@@ -21,7 +21,7 @@ import sys
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "experiments" / "exp12d_stateful_curiosity_drift.py"
+SCRIPT_PATH = ROOT / "experiments" / "06_adaptive_horizon_and_sleep" / "exp12d_stateful_curiosity_drift.py"
 
 
 def _load_exp12d():

@@ -56,11 +56,11 @@ def _docx_all_text(doc: Document) -> str:
 @pytest.mark.parametrize(
     "rel_path",
     [
-        "experiments/exp11h_channel_b_backstop.py",
-        "experiments/exp12c_drift_and_adaptive_horizon.py",
-        "experiments/exp12d_stateful_curiosity_drift.py",
-        "experiments/exp12e_unfiltered_catalog_curiosity.py",
-        "experiments/exp13_wild_swebench_palace.py",
+        "experiments/05_wild_git_and_channel_b/exp11h_channel_b_backstop.py",
+        "experiments/06_adaptive_horizon_and_sleep/exp12c_drift_and_adaptive_horizon.py",
+        "experiments/06_adaptive_horizon_and_sleep/exp12d_stateful_curiosity_drift.py",
+        "experiments/06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py",
+        "experiments/07_wild_integration_and_baselines/exp13_wild_swebench_palace.py",
     ],
 )
 def test_v2_zero_cheat_no_keyword_denylists(rel_path: str):
@@ -84,7 +84,7 @@ def _strip_code_and_quotes(text: str) -> str:
 
 
 def test_editorial_style_readme_and_reproducibility():
-    for rel in ("README.md", "REPRODUCIBILITY.md", "demo/README.md"):
+    for rel in ("README.md", "REPRODUCIBILITY.md", "demo/README.md", "experiments/README.md"):
         raw = (ROOT / rel).read_text(encoding="utf-8")
         assert "\u2014" not in raw, f"Found em-dash in {rel}"
         cleaned = _strip_code_and_quotes(raw)

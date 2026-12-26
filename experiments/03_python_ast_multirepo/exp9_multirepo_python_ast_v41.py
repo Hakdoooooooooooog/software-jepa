@@ -16,10 +16,10 @@ Zero Hardcodes | Shared Workspace Toolbelt | Honest Out-of-Bank Phase 0 -> Phase
    and op_name-stratified 85/15 split with p95 OOD calibration (0/10 false vetoes, 0/10 inversions).
 
 Usage:
-    python experiments/exp9_multirepo_python_ast_v41.py --mode single --seed 42
-    python experiments/exp9_multirepo_python_ast_v41.py --mode calib10 --save-dir results
-    python experiments/exp9_multirepo_python_ast_v41.py --mode tier1 --save-dir results
-    python experiments/exp9_multirepo_python_ast_v41.py --mode tier2 --save-dir results
+    python experiments/03_python_ast_multirepo/exp9_multirepo_python_ast_v41.py --mode single --seed 42
+    python experiments/03_python_ast_multirepo/exp9_multirepo_python_ast_v41.py --mode calib10 --save-dir results
+    python experiments/03_python_ast_multirepo/exp9_multirepo_python_ast_v41.py --mode tier1 --save-dir results
+    python experiments/03_python_ast_multirepo/exp9_multirepo_python_ast_v41.py --mode tier2 --save-dir results
 """
 
 import argparse

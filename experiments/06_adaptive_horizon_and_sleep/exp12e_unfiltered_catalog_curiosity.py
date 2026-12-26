@@ -32,11 +32,11 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-EXP12D_PATH = ROOT / "experiments" / "exp12d_stateful_curiosity_drift.py"
+EXP12D_PATH = Path(__file__).resolve().parent / "exp12d_stateful_curiosity_drift.py"
 
 
 def _load_exp12d():

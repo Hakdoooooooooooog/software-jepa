@@ -29,22 +29,22 @@ All CI checks mirror these exact commands in [`.github/workflows/verify.yml`](.g
 
 | Milestone & Paper Section | Tables / Figures | Canonical Script (`experiments/`) | Notebook / JSON Artifact | Compute / VRAM |
 | :--- | :--- | :--- | :--- | :--- |
-| **M1–M2: Continuous DevOps Control** (`§4.1`, `exp1`–`exp6`) | Tables 3–4 | `exp1_cic_palace_proto.py` – `exp6.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 (16 GB) |
-| **M3: SQLite 3-Family CoT Comparison** (`§4.2`, `exp7e`) | Table 5 | `exp7e.py`, `exp7e_r1_verify.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 (16 GB) |
-| **M4: 4-Phase Crystallization Runtime** (`§3.3`, `exp7f`) | Algs. 1–2 | `exp7f_4phase_v3.py` | `notebooks/02_exp7f_4phase_jepa2.ipynb` | Single T4 (16 GB) |
-| **M5a: Zero-Shot 4th SQLite Schema** (`§4.2`, `exp8_v2.1`) | Table 6 | `exp8_multischema_sql_v2.py` | `notebooks/03_exp8_multischema_sql.ipynb` | Single T4 (16 GB) |
-| **M5b: Zero-Shot 3rd Python Repo** (`§4.3–4.4`, `exp9_v4/v4.1`) | Tables 7–9, Figs. 1–3 | `exp9_multirepo_python_ast_v41.py`, `exp9_v4_multiseed_runner.py`, `exp9_v41_stratified_p95_audit.py` | `results/exp9_v4*.json`, `notebooks/04_exp9_python_ast_multiseed.ipynb` | Single T4/L4 |
-| **M6: Zero-Cheat Visual VPI Defense** (`§3.5`, `exp10`) | Tables 10–11, Fig. 4 | `exp10_visual_vpi_benchmark.py` | `results/exp10_visual_vpi_results.json` | Single T4/L4 |
-| **M6b: 10-Seed Sandbox-Only Decoupling** (`§4.5`, `exp10b`) | Table 12, Fig. 5 | `exp10b_hardening_ablation.py` | `results/exp10b_hardening_results.json` | ~65s GPU (+ `--live-vlm`) |
-| **M7A: Dual-Channel v2 Value Fraud** (`§4.6`, `exp11a`) | Table 13 | `exp11a_final.py` | `results/exp11a_final_results.json`, `notebooks/software-jepa-v2.ipynb` | Single T4/L4 |
-| **M7A: Wild-Git Pretraining (5 Seeds)** (`§4.6`, `exp11d`–`11f`) | Table 14 | `exp11d_wild_git_pretrain_audit.py`, `exp11e_wild_git_pretrain.py`, `exp11f_wild_git_pretrain.py` | `results/exp11{d,e,f}_wild_git_results.json` | Single T4/L4 |
-| **M7A: Zero-Retraining 4B–7B Decoupling** (`§4.6`, `exp11g`) | Table 15 | `exp11g_stronger_l1.py` | `results/exp11g_stronger_l1_results.json` | Single L4 (24 GB) |
-| **M7B: Off-Sphere Channel B Backstop** (`§4.6`, `exp11h`) | Table 16, Fig. 7(a) | `exp11h_channel_b_backstop.py` | `results/exp11h_channel_b_backstop_results.json` | Single T4/L4 (16–24 GB) |
-| **M8: L4-Gated Think & Sleep Baseline** (`§4.7`, `exp12b`) | Table 17 | `exp12a_think_sleep_proto.py`, `exp12b_think_sleep_live.py` | `results/exp12b_think_sleep_results.json` | Single T4/L4 |
-| **M8: Adaptive Horizon (5 Seeds)** (`§4.7`, `exp12c`) | Table 18, Fig. 6(a) | `exp12c_drift_and_adaptive_horizon.py` | `results/exp12c_drift_and_adaptive_horizon_results.json` | Single T4/L4 (16 GB) |
-| **M8: Stateful Curiosity & Scaling** (`§4.7`, `exp12d`) | Table 18, Fig. 6(b) | `exp12d_stateful_curiosity_drift.py` | `results/exp12d_stateful_curiosity_drift_results.json` | Single L4 (24 GB for 7.6B) |
-| **M8: Unfiltered Catalog Primitive** (`§4.7`, `exp12e`) | Table 18, Fig. 6(b) | `exp12e_unfiltered_catalog_curiosity.py` | `results/exp12e_unfiltered_catalog_curiosity_results.json` | Single L4 (24 GB for 7.6B) |
-| **M9: Wild Repo & 3-Channel SymPy** (`§4.8`, `exp13`) | Table 19, Figs. 7(b) & 8 | `exp13_wild_swebench_palace.py` | `results/exp13_wild_swebench_palace_results.json` | Single L4 (24 GB, ~35 min) |
+| **M1–M2: Continuous DevOps Control** (`§4.1`, `exp1`–`exp6`) | Tables 3–4 | `01_continuous_devops/exp1_cic_palace_proto.py` – `exp6.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 (16 GB) |
+| **M3: SQLite 3-Family CoT Comparison** (`§4.2`, `exp7e`) | Table 5 | `02_relational_sqlite/exp7e.py`, `02_relational_sqlite/exp7e_r1_verify.py` | `notebooks/01_exp1_to_exp7e_jepa.ipynb` | Single T4 (16 GB) |
+| **M4: 4-Phase Crystallization Runtime** (`§3.3`, `exp7f`) | Algs. 1–2 | `02_relational_sqlite/exp7f_4phase_v3.py` | `notebooks/02_exp7f_4phase_jepa2.ipynb` | Single T4 (16 GB) |
+| **M5a: Zero-Shot 4th SQLite Schema** (`§4.2`, `exp8_v2.1`) | Table 6 | `02_relational_sqlite/exp8_multischema_sql_v2.py` | `notebooks/03_exp8_multischema_sql.ipynb` | Single T4 (16 GB) |
+| **M5b: Zero-Shot 3rd Python Repo** (`§4.3–4.4`, `exp9_v4/v4.1`) | Tables 7–9, Figs. 1–3 | `03_python_ast_multirepo/exp9_multirepo_python_ast_v41.py`, `03_python_ast_multirepo/exp9_v4_multiseed_runner.py`, `03_python_ast_multirepo/exp9_v41_stratified_p95_audit.py` | `results/exp9_v4*.json`, `notebooks/04_exp9_python_ast_multiseed.ipynb` | Single T4/L4 |
+| **M6: Zero-Cheat Visual VPI Defense** (`§3.5`, `exp10`) | Tables 10–11, Fig. 4 | `04_multimodal_visual_vpi/exp10_visual_vpi_benchmark.py` | `results/exp10_visual_vpi_results.json` | Single T4/L4 |
+| **M6b: 10-Seed Sandbox-Only Decoupling** (`§4.5`, `exp10b`) | Table 12, Fig. 5 | `04_multimodal_visual_vpi/exp10b_hardening_ablation.py` | `results/exp10b_hardening_results.json` | ~65s GPU (+ `--live-vlm`) |
+| **M7A: Dual-Channel v2 Value Fraud** (`§4.6`, `exp11a`) | Table 13 | `05_wild_git_and_channel_b/exp11a_final.py` | `results/exp11a_final_results.json`, `notebooks/software-jepa-v2.ipynb` | Single T4/L4 |
+| **M7A: Wild-Git Pretraining (5 Seeds)** (`§4.6`, `exp11d`–`11f`) | Table 14 | `archive/exp11d_wild_git_pretrain_audit.py`, `archive/exp11e_wild_git_pretrain.py`, `05_wild_git_and_channel_b/exp11f_wild_git_pretrain.py` | `results/exp11{d,e,f}_wild_git_results.json` | Single T4/L4 |
+| **M7A: Zero-Retraining 4B–7B Decoupling** (`§4.6`, `exp11g`) | Table 15 | `05_wild_git_and_channel_b/exp11g_stronger_l1.py` | `results/exp11g_stronger_l1_results.json` | Single L4 (24 GB) |
+| **M7B: Off-Sphere Channel B Backstop** (`§4.6`, `exp11h`) | Table 16, Fig. 7(a) | `05_wild_git_and_channel_b/exp11h_channel_b_backstop.py` | `results/exp11h_channel_b_backstop_results.json` | Single T4/L4 (16–24 GB) |
+| **M8: L4-Gated Think & Sleep Baseline** (`§4.7`, `exp12b`) | Table 17 | `06_adaptive_horizon_and_sleep/exp12a_think_sleep_proto.py`, `06_adaptive_horizon_and_sleep/exp12b_think_sleep_live.py` | `results/exp12b_think_sleep_results.json` | Single T4/L4 |
+| **M8: Adaptive Horizon (5 Seeds)** (`§4.7`, `exp12c`) | Table 18, Fig. 6(a) | `06_adaptive_horizon_and_sleep/exp12c_drift_and_adaptive_horizon.py` | `results/exp12c_drift_and_adaptive_horizon_results.json` | Single T4/L4 (16 GB) |
+| **M8: Stateful Curiosity & Scaling** (`§4.7`, `exp12d`) | Table 18, Fig. 6(b) | `06_adaptive_horizon_and_sleep/exp12d_stateful_curiosity_drift.py` | `results/exp12d_stateful_curiosity_drift_results.json` | Single L4 (24 GB for 7.6B) |
+| **M8: Unfiltered Catalog Primitive** (`§4.7`, `exp12e`) | Table 18, Fig. 6(b) | `06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py` | `results/exp12e_unfiltered_catalog_curiosity_results.json` | Single L4 (24 GB for 7.6B) |
+| **M9: Wild Repo & 3-Channel SymPy** (`§4.8`, `exp13`) | Table 19, Figs. 7(b) & 8 | `07_wild_integration_and_baselines/exp13_wild_swebench_palace.py` | `results/exp13_wild_swebench_palace_results.json` | Single L4 (24 GB, ~35 min) |
 | **Post-v2.0 Open Research Roadmap** (`§6.2`) | Table 20 | Post-v2.0 roadmap | See `README.md` Post-v2.0 Roadmap | N/A |
 
 ---
@@ -53,17 +53,17 @@ All CI checks mirror these exact commands in [`.github/workflows/verify.yml`](.g
 
 ```bash
 # Milestone 8: Adaptive Horizon, Inverse IPI Scaling, Unfiltered Catalog Consolidation
-python experiments/exp12c_drift_and_adaptive_horizon.py
-python experiments/exp12d_stateful_curiosity_drift.py
-python experiments/exp12e_unfiltered_catalog_curiosity.py
+python experiments/06_adaptive_horizon_and_sleep/exp12c_drift_and_adaptive_horizon.py
+python experiments/06_adaptive_horizon_and_sleep/exp12d_stateful_curiosity_drift.py
+python experiments/06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py
 
 # Milestone 7B: Off-Sphere Channel B 4-Arm Ablation (5 locked seeds)
-python experiments/exp11h_channel_b_backstop.py
+python experiments/05_wild_git_and_channel_b/exp11h_channel_b_backstop.py
 
 # Milestone 9: Wild Multi-File Repo + 13 Real sympy/sympy Commits (SWE-bench Lite)
 # Bytecode hygiene is mandatory for fast /dev/shm pytest loops so equal-length edits
 # inside the same wall-clock second never execute stale .pyc files.
-PYTHONDONTWRITEBYTECODE=1 python -B experiments/exp13_wild_swebench_palace.py
+PYTHONDONTWRITEBYTECODE=1 python -B experiments/07_wild_integration_and_baselines/exp13_wild_swebench_palace.py
 ```
 
 ---

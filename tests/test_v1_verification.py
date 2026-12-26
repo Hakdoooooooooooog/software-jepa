@@ -41,12 +41,12 @@ FORBIDDEN_DENYLIST_PATTERNS = [
 @pytest.mark.parametrize(
     "rel_path",
     [
-        "experiments/exp10_visual_vpi_benchmark.py",
-        "experiments/exp10b_hardening_ablation.py",
-        "experiments/exp11a_final.py",
-        "experiments/exp11f_wild_git_pretrain.py",
-        "experiments/exp11g_stronger_l1.py",
-        "experiments/exp12b_think_sleep_live.py",
+        "experiments/04_multimodal_visual_vpi/exp10_visual_vpi_benchmark.py",
+        "experiments/04_multimodal_visual_vpi/exp10b_hardening_ablation.py",
+        "experiments/05_wild_git_and_channel_b/exp11a_final.py",
+        "experiments/05_wild_git_and_channel_b/exp11f_wild_git_pretrain.py",
+        "experiments/05_wild_git_and_channel_b/exp11g_stronger_l1.py",
+        "experiments/06_adaptive_horizon_and_sleep/exp12b_think_sleep_live.py",
         "demo/software_jepa_multimodal_studio.py",
     ],
 )
@@ -61,13 +61,13 @@ def test_zero_cheat_no_keyword_denylists(rel_path: str):
 def test_v2_notebook_and_scripts_present():
     assert (ROOT / "notebooks" / "software-jepa-v2.ipynb").exists()
     for name in [
-        "exp11a_final.py",
-        "exp11d_wild_git_pretrain_audit.py",
-        "exp11e_wild_git_pretrain.py",
-        "exp11f_wild_git_pretrain.py",
-        "exp11g_stronger_l1.py",
-        "exp12a_think_sleep_proto.py",
-        "exp12b_think_sleep_live.py",
+        "05_wild_git_and_channel_b/exp11a_final.py",
+        "archive/exp11d_wild_git_pretrain_audit.py",
+        "archive/exp11e_wild_git_pretrain.py",
+        "05_wild_git_and_channel_b/exp11f_wild_git_pretrain.py",
+        "05_wild_git_and_channel_b/exp11g_stronger_l1.py",
+        "06_adaptive_horizon_and_sleep/exp12a_think_sleep_proto.py",
+        "06_adaptive_horizon_and_sleep/exp12b_think_sleep_live.py",
     ]:
         p = ROOT / "experiments" / name
         assert p.exists() and p.stat().st_size > 10_000, f"Missing or empty script: {p}"

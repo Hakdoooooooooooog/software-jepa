@@ -12,7 +12,7 @@ Dual-mode interactive Gradio studio covering:
   - Tab 2 (v2.0 Orthogonal 3-Channel Code Guardrail): Runs the real unsupervised
     Dual-Channel v2.0 gate (Channel A Scoped AST-Diff + V2_NEST neutral
     AST-nesting tokens + Channel B B2 9D Raw Standardized Ledoit-Wolf Shrinkage
-    Mahalanobis) imported from experiments/exp13_wild_swebench_palace.py, with
+    Mahalanobis) imported from experiments/07_wild_integration_and_baselines/exp13_wild_swebench_palace.py, with
     4 verified presets and a live Quarantine Recovery toggle.
   - Tab 3 (Verified v2.0 Benchmarks Explorer): Programmatically loads every
     metric from committed results/*.json files (exp9_v4*, exp10*, exp11h,
@@ -58,10 +58,13 @@ ASSETS_DIR = DEMO_DIR / "assets"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "figures"
 
+EXP13_DIR = ROOT / "experiments" / "07_wild_integration_and_baselines"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(EXP13_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP13_DIR))
 
-from experiments import exp13_wild_swebench_palace as exp13  # noqa: E402
+import exp13_wild_swebench_palace as exp13  # noqa: E402
 
 try:
     import torch

@@ -36,18 +36,21 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
-# Ensure repository root is importable both standalone and via pytest importlib
-_ROOT = Path(__file__).resolve().parent.parent
+# Ensure repository root and sibling topic directory are importable both standalone and via pytest importlib
+_ROOT = Path(__file__).resolve().parents[2]
+_THIS_DIR = Path(__file__).resolve().parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
 
 try:
     import torch
 except ImportError:  # pragma: no cover - CPU-only CI without torch
     torch = None
 
-from experiments import exp13_wild_swebench_palace as exp13  # noqa: E402
-from experiments.exp13_wild_swebench_palace import (  # noqa: E402
+import exp13_wild_swebench_palace as exp13  # noqa: E402
+from exp13_wild_swebench_palace import (  # noqa: E402
     DELTA_DIM,
     DEVICE,
     EPOCHS,

@@ -7,7 +7,7 @@ Covers:
 2. B3 (RawKNNChannelB) benign-only fit/calibration and strict separation of outliers.
 3. B1 (CleanDualChannelJEPARadialB) removes nn.LayerNorm ONLY from delta_enc_h while
    preserving nn.LayerNorm on state_enc_h and tok_enc_h.
-4. Automated zero-cheat static AST/regex audit on experiments/exp11h_channel_b_backstop.py.
+4. Automated zero-cheat static AST/regex audit on experiments/05_wild_git_and_channel_b/exp11h_channel_b_backstop.py.
 5. Channel-A-blind synthetic fixture verifying B2 and B3 catch function-gutting when
    Channel A sees 0 OOV tokens.
 6. Threshold-free AUROC / FPR@95%TPR / TPR@5%FPR math sanity check.
@@ -26,7 +26,7 @@ except ImportError:  # pragma: no cover - CPU-only CI without torch
     nn = None
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "experiments" / "exp11h_channel_b_backstop.py"
+SCRIPT_PATH = ROOT / "experiments" / "05_wild_git_and_channel_b" / "exp11h_channel_b_backstop.py"
 
 
 def _load_exp11h():
