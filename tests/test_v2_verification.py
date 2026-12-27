@@ -474,6 +474,7 @@ def test_citation_cff_is_v2_and_no_personal_paths():
         "README.md",
         "REPRODUCIBILITY.md",
         "CITATION.cff",
+        ".zenodo.json",
         "scripts/plot_v2_figures.py",
         "archive/paper/build_v2_paper.py",
         ".github/ISSUE_TEMPLATE/audit_or_falsification.md",
@@ -481,3 +482,49 @@ def test_citation_cff_is_v2_and_no_personal_paths():
         assert profile_re.search((ROOT / rel).read_text(encoding="utf-8")) is None, (
             f"Exposed local profile path in {rel}"
         )
+
+
+def test_orcid_and_zenodo_metadata():
+    orcid_id = "0009-0000-6481-8205"
+    orcid_url = f"https://orcid.org/{orcid_id}"
+
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert f'orcid: "{orcid_url}"' in cff
+    assert "Gemini" not in cff.split("keywords:")[0]
+    pref_block = cff.split("preferred-citation:")[1].split("references:")[0]
+    assert "Gemini" not in pref_block
+    try:
+        import yaml  # type: ignore[import-untyped]
+    except ImportError:
+        yaml = None
+    if yaml is not None:
+        parsed_cff = yaml.safe_load(cff)
+        assert parsed_cff["authors"][0]["orcid"] == orcid_url
+        assert parsed_cff["preferred-citation"]["authors"][0]["orcid"] == orcid_url
+        assert all("Gemini" not in json.dumps(a) for a in parsed_cff["authors"])
+        assert all("Gemini" not in json.dumps(a) for a in parsed_cff["preferred-citation"]["authors"])
+
+    zenodo_path = ROOT / ".zenodo.json"
+    assert zenodo_path.exists(), f"Missing Zenodo metadata file: {zenodo_path}"
+    zenodo = json.loads(zenodo_path.read_text(encoding="utf-8"))
+    assert zenodo["upload_type"] == "software"
+    assert zenodo["access_right"] == "open"
+    assert zenodo["license"] == "MIT"
+    creators = zenodo["creators"]
+    assert len(creators) == 1
+    assert creators[0]["orcid"] == orcid_id
+    assert "Gemini" not in json.dumps(creators)
+    for field in ("description", "notes"):
+        text = zenodo[field]
+        assert "\u2014" not in text, f"Found em-dash in .zenodo.json {field}"
+        cleaned = _strip_code_and_quotes(text)
+        hits = re.findall(r"\b(we|our|ours|us|my|mine)\b", cleaned, flags=re.I)
+        i_hits = re.findall(r"\bI\b", cleaned)
+        assert not hits and not i_hits, (
+            f"Found first-person pronoun(s) {hits + i_hits} in .zenodo.json {field}"
+        )
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    author_line = next(ln for ln in readme.splitlines() if ln.startswith("**Author:**"))
+    assert orcid_url in author_line
+    assert "<!-- Zenodo DOI badge: add after first Zenodo-synced release -->" in readme
