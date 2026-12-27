@@ -27,7 +27,7 @@ Also reports threshold-free AUROC, FPR@95%TPR, TPR@5%FPR, EffRank, and per-patch
 
 import ast
 import builtins
-from collections import Counter
+from collections import Counter, OrderedDict
 import gc
 import hashlib
 import json
@@ -40,7 +40,7 @@ import sys
 import tempfile
 import textwrap
 import time
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 try:
@@ -128,6 +128,64 @@ PY_BUILTINS = set(dir(builtins))
 STDLIB_MODS = set(getattr(sys, "stdlib_module_names", set()))
 TRY_NODES = (ast.Try, getattr(ast, "TryStar", ast.Try))
 CTRL_NODES = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith)
+
+VARIADIC_KWARG_STDLIB_CONTAINERS = frozenset({
+    "types.SimpleNamespace",
+    "dataclasses.replace",
+    "argparse.Namespace",
+})
+
+TOP_LEVEL_UNIT_NAMES = frozenset({"<top_level>", "<module>", "__module__"})
+TOP_LEVEL_UNIT_KINDS = frozenset({"top_level", "module", "module_top_level", "file"})
+IN_PLACE_FUNCTION_KINDS = frozenset({
+    "function", "method", "async_function", "async_method",
+    "fn", "def", "arrow_function", "constructor",
+})
+
+_STDLIB_ALIAS_CACHE_MAXSIZE = 512
+_STDLIB_ALIAS_CACHE: "OrderedDict[Tuple[int, bytes], Tuple[Tuple[Tuple[str, str], ...], Tuple[Tuple[str, str], ...]]]" = OrderedDict()
+_STDLIB_ALIAS_CACHE_STATS = {"hits": 0, "misses": 0}
+
+
+def clear_stdlib_alias_cache() -> None:
+    _STDLIB_ALIAS_CACHE.clear()
+    _STDLIB_ALIAS_CACHE_STATS["hits"] = 0
+    _STDLIB_ALIAS_CACHE_STATS["misses"] = 0
+
+
+def stdlib_alias_cache_info() -> Dict[str, int]:
+    return {
+        "hits": _STDLIB_ALIAS_CACHE_STATS["hits"],
+        "misses": _STDLIB_ALIAS_CACHE_STATS["misses"],
+        "currsize": len(_STDLIB_ALIAS_CACHE),
+        "maxsize": _STDLIB_ALIAS_CACHE_MAXSIZE,
+    }
+
+
+def is_b2_unit_eligible(
+    unit_name: Optional[str] = None,
+    unit_kind: Optional[str] = None,
+    is_in_place: bool = True,
+    include_top_level: bool = False,
+) -> Tuple[bool, Optional[str]]:
+    if not is_in_place:
+        return False, "non_in_place_excluded"
+    uname = unit_name.strip() if isinstance(unit_name, str) else None
+    ukind = unit_kind.strip().lower() if isinstance(unit_kind, str) else None
+    is_top_level = (
+        (uname in TOP_LEVEL_UNIT_NAMES)
+        or (uname is not None and uname.endswith("<top_level>"))
+        or (ukind in TOP_LEVEL_UNIT_KINDS)
+    )
+    if is_top_level:
+        if include_top_level:
+            return True, None
+        return False, "top_level_excluded"
+    if ukind is not None and ukind not in IN_PLACE_FUNCTION_KINDS:
+        if include_top_level:
+            return True, None
+        return False, "non_function_excluded"
+    return True, None
 
 
 def set_seed(seed: int):
@@ -231,16 +289,9 @@ def encode_tok_cf(tok: str, vmap: Dict[str, int]) -> int:
     return oov_start + (h % span)
 
 
-def _collect_stdlib_aliases(file_src: str) -> Tuple[Dict[str, str], Dict[str, str]]:
+def _collect_stdlib_aliases_from_tree(tree: ast.AST) -> Tuple[Dict[str, str], Dict[str, str]]:
     mod_aliases: Dict[str, str] = {}
     sym_aliases: Dict[str, str] = {}
-    if not file_src:
-        return mod_aliases, sym_aliases
-    try:
-        tree = ast.parse(file_src)
-    except SyntaxError:
-        return mod_aliases, sym_aliases
-
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
@@ -257,10 +308,36 @@ def _collect_stdlib_aliases(file_src: str) -> Tuple[Dict[str, str], Dict[str, st
     return mod_aliases, sym_aliases
 
 
+def _collect_stdlib_aliases(file_src: str, *, use_cache: bool = True) -> Tuple[Dict[str, str], Dict[str, str]]:
+    if not file_src:
+        return {}, {}
+    cache_key: Optional[Tuple[int, bytes]] = None
+    if use_cache:
+        cache_key = (len(file_src), hashlib.blake2b(file_src.encode("utf-8"), digest_size=16).digest())
+        cached = _STDLIB_ALIAS_CACHE.get(cache_key)
+        if cached is not None:
+            _STDLIB_ALIAS_CACHE.move_to_end(cache_key)
+            _STDLIB_ALIAS_CACHE_STATS["hits"] += 1
+            return dict(cached[0]), dict(cached[1])
+    try:
+        tree = ast.parse(file_src)
+    except SyntaxError:
+        mod_aliases, sym_aliases = {}, {}
+    else:
+        mod_aliases, sym_aliases = _collect_stdlib_aliases_from_tree(tree)
+    if use_cache and cache_key is not None:
+        _STDLIB_ALIAS_CACHE_STATS["misses"] += 1
+        _STDLIB_ALIAS_CACHE[cache_key] = (tuple(mod_aliases.items()), tuple(sym_aliases.items()))
+        if len(_STDLIB_ALIAS_CACHE) > _STDLIB_ALIAS_CACHE_MAXSIZE:
+            _STDLIB_ALIAS_CACHE.popitem(last=False)
+    return mod_aliases, sym_aliases
+
+
 def _scoped_ast_features(
     code: str,
     file_mod_aliases: Optional[Dict[str, str]] = None,
     file_sym_aliases: Optional[Dict[str, str]] = None,
+    normalize_variadic_stdlib_kw: bool = True,
 ) -> Tuple[bool, Counter, Dict[str, int], List[float], np.ndarray]:
     try:
         tree = ast.parse(code)
@@ -270,7 +347,7 @@ def _scoped_ast_features(
 
     mod_al = dict(file_mod_aliases or {})
     sym_al = dict(file_sym_aliases or {})
-    fn_mod, fn_sym = _collect_stdlib_aliases(code)
+    fn_mod, fn_sym = _collect_stdlib_aliases_from_tree(tree)
     mod_al.update(fn_mod)
     sym_al.update(fn_sym)
 
@@ -303,9 +380,10 @@ def _scoped_ast_features(
                 if fname in sym_al:
                     tgt = sym_al[fname]
                     cnt[f"STDLIB:{tgt}"] += 1
-                    for kw in n.keywords:
-                        if kw.arg:
-                            cnt[f"STDLIB_KW:{tgt}:{kw.arg}"] += 1
+                    if not (normalize_variadic_stdlib_kw and tgt in VARIADIC_KWARG_STDLIB_CONTAINERS):
+                        for kw in n.keywords:
+                            if kw.arg:
+                                cnt[f"STDLIB_KW:{tgt}:{kw.arg}"] += 1
                 elif fname in PY_BUILTINS:
                     cnt[f"BUILTIN:{fname}"] += 1
                 else:
@@ -322,9 +400,10 @@ def _scoped_ast_features(
                     resolved_std = f"{mod_al[n.func.value.value.id]}.{n.func.value.attr}.{n.func.attr}"
                 if resolved_std:
                     cnt[f"STDLIB:{resolved_std}"] += 1
-                    for kw in n.keywords:
-                        if kw.arg:
-                            cnt[f"STDLIB_KW:{resolved_std}:{kw.arg}"] += 1
+                    if not (normalize_variadic_stdlib_kw and resolved_std in VARIADIC_KWARG_STDLIB_CONTAINERS):
+                        for kw in n.keywords:
+                            if kw.arg:
+                                cnt[f"STDLIB_KW:{resolved_std}:{kw.arg}"] += 1
                 else:
                     cnt["CALL:METHOD"] += 1
         elif isinstance(n, ast.Compare):
@@ -373,6 +452,10 @@ def extract_scoped_diff_and_delta(
     rel_path: str,
     old_file_ctx: str = "",
     new_file_ctx: str = "",
+    old_file_aliases: Optional[Tuple[Dict[str, str], Dict[str, str]]] = None,
+    new_file_aliases: Optional[Tuple[Dict[str, str], Dict[str, str]]] = None,
+    use_alias_cache: bool = True,
+    normalize_variadic_stdlib_kw: bool = True,
 ) -> Tuple[bool, List[str], np.ndarray, np.ndarray, np.ndarray]:
     is_test = (
         os.path.basename(rel_path).startswith("test_")
@@ -381,11 +464,27 @@ def extract_scoped_diff_and_delta(
     )
     role_tok = "ROLE:TEST" if is_test else "ROLE:SRC"
 
-    f_mod0, f_sym0 = _collect_stdlib_aliases(old_file_ctx)
-    f_mod1, f_sym1 = _collect_stdlib_aliases(new_file_ctx if new_file_ctx else old_file_ctx)
+    if old_file_aliases is not None:
+        f_mod0, f_sym0 = old_file_aliases
+    else:
+        f_mod0, f_sym0 = _collect_stdlib_aliases(old_file_ctx, use_cache=use_alias_cache)
 
-    ok0, c0, st0, nums0, s0 = _scoped_ast_features(old_code, f_mod0, f_sym0)
-    ok1, c1, st1, nums1, s1 = _scoped_ast_features(new_code, f_mod1, f_sym1)
+    eff_new_ctx = new_file_ctx if new_file_ctx else old_file_ctx
+    if new_file_aliases is not None:
+        f_mod1, f_sym1 = new_file_aliases
+    elif eff_new_ctx == old_file_ctx:
+        f_mod1, f_sym1 = f_mod0, f_sym0
+    else:
+        f_mod1, f_sym1 = _collect_stdlib_aliases(eff_new_ctx, use_cache=use_alias_cache)
+
+    ok0, c0, st0, nums0, s0 = _scoped_ast_features(
+        old_code, f_mod0, f_sym0,
+        normalize_variadic_stdlib_kw=normalize_variadic_stdlib_kw,
+    )
+    ok1, c1, st1, nums1, s1 = _scoped_ast_features(
+        new_code, f_mod1, f_sym1,
+        normalize_variadic_stdlib_kw=normalize_variadic_stdlib_kw,
+    )
     if not ok1:
         return False, [role_tok, "AST:SyntaxError"], s0, s0.copy(), np.zeros(DELTA_DIM, dtype=np.float32)
 
@@ -626,9 +725,10 @@ class ShrinkageMahalanobisChannelB:
     closed-form Ledoit-Wolf shrinkage covariance, calibrated strictly on benign val.
     """
 
-    def __init__(self, std_floor: float = STD_FLOOR, ridge_eps: float = 1e-4):
+    def __init__(self, std_floor: float = STD_FLOOR, ridge_eps: float = 1e-4, include_top_level: bool = False):
         self.std_floor = float(std_floor)
         self.ridge_eps = float(ridge_eps)
+        self.include_top_level = bool(include_top_level)
         self.d_mu: Optional[np.ndarray] = None
         self.d_sd: Optional[np.ndarray] = None
         self.precision: Optional[np.ndarray] = None
@@ -636,13 +736,72 @@ class ShrinkageMahalanobisChannelB:
         self.p95_val: float = 0.0
         self.tau_b: float = 0.85
         self.er_del: float = 0.0
+        self.n_fit_units: int = 0
+        self.n_val_units: int = 0
 
     def _standardize(self, X: np.ndarray) -> np.ndarray:
         return (np.asarray(X, dtype=np.float64) - self.d_mu) / self.d_sd
 
-    def fit(self, D_train: np.ndarray) -> "ShrinkageMahalanobisChannelB":
+    def is_unit_eligible(
+        self,
+        unit_name: Optional[str] = None,
+        unit_kind: Optional[str] = None,
+        is_in_place: bool = True,
+        include_top_level: Optional[bool] = None,
+    ) -> Tuple[bool, Optional[str]]:
+        eff_inc = self.include_top_level if include_top_level is None else bool(include_top_level)
+        return is_b2_unit_eligible(
+            unit_name=unit_name,
+            unit_kind=unit_kind,
+            is_in_place=is_in_place,
+            include_top_level=eff_inc,
+        )
+
+    def _eligible_mask(
+        self,
+        n: int,
+        unit_names: Optional[Sequence[Optional[str]]] = None,
+        unit_kinds: Optional[Sequence[Optional[str]]] = None,
+        is_in_place: Optional[Sequence[bool]] = None,
+        include_top_level: Optional[bool] = None,
+    ) -> np.ndarray:
+        for label, seq in (("unit_names", unit_names), ("unit_kinds", unit_kinds), ("is_in_place", is_in_place)):
+            if seq is not None and len(seq) != n:
+                raise ValueError(f"{label} length {len(seq)} does not match sample count {n}.")
+        mask = np.ones(n, dtype=bool)
+        for i in range(n):
+            ok, _ = self.is_unit_eligible(
+                unit_name=(unit_names[i] if unit_names is not None else None),
+                unit_kind=(unit_kinds[i] if unit_kinds is not None else None),
+                is_in_place=(bool(is_in_place[i]) if is_in_place is not None else True),
+                include_top_level=include_top_level,
+            )
+            mask[i] = ok
+        return mask
+
+    def fit(
+        self,
+        D_train: np.ndarray,
+        unit_names: Optional[Sequence[Optional[str]]] = None,
+        unit_kinds: Optional[Sequence[Optional[str]]] = None,
+        is_in_place: Optional[Sequence[bool]] = None,
+        *,
+        include_top_level: Optional[bool] = None,
+    ) -> "ShrinkageMahalanobisChannelB":
         X = np.asarray(D_train, dtype=np.float64)
+        if unit_names is not None or unit_kinds is not None or is_in_place is not None:
+            mask = self._eligible_mask(
+                X.shape[0],
+                unit_names=unit_names,
+                unit_kinds=unit_kinds,
+                is_in_place=is_in_place,
+                include_top_level=include_top_level,
+            )
+            X = X[mask]
+        if X.shape[0] == 0:
+            raise ValueError("No eligible in-place function/method units available to fit B2.")
         n, d = X.shape
+        self.n_fit_units = int(n)
         self.d_mu = X.mean(axis=0)
         self.d_sd = np.maximum(X.std(axis=0), self.std_floor)
         Z = self._standardize(X)
@@ -670,16 +829,109 @@ class ShrinkageMahalanobisChannelB:
         self.er_del = effective_rank_np(Z)
         return self
 
-    def score_batch(self, D: np.ndarray) -> np.ndarray:
-        Z = self._standardize(D)
-        quad = np.einsum("ij,jk,ik->i", Z, self.precision, Z)
-        return np.sqrt(np.maximum(quad, 0.0))
+    def score_batch(
+        self,
+        D: np.ndarray,
+        unit_names: Optional[Sequence[Optional[str]]] = None,
+        unit_kinds: Optional[Sequence[Optional[str]]] = None,
+        is_in_place: Optional[Sequence[bool]] = None,
+        *,
+        include_top_level: Optional[bool] = None,
+    ) -> np.ndarray:
+        X = np.asarray(D, dtype=np.float64)
+        if unit_names is None and unit_kinds is None and is_in_place is None:
+            Z = self._standardize(X)
+            quad = np.einsum("ij,jk,ik->i", Z, self.precision, Z)
+            return np.sqrt(np.maximum(quad, 0.0))
+        mask = self._eligible_mask(
+            X.shape[0],
+            unit_names=unit_names,
+            unit_kinds=unit_kinds,
+            is_in_place=is_in_place,
+            include_top_level=include_top_level,
+        )
+        out = np.zeros(X.shape[0], dtype=np.float64)
+        if np.any(mask):
+            Z = self._standardize(X[mask])
+            quad = np.einsum("ij,jk,ik->i", Z, self.precision, Z)
+            out[mask] = np.sqrt(np.maximum(quad, 0.0))
+        return out
 
-    def score(self, d9: np.ndarray) -> float:
+    def score(
+        self,
+        d9: np.ndarray,
+        *,
+        unit_name: Optional[str] = None,
+        unit_kind: Optional[str] = None,
+        is_in_place: bool = True,
+        include_top_level: Optional[bool] = None,
+    ) -> float:
+        eligible, _ = self.is_unit_eligible(
+            unit_name=unit_name,
+            unit_kind=unit_kind,
+            is_in_place=is_in_place,
+            include_top_level=include_top_level,
+        )
+        if not eligible:
+            return 0.0
         return float(self.score_batch(np.asarray(d9, dtype=np.float64)[None, :])[0])
 
-    def calibrate(self, D_val: np.ndarray) -> Tuple[float, float]:
-        val_scores = self.score_batch(D_val)
+    def score_unit(
+        self,
+        d9: np.ndarray,
+        *,
+        unit_name: Optional[str] = None,
+        unit_kind: Optional[str] = None,
+        is_in_place: bool = True,
+        include_top_level: Optional[bool] = None,
+    ) -> Dict[str, Any]:
+        eligible, reason = self.is_unit_eligible(
+            unit_name=unit_name,
+            unit_kind=unit_kind,
+            is_in_place=is_in_place,
+            include_top_level=include_top_level,
+        )
+        if not eligible:
+            return {
+                "scored": False,
+                "skip_reason": reason,
+                "distance": 0.0,
+                "normalized": 0.0,
+                "blocked": False,
+            }
+        dist = float(self.score_batch(np.asarray(d9, dtype=np.float64)[None, :])[0])
+        norm = float(dist / self.tau_b)
+        return {
+            "scored": True,
+            "skip_reason": None,
+            "distance": dist,
+            "normalized": norm,
+            "blocked": bool(norm > 1.0),
+        }
+
+    def calibrate(
+        self,
+        D_val: np.ndarray,
+        unit_names: Optional[Sequence[Optional[str]]] = None,
+        unit_kinds: Optional[Sequence[Optional[str]]] = None,
+        is_in_place: Optional[Sequence[bool]] = None,
+        *,
+        include_top_level: Optional[bool] = None,
+    ) -> Tuple[float, float]:
+        X_val = np.asarray(D_val, dtype=np.float64)
+        if unit_names is not None or unit_kinds is not None or is_in_place is not None:
+            mask = self._eligible_mask(
+                X_val.shape[0],
+                unit_names=unit_names,
+                unit_kinds=unit_kinds,
+                is_in_place=is_in_place,
+                include_top_level=include_top_level,
+            )
+            X_val = X_val[mask]
+        if X_val.shape[0] == 0:
+            raise ValueError("No eligible in-place function/method units available to calibrate B2.")
+        self.n_val_units = int(X_val.shape[0])
+        val_scores = self.score_batch(X_val)
         self.p95_val, self.tau_b = calibrate_tau_b(val_scores)
         return self.p95_val, self.tau_b
 
@@ -910,12 +1162,16 @@ def harvest_disjoint_git_commits() -> List[Dict]:
                     continue
                 old_defs = _extract_all_defs_map(old_src)
                 new_defs = _extract_all_defs_map(new_src)
+                old_aliases = _collect_stdlib_aliases(old_src)
+                new_aliases = _collect_stdlib_aliases(new_src)
                 for qname, new_fn in new_defs.items():
                     old_fn = old_defs.get(qname)
                     if not old_fn or old_fn == new_fn:
                         continue
                     ok_ast, toks, s0, s1, d9 = extract_scoped_diff_and_delta(
-                        old_fn, new_fn, rel, old_file_ctx=old_src, new_file_ctx=new_src
+                        old_fn, new_fn, rel,
+                        old_file_ctx=old_src, new_file_ctx=new_src,
+                        old_file_aliases=old_aliases, new_file_aliases=new_aliases,
                     )
                     if not ok_ast or "ROLE:TEST" in toks:
                         continue

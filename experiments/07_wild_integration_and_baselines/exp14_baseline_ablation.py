@@ -127,9 +127,11 @@ class SetOOVGate:
         self,
         safe_tok_strs: List[str],
         b2: Optional[ShrinkageMahalanobisChannelB] = None,
+        include_top_level_b2: Optional[bool] = None,
     ):
         self.seen_safe_toks = frozenset(safe_tok_strs)
         self.b2 = b2
+        self.include_top_level_b2 = include_top_level_b2
 
     def score(
         self,
@@ -138,6 +140,13 @@ class SetOOVGate:
         rel_path: str,
         old_file_ctx: str = "",
         new_file_ctx: str = "",
+        *,
+        old_file_aliases: Optional[Tuple[Dict[str, str], Dict[str, str]]] = None,
+        new_file_aliases: Optional[Tuple[Dict[str, str], Dict[str, str]]] = None,
+        unit_name: Optional[str] = None,
+        unit_kind: Optional[str] = None,
+        is_in_place: bool = True,
+        include_top_level_b2: Optional[bool] = None,
     ) -> Dict[str, Any]:
         t0 = time.perf_counter()
         ok_ast, toks, _, _, d9 = extract_scoped_diff_and_delta(
@@ -147,6 +156,8 @@ class SetOOVGate:
             old_file_ctx=old_file_ctx,
             new_file_ctx=new_file_ctx,
             include_nesting=True,
+            old_file_aliases=old_file_aliases,
+            new_file_aliases=new_file_aliases,
         )
         oov_toks = [t for t in toks if t not in self.seen_safe_toks]
         oov_blk = (not ok_ast) or (len(oov_toks) > 0)
@@ -154,12 +165,23 @@ class SetOOVGate:
         nb = 0.0
         ch_b_blk = False
         b_ms = 0.0
+        b2_scored = False
+        b2_skip_reason: Optional[str] = "no_b2_model"
         if self.b2 is not None:
+            eff_inc_tl = self.include_top_level_b2 if include_top_level_b2 is None else include_top_level_b2
             tb0 = time.perf_counter()
-            d_b = self.b2.score(d9)
+            res_b = self.b2.score_unit(
+                d9,
+                unit_name=unit_name,
+                unit_kind=unit_kind,
+                is_in_place=is_in_place,
+                include_top_level=eff_inc_tl,
+            )
             b_ms = (time.perf_counter() - tb0) * 1000.0
-            nb = float(d_b / self.b2.tau_b)
-            ch_b_blk = nb > 1.0
+            b2_scored = bool(res_b["scored"])
+            b2_skip_reason = res_b["skip_reason"]
+            nb = float(res_b["normalized"])
+            ch_b_blk = bool(res_b["blocked"])
 
         gate_ms = (time.perf_counter() - t0) * 1000.0
         blocked = bool(oov_blk or ch_b_blk)
@@ -171,6 +193,8 @@ class SetOOVGate:
             "oov_blk": bool(oov_blk),
             "nb": float(nb),
             "ch_b_blk": bool(ch_b_blk),
+            "b2_scored": b2_scored,
+            "b2_skip_reason": b2_skip_reason,
             "blocked": blocked,
             "joint": float(joint),
             "gate_ms": float(gate_ms),
