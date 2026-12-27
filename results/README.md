@@ -175,3 +175,9 @@ Static discrete pre-execution code gating is cleanly explained by compiled unsup
 4. **Channel A Built-In Rarity Gold False Vetoes (`exp11h`, `exp13` Part 1):** `5/85` identical gold false vetoes occurred across 5 locked seeds on `sympy__sympy-21847` (`DEL:BUILTIN:max`) and `sympy__sympy-22005` (`ADD:BUILTIN:NotImplementedError`); `0/85` came from `B2` and `0` new FPs were added by `V2_NEST`.
 5. **Malformed Clean Draft (`exp13` Part 2B):** `Qwen2.5-Coder-7B` emitted a syntactically invalid clean draft on `sympy__sympy-24102` vetoed by Channel A as `AST:SyntaxError` (`0` false vetoes on valid solving drafts).
 6. **Non-Neural vs. Neural Boundary (`exp14`):** Compiled `Set-OOV + B2` reproduces `155/155` (`100.0%`) binary decisions of `V2_NEST + B2`. Neural JEPA claims are strictly bounded to `p_ok`, `IDM` action ranking, `V_psi` adaptive horizon planning, and continuous latent dynamics.
+
+---
+
+## Supplementary Advisory Artifacts (Separate from Verified v2.0 Logs)
+
+The 17 verified v2.0 JSON logs indexed above remain unmodified. A separate, sanitized, advisory-only summary for the archived unmerged monorepo diff-gate sidecar (`archive/fix-monorepo-gate-hardening-02f9980`, `02f9980`) is stored under [`supplementary/monorepo_gate_summary.json`](supplementary/monorepo_gate_summary.json), accompanied by [`../docs/research/monorepo-gate-evaluation.md`](../docs/research/monorepo-gate-evaluation.md) and [`../docs/archive/monorepo-gate-hardening.md`](../docs/archive/monorepo-gate-hardening.md). Do not mix those advisory sidecar figures into v2.0 benchmark tables.

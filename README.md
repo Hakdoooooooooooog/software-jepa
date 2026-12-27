@@ -113,6 +113,12 @@ With Milestones 1-9 (`exp1`-`exp14`) consolidated in **v2.0**, four open directi
 
 ---
 
+## Supplementary Advisory Note (Archived Monorepo Sidecar)
+
+A sanitized, advisory-only evaluation of the archived, unmerged static diff-gate sidecar (`archive/fix-monorepo-gate-hardening-02f9980`, `02f9980`) on an anonymized polyglot monorepo is stored separately from all v2.0 tables, DOI artifacts, and verified `results/*.json` logs. See [`docs/research/monorepo-gate-evaluation.md`](docs/research/monorepo-gate-evaluation.md), [`results/supplementary/monorepo_gate_summary.json`](results/supplementary/monorepo_gate_summary.json), and [`docs/archive/monorepo-gate-hardening.md`](docs/archive/monorepo-gate-hardening.md). No neural JEPA claims or blocking whole-commit guarantees are derived from that sidecar.
+
+---
+
 ## Repository Structure
 
 ```text
