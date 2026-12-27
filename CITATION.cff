@@ -11,6 +11,7 @@ authors:
   - family-names: "Hicap"
     given-names: "Darenz Jasper"
     affiliation: "Independent Practitioner"
+    orcid: "https://orcid.org/0009-0000-6481-8205"
 keywords:
   - world-models
   - jepa
@@ -27,6 +28,7 @@ preferred-citation:
   authors:
     - family-names: "Hicap"
       given-names: "Darenz Jasper"
+      orcid: "https://orcid.org/0009-0000-6481-8205"
   year: 2026
   month: 12
   notes: "Exploratory Working Technical Report v2.0, Milestones 1--9 (exp1--exp14)"

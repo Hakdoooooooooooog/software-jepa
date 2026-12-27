@@ -4,8 +4,9 @@
 ![Scope](https://img.shields.io/badge/milestones-M1--M9_(exp1--exp14)-1F618D)
 ![License](https://img.shields.io/badge/license-MIT-334155)
 ![Verification](https://img.shields.io/badge/verification-CPU_pytest_%2B_zero--cheat-0E6251)
+<!-- Zenodo DOI badge: add after first Zenodo-synced release -->
 
-**Author:** Darenz Jasper Hicap (Independent Practitioner)  
+**Author:** Darenz Jasper Hicap (Independent Practitioner) · [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6481--8205-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6481-8205)  
 **Document Type:** Exploratory Working Technical Report (v2.0) | **Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
 **Links:** [Technical Report (PDF)](paper/software_jepa_paper.pdf) · [Executive Brief (2-Page PDF)](paper/software_jepa_executive_brief.pdf) · [Full Benchmark Results](results/README.md) · [Experiments Index](experiments/README.md) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
 
