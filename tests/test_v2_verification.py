@@ -467,7 +467,7 @@ def test_results_dir_unmodified():
 
 def test_citation_cff_is_v2_and_no_personal_paths():
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version: "2.0.0"' in cff
+    assert 'version: "2.0.2"' in cff
     assert "references:" in cff
     profile_re = re.compile(r"[A-Za-z]:\\Users\\[^\\]+\\", re.IGNORECASE)
     for rel in (
@@ -487,9 +487,11 @@ def test_citation_cff_is_v2_and_no_personal_paths():
 def test_orcid_and_zenodo_metadata():
     orcid_id = "0009-0000-6481-8205"
     orcid_url = f"https://orcid.org/{orcid_id}"
+    zenodo_doi = "10.5281/zenodo.25674632"
 
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert f'orcid: "{orcid_url}"' in cff
+    assert f'doi: "{zenodo_doi}"' in cff
     assert "Gemini" not in cff.split("keywords:")[0]
     pref_block = cff.split("preferred-citation:")[1].split("references:")[0]
     assert "Gemini" not in pref_block
@@ -499,6 +501,8 @@ def test_orcid_and_zenodo_metadata():
         yaml = None
     if yaml is not None:
         parsed_cff = yaml.safe_load(cff)
+        assert parsed_cff["version"] == "2.0.2"
+        assert parsed_cff["doi"] == zenodo_doi
         assert parsed_cff["authors"][0]["orcid"] == orcid_url
         assert parsed_cff["preferred-citation"]["authors"][0]["orcid"] == orcid_url
         assert all("Gemini" not in json.dumps(a) for a in parsed_cff["authors"])
@@ -527,4 +531,5 @@ def test_orcid_and_zenodo_metadata():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     author_line = next(ln for ln in readme.splitlines() if ln.startswith("**Author:**"))
     assert orcid_url in author_line
-    assert "<!-- Zenodo DOI badge: add after first Zenodo-synced release -->" in readme
+    assert f"https://doi.org/{zenodo_doi}" in readme
+    assert "<!-- Zenodo DOI badge: add after first Zenodo-synced release -->" not in readme
