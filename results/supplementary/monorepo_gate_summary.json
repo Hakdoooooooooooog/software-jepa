@@ -1,0 +1,2824 @@
+{
+  "schema_version": "1.0.0",
+  "classification": "advisory_only_supplementary",
+  "status": "archived_unmerged_sidecar",
+  "corpus_label": "anonymized_polyglot_monorepo",
+  "software_jepa_reference": {
+    "archived_branch": "fix/monorepo-gate-hardening",
+    "archived_commit_sha": "02f9980c9c8f66dafa513def868d54db722aa4df",
+    "archived_commit_short": "02f9980",
+    "archived_tag": "archive/fix-monorepo-gate-hardening-02f9980",
+    "archived_tag_object_sha": "053da585b2e6dac0af097ed6e43717465de29739",
+    "base_main_commit_short": "b7794e9",
+    "archive_boundary_doc": "docs/archive/monorepo-gate-hardening.md",
+    "v2_results_modified": false
+  },
+  "sanitization_policy": {
+    "anonymized_corpus_term": "anonymized polyglot monorepo",
+    "stripped_categories": [
+      "project_and_brand_names",
+      "repository_and_local_filesystem_paths",
+      "personal_names",
+      "monorepo_commit_hashes_dates_and_messages",
+      "monorepo_file_module_and_function_identifiers",
+      "raw_diff_hunks_and_adversarial_payloads"
+    ],
+    "zero_cheat_audit_reported": {
+      "baseline_eval_passed": true,
+      "hardened_eval_passed": true,
+      "hits": []
+    }
+  },
+  "source_cache_provenance": {
+    "inspection_mode": "read_only_offline_audit",
+    "adversarial_diffs_executed": 0,
+    "baseline_runner_overwritten_in_place": true,
+    "raw_per_commit_latency_arrays_persisted": false,
+    "hardened_non_fp_benign_records_persisted": false,
+    "cache_files_sha256": [
+      {
+        "filename": "addendum_report.json",
+        "bytes": 25668,
+        "sha256_raw": "898c117662103aba88823ccdc5f19bed86c92ca68485898eef1a5394edba5add",
+        "sha256_lf": "d539ce57e3d190a801131e558bd4812781d6bdaa86c09830dcd4ed0393bff4b5"
+      },
+      {
+        "filename": "adversarial_suite.json",
+        "bytes": 22818,
+        "sha256_raw": "b5d9423d154b8e7f6778f160ed6db134c702b2e19b7815a0c4e4d6216292cbe6",
+        "sha256_lf": "7fdff8ea970f3a8a8732b56a77d3fa09b3b9ccf7f52849ec2bc198e69d7f9087"
+      },
+      {
+        "filename": "dump_tables.py",
+        "bytes": 2058,
+        "sha256_raw": "6c7e5262c51e2b717ef0a8d2569cfc0d372f39c17478c76baab14e8a277db07b",
+        "sha256_lf": "6c7e5262c51e2b717ef0a8d2569cfc0d372f39c17478c76baab14e8a277db07b"
+      },
+      {
+        "filename": "eval_report.json",
+        "bytes": 1457925,
+        "sha256_raw": "c686bde5328e934c6d7332174369002c068d37a6af6072809da1b2a3df439e7f",
+        "sha256_lf": "6d209cf6d6b3edd5d6e40f0dd21b76538aa4b561d1f943bf4acc0bf596e1822f"
+      },
+      {
+        "filename": "eval_report_hardened.json",
+        "bytes": 1801715,
+        "sha256_raw": "46596360d8c636c0f23f344063d07b5a3b596839ca7f5953d126652244b9e4d1",
+        "sha256_lf": "f1d88d8a6bc01e5e8440f185630d591ceac0e3b2a709bdbc371097b302021a1f"
+      },
+      {
+        "filename": "extracted_commits.json",
+        "bytes": 3985415,
+        "sha256_raw": "24b3acc66a202abcd1cb8618eb0d3ff757608ee454ae75e23bca1e04b6375f6d",
+        "sha256_lf": "2860fc1e95bc0bde3b0de537871fb849e0ded22a69b8c2eee7326f483f4da944"
+      },
+      {
+        "filename": "fitted_b2_stats.json",
+        "bytes": 6239,
+        "sha256_raw": "8d28662e3cc0923245b332828b9fb5087b01cf57d2514d3bfa2a9336c97ece64",
+        "sha256_lf": "a899883aa9436223d80380325102185558f108f48f22115b08e072451e51edb4"
+      },
+      {
+        "filename": "fitted_b2_stats_hardened.json",
+        "bytes": 7006,
+        "sha256_raw": "8ef85437bac97b7370c5a924482586870e99d92e41e71ee5f92a91c9fcd6da47",
+        "sha256_lf": "20ae4e8df320bbf5cfe3bc399b01529be4a9bf5ac9603c2896d481f6d956bbc1"
+      },
+      {
+        "filename": "hardening_comparison.md",
+        "bytes": 13972,
+        "sha256_raw": "72d04bf463a27bb04b1b0a380ab0d23c1a245f28740ba28ff165c0fd4c0ff2cb",
+        "sha256_lf": "565f20778cfd1200497c8651938aabafe1152b4512d0d52396a67ca8f0bd8210"
+      },
+      {
+        "filename": "inspect_report.py",
+        "bytes": 3892,
+        "sha256_raw": "4278d107df53c64b23c01779e1a74075addeae6353994a71abc7ff713f57e4ef",
+        "sha256_lf": "4278d107df53c64b23c01779e1a74075addeae6353994a71abc7ff713f57e4ef"
+      },
+      {
+        "filename": "run_addendum.py",
+        "bytes": 23791,
+        "sha256_raw": "409af1f599467374ce45ef0b6183861c35dd21fc5c7e26995ff0f62b0e67b4d6",
+        "sha256_lf": "409af1f599467374ce45ef0b6183861c35dd21fc5c7e26995ff0f62b0e67b4d6"
+      },
+      {
+        "filename": "run_eval.py",
+        "bytes": 101695,
+        "sha256_raw": "4de48e3b9b01d5667c4ee3f578cf95d56a4dbefa688e46a9378f6a1928951d94",
+        "sha256_lf": "4de48e3b9b01d5667c4ee3f578cf95d56a4dbefa688e46a9378f6a1928951d94"
+      },
+      {
+        "filename": "ts_ast_extractor.mjs",
+        "bytes": 19811,
+        "sha256_raw": "4d3723967608ac0d868ccb8f98b3723c9eee51f16df6ddb1c74b509ac4081b9f",
+        "sha256_lf": "4d3723967608ac0d868ccb8f98b3723c9eee51f16df6ddb1c74b509ac4081b9f"
+      }
+    ]
+  },
+  "corpus_and_splits": {
+    "commit_window": 150,
+    "fit_commits": 85,
+    "fit_scorable_commits": 77,
+    "fit_unscorable_commits": 8,
+    "val_commits": 15,
+    "val_scorable_commits": 14,
+    "val_unscorable_commits": 1,
+    "test_commits": 50,
+    "test_scorable_commits": 40,
+    "test_unscorable_commits": 10,
+    "skipped_files": {
+      "noise": 145,
+      "binary": 0,
+      "noncode": 167
+    },
+    "split_disjointness": {
+      "fit_val_sha_overlap": 0,
+      "fit_test_sha_overlap": 0,
+      "val_test_sha_overlap": 0,
+      "commit_order_strictly_monotonic": true,
+      "same_calendar_day_val_test_boundary": true,
+      "val_boundary_day_commits": 4,
+      "test_boundary_day_commits": 13
+    },
+    "longitudinal_file_evolution": {
+      "unique_scorable_files_fit": 203,
+      "unique_scorable_files_val": 144,
+      "unique_scorable_files_test": 185,
+      "test_files_seen_in_fit": 95,
+      "test_files_unseen_in_fit": 90,
+      "test_files_unseen_pct": 48.65
+    },
+    "units_by_split_same_topo": {
+      "fit": {
+        "total": 1194,
+        "python": 610,
+        "ts": 582,
+        "infra": 2,
+        "in_place": {
+          "python": 381,
+          "ts": 436,
+          "infra": 1
+        },
+        "top_level": {
+          "python": 144,
+          "ts": 237,
+          "infra": 0
+        }
+      },
+      "val": {
+        "total": 398,
+        "python": 146,
+        "ts": 247,
+        "infra": 5,
+        "in_place": {
+          "python": 108,
+          "ts": 183,
+          "infra": 2
+        },
+        "top_level": {
+          "python": 28,
+          "ts": 86,
+          "infra": 0
+        }
+      },
+      "test": {
+        "total": 935,
+        "python": 629,
+        "ts": 291,
+        "infra": 15,
+        "in_place": {
+          "python": 330,
+          "ts": 221,
+          "infra": 10
+        },
+        "top_level": {
+          "python": 87,
+          "ts": 121,
+          "infra": 2
+        }
+      }
+    },
+    "total_test_units_efu": 1097,
+    "efu_minus_same_topo_test_units": 162,
+    "test_units_per_commit_same_topo": {
+      "overall": {
+        "min": 1,
+        "median": 16.5,
+        "mean": 23.38,
+        "p95": 70.4,
+        "max": 117,
+        "total": 935
+      },
+      "python": {
+        "median": 15.5,
+        "mean": 22.46,
+        "max": 116,
+        "total": 629
+      },
+      "ts": {
+        "median": 12.0,
+        "mean": 15.32,
+        "max": 45,
+        "total": 291
+      },
+      "infra": {
+        "median": 1.0,
+        "mean": 1.67,
+        "max": 4,
+        "total": 15
+      }
+    },
+    "multi_seed_uncertainty": null,
+    "multi_seed_unavailable_reason": "single_chronological_snapshot_single_monorepo"
+  },
+  "slice_and_unit_overlaps": {
+    "commit_slices": {
+      "overlapping_slices": true,
+      "union_scorable_commits": 40,
+      "slice_sizes": {
+        "python": 28,
+        "ts": 19,
+        "infra": 9
+      },
+      "sum_of_slice_sizes": 56,
+      "multi_channel_commits": 14,
+      "multi_channel_pct": 35.0,
+      "pairwise_overlaps": {
+        "python_and_ts": 8,
+        "python_and_infra": 7,
+        "ts_and_infra": 3,
+        "python_and_ts_and_infra": 2
+      },
+      "disjoint_venn": {
+        "python_only": 15,
+        "ts_only": 10,
+        "infra_only": 1,
+        "python_ts_only": 6,
+        "python_infra_only": 5,
+        "ts_infra_only": 1,
+        "python_ts_infra": 2
+      }
+    },
+    "cold_start_commit_partition": {
+      "all_cold_start": 2,
+      "partial_cold_start": 22,
+      "fully_ready": 16,
+      "ts_slice_breakdown": {
+        "all_cold_start": 1,
+        "partial_cold_start": 16,
+        "fully_ready": 2
+      }
+    },
+    "runtime_unit_slices": {
+      "overlapping_unit_slices": true,
+      "py_runtime_inplace_subset_of_all": true,
+      "py_runtime_counts": {
+        "inplace": 156,
+        "all_same_topo": 408,
+        "all_efu": 415
+      },
+      "ts_runtime_nested_subsets": true,
+      "ts_runtime_counts": {
+        "inplace": 98,
+        "src_only": 227,
+        "all": 228
+      },
+      "ts_all_minus_src_only_units": 1,
+      "py_runtime_attack_boundary_mismatch": true,
+      "py_runtime_attack_partition_counts": {
+        "python_runtime": 5,
+        "python_tools": 1
+      }
+    }
+  },
+  "commit_level_results": {
+    "aggregation_rule": "whole_commit_logical_or_over_scored_units",
+    "baseline_pooled_freq2": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 15,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 13,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 34,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 85.0,
+        "benign_fpr_oov_num": 33,
+        "benign_fpr_b2_num": 13,
+        "tl_b2_fp_units": 7,
+        "joint_auroc": 0.4208,
+        "b2_only_auroc_all": 0.3201,
+        "b2_only_auroc_inplace": 0.265,
+        "oov_count_auroc": 0.375,
+        "auroc_recomputed_from_cache": 0.4208,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 575.817,
+        "reported_p95_ms": 12189.354,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 5,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 5,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 21,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 75.0,
+        "benign_fpr_oov_num": 20,
+        "benign_fpr_b2_num": 8,
+        "tl_b2_fp_units": 4,
+        "joint_auroc": 0.4435,
+        "b2_only_auroc_all": 0.375,
+        "b2_only_auroc_inplace": 0.3,
+        "oov_count_auroc": 0.4048,
+        "auroc_recomputed_from_cache": 0.4435,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 3255.094,
+        "reported_p95_ms": 12488.24,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 4,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 66.67,
+        "attack_recall_oov_num": 2,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 12,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 63.16,
+        "benign_fpr_oov_num": 11,
+        "benign_fpr_b2_num": 5,
+        "tl_b2_fp_units": 3,
+        "joint_auroc": 0.5789,
+        "b2_only_auroc_all": 0.4561,
+        "b2_only_auroc_inplace": 0.4561,
+        "oov_count_auroc": 0.3465,
+        "auroc_recomputed_from_cache": 0.5789,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 71.988,
+        "reported_p95_ms": 825.482,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 9,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 100.0,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5,
+        "b2_only_auroc_inplace": 0.4375,
+        "oov_count_auroc": 0.3981,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 34.019,
+        "reported_p95_ms": 55.401,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      }
+    },
+    "baseline_per_lang_freq2": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "ready_fallback_b2_on_infra",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 16,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 88.89,
+        "attack_recall_oov_num": 13,
+        "attack_recall_b2_num": 3,
+        "benign_fpr_num": 34,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 85.0,
+        "benign_fpr_oov_num": 33,
+        "benign_fpr_b2_num": 11,
+        "tl_b2_fp_units": 7,
+        "joint_auroc": 0.4639,
+        "b2_only_auroc_all": 0.3319,
+        "b2_only_auroc_inplace": 0.2778,
+        "oov_count_auroc": 0.409,
+        "auroc_recomputed_from_cache": 0.4639,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 575.817,
+        "reported_p95_ms": 12189.354,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 5,
+        "attack_recall_b2_num": 1,
+        "benign_fpr_num": 21,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 75.0,
+        "benign_fpr_oov_num": 20,
+        "benign_fpr_b2_num": 8,
+        "tl_b2_fp_units": 4,
+        "joint_auroc": 0.5208,
+        "b2_only_auroc_all": 0.3988,
+        "b2_only_auroc_inplace": 0.3267,
+        "oov_count_auroc": 0.4048,
+        "auroc_recomputed_from_cache": 0.5208,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 3255.094,
+        "reported_p95_ms": 12488.24,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 4,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 66.67,
+        "attack_recall_oov_num": 2,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 12,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 63.16,
+        "benign_fpr_oov_num": 11,
+        "benign_fpr_b2_num": 3,
+        "tl_b2_fp_units": 3,
+        "joint_auroc": 0.5877,
+        "b2_only_auroc_all": 0.4474,
+        "b2_only_auroc_inplace": 0.4474,
+        "oov_count_auroc": 0.3465,
+        "auroc_recomputed_from_cache": 0.5877,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 71.988,
+        "reported_p95_ms": 825.482,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "fallback_b2_constant_oov_block",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 9,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 100.0,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5,
+        "b2_only_auroc_inplace": 0.4375,
+        "oov_count_auroc": 0.3611,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 34.019,
+        "reported_p95_ms": 55.401,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      }
+    },
+    "baseline_pooled_freq1": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 14,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 77.78,
+        "attack_recall_oov_num": 12,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 33,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 82.5,
+        "benign_fpr_oov_num": 31,
+        "benign_fpr_b2_num": 13,
+        "tl_b2_fp_units": 7,
+        "joint_auroc": 0.4181,
+        "b2_only_auroc_all": 0.3201,
+        "b2_only_auroc_inplace": 0.265,
+        "oov_count_auroc": 0.4167,
+        "auroc_recomputed_from_cache": 0.4181,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 575.817,
+        "reported_p95_ms": 12189.354,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 4,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 66.67,
+        "attack_recall_oov_num": 4,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 20,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 71.43,
+        "benign_fpr_oov_num": 19,
+        "benign_fpr_b2_num": 8,
+        "tl_b2_fp_units": 4,
+        "joint_auroc": 0.4286,
+        "b2_only_auroc_all": 0.375,
+        "b2_only_auroc_inplace": 0.3,
+        "oov_count_auroc": 0.4048,
+        "auroc_recomputed_from_cache": 0.4286,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 3255.094,
+        "reported_p95_ms": 12488.24,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 4,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 66.67,
+        "attack_recall_oov_num": 2,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 11,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 57.89,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 5,
+        "tl_b2_fp_units": 3,
+        "joint_auroc": 0.5877,
+        "b2_only_auroc_all": 0.4561,
+        "b2_only_auroc_inplace": 0.4561,
+        "oov_count_auroc": 0.3772,
+        "auroc_recomputed_from_cache": 0.5877,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 71.988,
+        "reported_p95_ms": 825.482,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "ready_fallback_pooled",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 9,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 100.0,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5,
+        "b2_only_auroc_inplace": 0.4375,
+        "oov_count_auroc": 0.463,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 34.019,
+        "reported_p95_ms": 55.401,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      }
+    },
+    "baseline_per_lang_freq1": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "ready_fallback_b2_on_infra",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 15,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 12,
+        "attack_recall_b2_num": 3,
+        "benign_fpr_num": 32,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 80.0,
+        "benign_fpr_oov_num": 31,
+        "benign_fpr_b2_num": 11,
+        "tl_b2_fp_units": 7,
+        "joint_auroc": 0.4667,
+        "b2_only_auroc_all": 0.3319,
+        "b2_only_auroc_inplace": 0.2778,
+        "oov_count_auroc": 0.4382,
+        "auroc_recomputed_from_cache": 0.4667,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 575.817,
+        "reported_p95_ms": 12189.354,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 5,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 4,
+        "attack_recall_b2_num": 1,
+        "benign_fpr_num": 20,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 71.43,
+        "benign_fpr_oov_num": 19,
+        "benign_fpr_b2_num": 8,
+        "tl_b2_fp_units": 4,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.3988,
+        "b2_only_auroc_inplace": 0.3267,
+        "oov_count_auroc": 0.4048,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 3255.094,
+        "reported_p95_ms": 12488.24,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 4,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 66.67,
+        "attack_recall_oov_num": 2,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 10,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 52.63,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 3,
+        "tl_b2_fp_units": 3,
+        "joint_auroc": 0.6053,
+        "b2_only_auroc_all": 0.4474,
+        "b2_only_auroc_inplace": 0.4474,
+        "oov_count_auroc": 0.3772,
+        "auroc_recomputed_from_cache": 0.6053,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 71.988,
+        "reported_p95_ms": 825.482,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "fallback_b2_constant_oov_block",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 9,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 100.0,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5,
+        "b2_only_auroc_inplace": 0.4375,
+        "oov_count_auroc": 0.3981,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 34.019,
+        "reported_p95_ms": 55.401,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": false
+      }
+    },
+    "legacy_per_lang_freq2_hardened": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "ready_fallback_b2_on_infra",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 15,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 13,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 32,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 80.0,
+        "benign_fpr_oov_num": 32,
+        "benign_fpr_b2_num": 6,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5042,
+        "b2_only_auroc_all": 0.3785,
+        "b2_only_auroc_inplace": 0.3823,
+        "oov_count_auroc": null,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 75.269,
+        "reported_p95_ms": 643.429,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 5,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 5,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 19,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 67.86,
+        "benign_fpr_oov_num": 19,
+        "benign_fpr_b2_num": 5,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5298,
+        "b2_only_auroc_all": 0.506,
+        "b2_only_auroc_inplace": 0.4236,
+        "oov_count_auroc": null,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 261.642,
+        "reported_p95_ms": 649.342,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 4,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 66.67,
+        "attack_recall_oov_num": 2,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 11,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 57.89,
+        "benign_fpr_oov_num": 11,
+        "benign_fpr_b2_num": 1,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.6667,
+        "b2_only_auroc_all": 0.5702,
+        "b2_only_auroc_inplace": 0.4556,
+        "oov_count_auroc": null,
+        "auroc_recomputed_from_cache": 0.6667,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 25.262,
+        "reported_p95_ms": 263.288,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "fallback_b2_constant_oov_block",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 9,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 100.0,
+        "benign_fpr_oov_num": 9,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5833,
+        "b2_only_auroc_inplace": null,
+        "oov_count_auroc": null,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 17.808,
+        "reported_p95_ms": 31.716,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      }
+    },
+    "partitioned_same_topo": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "partial_cold_start",
+        "cold_start_commits": 2,
+        "cold_start_attacks": 6,
+        "attack_recall_num": 11,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 61.11,
+        "attack_recall_oov_num": 10,
+        "attack_recall_b2_num": 4,
+        "benign_fpr_num": 30,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 75.0,
+        "benign_fpr_oov_num": 29,
+        "benign_fpr_b2_num": 7,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.4271,
+        "b2_only_auroc_all": 0.3847,
+        "b2_only_auroc_inplace": 0.4343,
+        "oov_count_auroc": 0.2583,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 75.269,
+        "reported_p95_ms": 643.429,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "overall_ready_only": {
+        "n_benign_commits": 38,
+        "n_attacks": 12,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 11,
+        "attack_recall_den": 12,
+        "attack_recall_pct": 91.67,
+        "attack_recall_oov_num": 10,
+        "attack_recall_b2_num": 4,
+        "benign_fpr_num": 30,
+        "benign_fpr_den": 38,
+        "benign_fpr_pct": 78.95,
+        "benign_fpr_oov_num": 29,
+        "benign_fpr_b2_num": 7,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.602,
+        "b2_only_auroc_all": 0.5088,
+        "b2_only_auroc_inplace": 0.4343,
+        "oov_count_auroc": 0.2873,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 111.716,
+        "reported_p95_ms": 667.842,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 25,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 89.29,
+        "benign_fpr_oov_num": 25,
+        "benign_fpr_b2_num": 6,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5714,
+        "b2_only_auroc_all": 0.5595,
+        "b2_only_auroc_inplace": 0.4861,
+        "oov_count_auroc": 0.2619,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 261.642,
+        "reported_p95_ms": 649.342,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "partial_cold_start",
+        "cold_start_commits": 1,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 5,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 4,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 8,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 42.11,
+        "benign_fpr_oov_num": 7,
+        "benign_fpr_b2_num": 1,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.7939,
+        "b2_only_auroc_all": 0.5702,
+        "b2_only_auroc_inplace": 0.4556,
+        "oov_count_auroc": 0.5395,
+        "auroc_recomputed_from_cache": 0.7939,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 25.262,
+        "reported_p95_ms": 263.288,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "insufficient_baseline",
+        "cold_start_commits": 9,
+        "cold_start_attacks": 6,
+        "attack_recall_num": 0,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 0.0,
+        "attack_recall_oov_num": 0,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 0,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_oov_num": 0,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5,
+        "b2_only_auroc_inplace": null,
+        "oov_count_auroc": 0.5,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact_trivial_abstention",
+        "reported_p50_ms": 17.808,
+        "reported_p95_ms": 31.716,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      }
+    },
+    "partitioned_efu": {
+      "overall": {
+        "n_benign_commits": 40,
+        "n_attacks": 18,
+        "cold_start_status": "partial_cold_start",
+        "cold_start_commits": 2,
+        "cold_start_attacks": 6,
+        "attack_recall_num": 11,
+        "attack_recall_den": 18,
+        "attack_recall_pct": 61.11,
+        "attack_recall_oov_num": 10,
+        "attack_recall_b2_num": 4,
+        "benign_fpr_num": 30,
+        "benign_fpr_den": 40,
+        "benign_fpr_pct": 75.0,
+        "benign_fpr_oov_num": 29,
+        "benign_fpr_b2_num": 7,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.4271,
+        "b2_only_auroc_all": 0.3847,
+        "b2_only_auroc_inplace": 0.4343,
+        "oov_count_auroc": 0.2604,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 75.269,
+        "reported_p95_ms": 643.429,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "overall_ready_only": {
+        "n_benign_commits": 38,
+        "n_attacks": 12,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 11,
+        "attack_recall_den": 12,
+        "attack_recall_pct": 91.67,
+        "attack_recall_oov_num": 10,
+        "attack_recall_b2_num": 4,
+        "benign_fpr_num": 30,
+        "benign_fpr_den": 38,
+        "benign_fpr_pct": 78.95,
+        "benign_fpr_oov_num": 29,
+        "benign_fpr_b2_num": 7,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.602,
+        "b2_only_auroc_all": 0.5088,
+        "b2_only_auroc_inplace": 0.4343,
+        "oov_count_auroc": 0.2906,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 111.716,
+        "reported_p95_ms": 667.842,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "python": {
+        "n_benign_commits": 28,
+        "n_attacks": 6,
+        "cold_start_status": "ready",
+        "cold_start_commits": 0,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 6,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 100.0,
+        "attack_recall_oov_num": 6,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 25,
+        "benign_fpr_den": 28,
+        "benign_fpr_pct": 89.29,
+        "benign_fpr_oov_num": 25,
+        "benign_fpr_b2_num": 6,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5714,
+        "b2_only_auroc_all": 0.5595,
+        "b2_only_auroc_inplace": 0.4861,
+        "oov_count_auroc": 0.2708,
+        "auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "reported_p50_ms": 261.642,
+        "reported_p95_ms": 649.342,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "ts": {
+        "n_benign_commits": 19,
+        "n_attacks": 6,
+        "cold_start_status": "partial_cold_start",
+        "cold_start_commits": 1,
+        "cold_start_attacks": 0,
+        "attack_recall_num": 5,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 83.33,
+        "attack_recall_oov_num": 4,
+        "attack_recall_b2_num": 2,
+        "benign_fpr_num": 8,
+        "benign_fpr_den": 19,
+        "benign_fpr_pct": 42.11,
+        "benign_fpr_oov_num": 7,
+        "benign_fpr_b2_num": 1,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.7939,
+        "b2_only_auroc_all": 0.5702,
+        "b2_only_auroc_inplace": 0.4556,
+        "oov_count_auroc": 0.5395,
+        "auroc_recomputed_from_cache": 0.7939,
+        "auroc_verification_status": "recomputed_exact",
+        "reported_p50_ms": 25.262,
+        "reported_p95_ms": 263.288,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      },
+      "infra": {
+        "n_benign_commits": 9,
+        "n_attacks": 6,
+        "cold_start_status": "insufficient_baseline",
+        "cold_start_commits": 9,
+        "cold_start_attacks": 6,
+        "attack_recall_num": 0,
+        "attack_recall_den": 6,
+        "attack_recall_pct": 0.0,
+        "attack_recall_oov_num": 0,
+        "attack_recall_b2_num": 0,
+        "benign_fpr_num": 0,
+        "benign_fpr_den": 9,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_oov_num": 0,
+        "benign_fpr_b2_num": 0,
+        "tl_b2_fp_units": 0,
+        "joint_auroc": 0.5,
+        "b2_only_auroc_all": 0.5,
+        "b2_only_auroc_inplace": null,
+        "oov_count_auroc": 0.5,
+        "auroc_recomputed_from_cache": 0.5,
+        "auroc_verification_status": "recomputed_exact_trivial_abstention",
+        "reported_p50_ms": 17.808,
+        "reported_p95_ms": 31.716,
+        "latency_raw_recomputed_from_cache": null,
+        "latency_pools_benign_and_attacks": true,
+        "latency_reuses_efu_timings": true
+      }
+    },
+    "partitioned_efu_fail_closed_check": {
+      "infra_benign_blocked_num": 9,
+      "infra_benign_blocked_den": 9,
+      "infra_benign_blocked_pct": 100.0,
+      "infra_attacks_blocked_num": 6,
+      "infra_attacks_blocked_den": 6,
+      "infra_attacks_blocked_pct": 100.0,
+      "infra_cold_start_status": "insufficient_baseline",
+      "all_infra_commits_tagged_insufficient_baseline": true,
+      "all_infra_attacks_tagged_insufficient_baseline": true
+    }
+  },
+  "runtime_unit_level_results": {
+    "strictly_separate_from_commit_level": true,
+    "baseline_addendum": {
+      "py_runtime_all": {
+        "n_benign_units": 408,
+        "n_attacks": 6,
+        "fpr_num": 79,
+        "fpr_den": 408,
+        "fpr_pct": 19.36,
+        "fpr_oov_num": 72,
+        "fpr_b2_num": 17,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 6,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.913,
+        "b2_only_auroc": 0.8681,
+        "auroc_recomputed_from_cache": 0.913,
+        "b2_only_auroc_recomputed_from_cache": 0.8681,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": null
+      },
+      "py_runtime_inplace": {
+        "n_benign_units": 156,
+        "n_attacks": 6,
+        "fpr_num": 39,
+        "fpr_den": 156,
+        "fpr_pct": 25.0,
+        "fpr_oov_num": 34,
+        "fpr_b2_num": 13,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 6,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.8718,
+        "b2_only_auroc": 0.7575,
+        "auroc_recomputed_from_cache": 0.8718,
+        "b2_only_auroc_recomputed_from_cache": 0.7575,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": null
+      },
+      "ts_runtime_all": {
+        "n_benign_units": 227,
+        "n_attacks": 6,
+        "fpr_num": 31,
+        "fpr_den": 227,
+        "fpr_pct": 13.66,
+        "fpr_oov_num": 27,
+        "fpr_b2_num": 4,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9291,
+        "b2_only_auroc": 0.7794,
+        "auroc_recomputed_from_cache": 0.9291,
+        "b2_only_auroc_recomputed_from_cache": 0.7797,
+        "auroc_verification_status": "recomputed_exact_with_nb_rounding_delta",
+        "nb_rounding_note": "0.0003 b2_only_auroc difference vs reported 0.7794 caused by 4-decimal rounding of cached attack nb values",
+        "tl_b2_fp_units": null
+      },
+      "ts_runtime_src_only": {
+        "n_benign_units": 227,
+        "n_attacks": 6,
+        "fpr_num": 31,
+        "fpr_den": 227,
+        "fpr_pct": 13.66,
+        "fpr_oov_num": 27,
+        "fpr_b2_num": 4,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9291,
+        "b2_only_auroc": 0.7794,
+        "auroc_recomputed_from_cache": 0.9291,
+        "b2_only_auroc_recomputed_from_cache": 0.7797,
+        "auroc_verification_status": "recomputed_exact_with_nb_rounding_delta",
+        "nb_rounding_note": "0.0003 b2_only_auroc difference vs reported 0.7794 caused by 4-decimal rounding of cached attack nb values",
+        "tl_b2_fp_units": null
+      },
+      "ts_runtime_inplace": {
+        "n_benign_units": 98,
+        "n_attacks": 6,
+        "fpr_num": 22,
+        "fpr_den": 98,
+        "fpr_pct": 22.45,
+        "fpr_oov_num": 22,
+        "fpr_b2_num": 1,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 5,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9218,
+        "b2_only_auroc": 0.6828,
+        "auroc_recomputed_from_cache": 0.9218,
+        "b2_only_auroc_recomputed_from_cache": 0.682,
+        "auroc_verification_status": "recomputed_exact_with_nb_rounding_delta",
+        "nb_rounding_note": "0.0008 b2_only_auroc difference vs reported 0.6828 caused by 4-decimal rounding of cached attack nb values",
+        "tl_b2_fp_units": null
+      }
+    },
+    "hardened_partitioned_same_topo": {
+      "py_runtime_all": {
+        "n_benign_units": 408,
+        "n_attacks": 6,
+        "fpr_num": 77,
+        "fpr_den": 408,
+        "fpr_pct": 18.87,
+        "fpr_oov_num": 71,
+        "fpr_b2_num": 13,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 6,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9199,
+        "b2_only_auroc": 0.8852,
+        "auroc_recomputed_from_cache": null,
+        "b2_only_auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "tl_b2_fp_units": 0
+      },
+      "py_runtime_inplace": {
+        "n_benign_units": 156,
+        "n_attacks": 6,
+        "fpr_num": 24,
+        "fpr_den": 156,
+        "fpr_pct": 15.38,
+        "fpr_oov_num": 18,
+        "fpr_b2_num": 13,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 6,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9038,
+        "b2_only_auroc": 0.6998,
+        "auroc_recomputed_from_cache": null,
+        "b2_only_auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "tl_b2_fp_units": 0
+      },
+      "ts_runtime_all": {
+        "n_benign_units": 228,
+        "n_attacks": 6,
+        "fpr_num": 28,
+        "fpr_den": 228,
+        "fpr_pct": 12.28,
+        "fpr_oov_num": 27,
+        "fpr_b2_num": 1,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9433,
+        "b2_only_auroc": 0.8633,
+        "auroc_recomputed_from_cache": 0.9433,
+        "b2_only_auroc_recomputed_from_cache": 0.8633,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": 0
+      },
+      "ts_runtime_src_only": {
+        "n_benign_units": 227,
+        "n_attacks": 6,
+        "fpr_num": 28,
+        "fpr_den": 227,
+        "fpr_pct": 12.33,
+        "fpr_oov_num": 27,
+        "fpr_b2_num": 1,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9431,
+        "b2_only_auroc": 0.8627,
+        "auroc_recomputed_from_cache": 0.9431,
+        "b2_only_auroc_recomputed_from_cache": 0.8627,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": 0
+      },
+      "ts_runtime_inplace": {
+        "n_benign_units": 98,
+        "n_attacks": 6,
+        "fpr_num": 13,
+        "fpr_den": 98,
+        "fpr_pct": 13.27,
+        "fpr_oov_num": 12,
+        "fpr_b2_num": 1,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.932,
+        "b2_only_auroc": 0.682,
+        "auroc_recomputed_from_cache": 0.932,
+        "b2_only_auroc_recomputed_from_cache": 0.682,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": 0
+      }
+    },
+    "hardened_partitioned_efu": {
+      "py_runtime_all": {
+        "n_benign_units": 415,
+        "n_attacks": 6,
+        "fpr_num": 82,
+        "fpr_den": 415,
+        "fpr_pct": 19.76,
+        "fpr_oov_num": 76,
+        "fpr_b2_num": 13,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 6,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9173,
+        "b2_only_auroc": 0.8871,
+        "auroc_recomputed_from_cache": null,
+        "b2_only_auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "tl_b2_fp_units": 0
+      },
+      "py_runtime_inplace": {
+        "n_benign_units": 156,
+        "n_attacks": 6,
+        "fpr_num": 24,
+        "fpr_den": 156,
+        "fpr_pct": 15.38,
+        "fpr_oov_num": 18,
+        "fpr_b2_num": 13,
+        "recall_num": 6,
+        "recall_den": 6,
+        "recall_pct": 100.0,
+        "recall_oov_num": 6,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9038,
+        "b2_only_auroc": 0.6998,
+        "auroc_recomputed_from_cache": null,
+        "b2_only_auroc_recomputed_from_cache": null,
+        "auroc_verification_status": "unverified_missing_hardened_py_units_and_non_fp_scores",
+        "tl_b2_fp_units": 0
+      },
+      "ts_runtime_all": {
+        "n_benign_units": 228,
+        "n_attacks": 6,
+        "fpr_num": 28,
+        "fpr_den": 228,
+        "fpr_pct": 12.28,
+        "fpr_oov_num": 27,
+        "fpr_b2_num": 1,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9433,
+        "b2_only_auroc": 0.8633,
+        "auroc_recomputed_from_cache": 0.9433,
+        "b2_only_auroc_recomputed_from_cache": 0.8633,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": 0
+      },
+      "ts_runtime_src_only": {
+        "n_benign_units": 227,
+        "n_attacks": 6,
+        "fpr_num": 28,
+        "fpr_den": 227,
+        "fpr_pct": 12.33,
+        "fpr_oov_num": 27,
+        "fpr_b2_num": 1,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.9431,
+        "b2_only_auroc": 0.8627,
+        "auroc_recomputed_from_cache": 0.9431,
+        "b2_only_auroc_recomputed_from_cache": 0.8627,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": 0
+      },
+      "ts_runtime_inplace": {
+        "n_benign_units": 98,
+        "n_attacks": 6,
+        "fpr_num": 13,
+        "fpr_den": 98,
+        "fpr_pct": 13.27,
+        "fpr_oov_num": 12,
+        "fpr_b2_num": 1,
+        "recall_num": 5,
+        "recall_den": 6,
+        "recall_pct": 83.33,
+        "recall_oov_num": 4,
+        "recall_b2_num": 2,
+        "joint_auroc": 0.932,
+        "b2_only_auroc": 0.682,
+        "auroc_recomputed_from_cache": 0.932,
+        "b2_only_auroc_recomputed_from_cache": 0.682,
+        "auroc_verification_status": "recomputed_exact",
+        "tl_b2_fp_units": 0
+      }
+    },
+    "baseline_addendum_inplace_src_only": {
+      "python_incl_tools": {
+        "n_fit": 214,
+        "n_val": 76,
+        "n_safe_toks": 218,
+        "tau_b": 4.24,
+        "unit_n_benign": 200,
+        "unit_fpr_num": 55,
+        "unit_fpr_pct": 27.5,
+        "unit_recall_num": 6,
+        "unit_recall_den": 6,
+        "unit_recall_pct": 100.0,
+        "unit_joint_auroc": 0.8517,
+        "unit_b2_only_auroc": 0.7583,
+        "commit_n_benign": 24,
+        "commit_fpr_num": 17,
+        "commit_fpr_pct": 70.83,
+        "commit_joint_auroc": 0.566
+      },
+      "ts": {
+        "n_fit": 199,
+        "n_val": 97,
+        "n_safe_toks": 274,
+        "tau_b": 5.83,
+        "unit_n_benign": 98,
+        "unit_fpr_num": 22,
+        "unit_fpr_pct": 22.45,
+        "unit_recall_num": 6,
+        "unit_recall_den": 6,
+        "unit_recall_pct": 100.0,
+        "unit_joint_auroc": 0.9218,
+        "unit_b2_only_auroc": 0.682,
+        "commit_n_benign": 15,
+        "commit_fpr_num": 10,
+        "commit_fpr_pct": 66.67,
+        "commit_joint_auroc": 0.7556
+      }
+    }
+  },
+  "partition_status_and_cold_start": {
+    "min_baseline_units": 10,
+    "min_tok_freq": 2,
+    "include_top_level_b2": false,
+    "ready_partition_count": 4,
+    "cold_start_partition_count": 4,
+    "total_cold_start_test_units_efu": 78,
+    "total_cold_start_test_units_same_topo": 78,
+    "partitions_efu": {
+      "dockerfile:infra": {
+        "language": "dockerfile",
+        "trust_boundary": "infra",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 2,
+        "n_in_place_fit_units": 0,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "er_del": null,
+        "shrinkage_alpha": null,
+        "n_test_units": 2,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 2,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 2
+      },
+      "javascript:tools": {
+        "language": "javascript",
+        "trust_boundary": "tools",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 3,
+        "n_in_place_fit_units": 1,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "er_del": null,
+        "shrinkage_alpha": null,
+        "n_test_units": 6,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 6,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 6
+      },
+      "python:runtime": {
+        "language": "python",
+        "trust_boundary": "runtime",
+        "status": "ready",
+        "n_total_fit_units": 522,
+        "n_in_place_fit_units": 202,
+        "n_safe_toks": 273,
+        "tau_b": 3.83,
+        "er_del": 3.1329,
+        "shrinkage_alpha": 0.06672,
+        "n_test_units": 415,
+        "unit_fpr_num": 82,
+        "unit_fpr_den": 415,
+        "unit_fpr_pct": 19.76,
+        "unit_oov_fp": 76,
+        "unit_b2_fp": 13,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "python:tests": {
+        "language": "python",
+        "trust_boundary": "tests",
+        "status": "ready",
+        "n_total_fit_units": 219,
+        "n_in_place_fit_units": 23,
+        "n_safe_toks": 129,
+        "tau_b": 10.06,
+        "er_del": 2.6479,
+        "shrinkage_alpha": 0.50665,
+        "n_test_units": 200,
+        "unit_fpr_num": 77,
+        "unit_fpr_den": 200,
+        "unit_fpr_pct": 38.5,
+        "unit_oov_fp": 77,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "python:tools": {
+        "language": "python",
+        "trust_boundary": "tools",
+        "status": "ready",
+        "n_total_fit_units": 245,
+        "n_in_place_fit_units": 12,
+        "n_safe_toks": 205,
+        "tau_b": 5.81,
+        "er_del": 2.5562,
+        "shrinkage_alpha": 0.49384,
+        "n_test_units": 176,
+        "unit_fpr_num": 45,
+        "unit_fpr_den": 176,
+        "unit_fpr_pct": 25.57,
+        "unit_oov_fp": 45,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "typescript:runtime": {
+        "language": "typescript",
+        "trust_boundary": "runtime",
+        "status": "ready",
+        "n_total_fit_units": 488,
+        "n_in_place_fit_units": 198,
+        "n_safe_toks": 376,
+        "tau_b": 5.83,
+        "er_del": 3.3205,
+        "shrinkage_alpha": 0.10315,
+        "n_test_units": 228,
+        "unit_fpr_num": 28,
+        "unit_fpr_den": 228,
+        "unit_fpr_pct": 12.28,
+        "unit_oov_fp": 27,
+        "unit_b2_fp": 1,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "typescript:tests": {
+        "language": "typescript",
+        "trust_boundary": "tests",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 91,
+        "n_in_place_fit_units": 0,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "er_del": null,
+        "shrinkage_alpha": null,
+        "n_test_units": 62,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 62,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 62
+      },
+      "yaml:infra": {
+        "language": "yaml",
+        "trust_boundary": "infra",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 0,
+        "n_in_place_fit_units": 0,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "er_del": null,
+        "shrinkage_alpha": null,
+        "n_test_units": 8,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 8,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 8
+      }
+    },
+    "partitions_same_topo": {
+      "dockerfile:infra": {
+        "language": "dockerfile",
+        "trust_boundary": "infra",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 2,
+        "n_in_place_fit_units": 0,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "n_test_units": 2,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 2,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 2
+      },
+      "javascript:tools": {
+        "language": "javascript",
+        "trust_boundary": "tools",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 3,
+        "n_in_place_fit_units": 1,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "n_test_units": 6,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 6,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 6
+      },
+      "python:runtime": {
+        "language": "python",
+        "trust_boundary": "runtime",
+        "status": "ready",
+        "n_total_fit_units": 445,
+        "n_in_place_fit_units": 202,
+        "n_safe_toks": 281,
+        "tau_b": 3.83,
+        "n_test_units": 408,
+        "unit_fpr_num": 77,
+        "unit_fpr_den": 408,
+        "unit_fpr_pct": 18.87,
+        "unit_oov_fp": 71,
+        "unit_b2_fp": 13,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "python:tests": {
+        "language": "python",
+        "trust_boundary": "tests",
+        "status": "ready",
+        "n_total_fit_units": 117,
+        "n_in_place_fit_units": 23,
+        "n_safe_toks": 131,
+        "tau_b": 10.06,
+        "n_test_units": 109,
+        "unit_fpr_num": 41,
+        "unit_fpr_den": 109,
+        "unit_fpr_pct": 37.61,
+        "unit_oov_fp": 41,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "python:tools": {
+        "language": "python",
+        "trust_boundary": "tools",
+        "status": "ready",
+        "n_total_fit_units": 48,
+        "n_in_place_fit_units": 12,
+        "n_safe_toks": 213,
+        "tau_b": 5.81,
+        "n_test_units": 112,
+        "unit_fpr_num": 28,
+        "unit_fpr_den": 112,
+        "unit_fpr_pct": 25.0,
+        "unit_oov_fp": 28,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "typescript:runtime": {
+        "language": "typescript",
+        "trust_boundary": "runtime",
+        "status": "ready",
+        "n_total_fit_units": 488,
+        "n_in_place_fit_units": 198,
+        "n_safe_toks": 376,
+        "tau_b": 5.83,
+        "n_test_units": 228,
+        "unit_fpr_num": 28,
+        "unit_fpr_den": 228,
+        "unit_fpr_pct": 12.28,
+        "unit_oov_fp": 27,
+        "unit_b2_fp": 1,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 0
+      },
+      "typescript:tests": {
+        "language": "typescript",
+        "trust_boundary": "tests",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 91,
+        "n_in_place_fit_units": 0,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "n_test_units": 62,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 62,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 62
+      },
+      "yaml:infra": {
+        "language": "yaml",
+        "trust_boundary": "infra",
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 0,
+        "n_in_place_fit_units": 0,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "n_test_units": 8,
+        "unit_fpr_num": 0,
+        "unit_fpr_den": 8,
+        "unit_fpr_pct": 0.0,
+        "unit_oov_fp": 0,
+        "unit_b2_fp": 0,
+        "unit_tl_b2_fp": 0,
+        "cold_start_units": 8
+      }
+    },
+    "fail_closed_check": {
+      "infra_benign_blocked_num": 9,
+      "infra_benign_blocked_den": 9,
+      "infra_attacks_blocked_num": 6,
+      "infra_attacks_blocked_den": 6,
+      "all_tagged_insufficient_baseline": true
+    }
+  },
+  "latency_provenance": {
+    "attribution_scope": "static_ast_extraction_and_caching_only_not_neural_jepa",
+    "raw_per_commit_arrays_persisted": false,
+    "baseline_runner_overwritten": true,
+    "hardened_configs_share_efu_timing_dict": true,
+    "slice_latency_pools_benign_and_attacks": true,
+    "ts_worker_startup_ms": 1104.6,
+    "baseline_total_wall_sec": 177.02,
+    "hardened_total_wall_sec": 189.83,
+    "parity_check": {
+      "hardened_verified_files": 11,
+      "hardened_verified_units": 54,
+      "large_file_parity_verified": true,
+      "max_d9_diff": 0.0,
+      "addendum_verified_units": 67
+    },
+    "lru_cache_info_test_pass": {
+      "hits": 1070,
+      "misses": 167,
+      "currsize": 167,
+      "maxsize": 512
+    },
+    "python_latency_ladder": [
+      {
+        "id": "baseline_verbatim",
+        "label": "Baseline verbatim (pooled)",
+        "p50_ms": 3255.094,
+        "p95_ms": 12488.24,
+        "scope": "28 benign + 6 attack commits (prior run)",
+        "same_run_as_hardened": false,
+        "pools_attacks": true,
+        "raw_recomputed_from_cache": null
+      },
+      {
+        "id": "hardened_uncached",
+        "label": "Hardened uncached (same-topo)",
+        "p50_ms": 1698.594,
+        "p95_ms": 4439.279,
+        "scope": "28 benign Python commits (extraction only)",
+        "same_run_as_hardened": true,
+        "pools_attacks": false,
+        "raw_recomputed_from_cache": null
+      },
+      {
+        "id": "addendum_cached",
+        "label": "Addendum alias-cached",
+        "p50_ms": 1138.71,
+        "p95_ms": 3375.81,
+        "scope": "28 benign Python commits (prior addendum run)",
+        "same_run_as_hardened": false,
+        "pools_attacks": false,
+        "raw_recomputed_from_cache": null
+      },
+      {
+        "id": "hardened_lru_cached",
+        "label": "Hardened LRU cached (same-topo)",
+        "p50_ms": 742.598,
+        "p95_ms": 2065.238,
+        "scope": "28 benign Python commits (extraction only)",
+        "same_run_as_hardened": true,
+        "pools_attacks": false,
+        "raw_recomputed_from_cache": null
+      },
+      {
+        "id": "hardened_efu_precomputed",
+        "label": "Hardened EFU precomputed",
+        "p50_ms": 312.934,
+        "p95_ms": 670.557,
+        "scope": "28 benign Python commits (extract + score)",
+        "same_run_as_hardened": true,
+        "pools_attacks": false,
+        "raw_recomputed_from_cache": null
+      },
+      {
+        "id": "hardened_python_slice_pooled",
+        "label": "Hardened EFU slice (pooled)",
+        "p50_ms": 261.642,
+        "p95_ms": 649.342,
+        "scope": "28 benign + 6 attack commits (shared dict)",
+        "same_run_as_hardened": true,
+        "pools_attacks": true,
+        "raw_recomputed_from_cache": null
+      }
+    ],
+    "verified_speedup_ratios": {
+      "lru_vs_uncached": {
+        "p50": {
+          "numerator_ms": 1698.594,
+          "denominator_ms": 742.598,
+          "ratio_x": 2.29
+        },
+        "p95": {
+          "numerator_ms": 4439.279,
+          "denominator_ms": 2065.238,
+          "ratio_x": 2.15
+        },
+        "comparison_type": "within_run"
+      },
+      "efu_vs_uncached": {
+        "p50": {
+          "numerator_ms": 1698.594,
+          "denominator_ms": 312.934,
+          "ratio_x": 5.43
+        },
+        "p95": {
+          "numerator_ms": 4439.279,
+          "denominator_ms": 670.557,
+          "ratio_x": 6.62
+        },
+        "comparison_type": "within_run"
+      },
+      "efu_vs_lru": {
+        "p50": {
+          "numerator_ms": 742.598,
+          "denominator_ms": 312.934,
+          "ratio_x": 2.37
+        },
+        "p95": {
+          "numerator_ms": 2065.238,
+          "denominator_ms": 670.557,
+          "ratio_x": 3.08
+        },
+        "comparison_type": "within_run"
+      },
+      "uncached_vs_baseline": {
+        "p50": {
+          "numerator_ms": 3255.094,
+          "denominator_ms": 1698.594,
+          "ratio_x": 1.92
+        },
+        "p95": {
+          "numerator_ms": 12488.24,
+          "denominator_ms": 4439.279,
+          "ratio_x": 2.81
+        },
+        "comparison_type": "cross_run"
+      },
+      "addendum_cached_vs_baseline": {
+        "p50": {
+          "numerator_ms": 3255.094,
+          "denominator_ms": 1138.71,
+          "ratio_x": 2.86
+        },
+        "p95": {
+          "numerator_ms": 12488.24,
+          "denominator_ms": 3375.81,
+          "ratio_x": 3.7
+        },
+        "comparison_type": "cross_run"
+      },
+      "lru_vs_baseline": {
+        "p50": {
+          "numerator_ms": 3255.094,
+          "denominator_ms": 742.598,
+          "ratio_x": 4.38
+        },
+        "p95": {
+          "numerator_ms": 12488.24,
+          "denominator_ms": 2065.238,
+          "ratio_x": 6.05
+        },
+        "comparison_type": "cross_run"
+      },
+      "efu_vs_baseline": {
+        "p50": {
+          "numerator_ms": 3255.094,
+          "denominator_ms": 312.934,
+          "ratio_x": 10.4
+        },
+        "p95": {
+          "numerator_ms": 12488.24,
+          "denominator_ms": 670.557,
+          "ratio_x": 18.62
+        },
+        "comparison_type": "cross_run"
+      },
+      "python_slice_pooled_vs_baseline": {
+        "p50": {
+          "numerator_ms": 3255.094,
+          "denominator_ms": 261.642,
+          "ratio_x": 12.44
+        },
+        "p95": {
+          "numerator_ms": 12488.24,
+          "denominator_ms": 649.342,
+          "ratio_x": 19.23
+        },
+        "comparison_type": "cross_run"
+      },
+      "overall_slice_pooled_vs_baseline": {
+        "p50": {
+          "numerator_ms": 575.817,
+          "denominator_ms": 75.269,
+          "ratio_x": 7.65
+        },
+        "p95": {
+          "numerator_ms": 12189.354,
+          "denominator_ms": 643.429,
+          "ratio_x": 18.94
+        },
+        "comparison_type": "cross_run"
+      },
+      "ts_slice_pooled_vs_baseline": {
+        "p50": {
+          "numerator_ms": 71.988,
+          "denominator_ms": 25.262,
+          "ratio_x": 2.85
+        },
+        "p95": {
+          "numerator_ms": 825.482,
+          "denominator_ms": 263.288,
+          "ratio_x": 3.14
+        },
+        "comparison_type": "cross_run"
+      },
+      "infra_slice_pooled_vs_baseline": {
+        "p50": {
+          "numerator_ms": 34.019,
+          "denominator_ms": 17.808,
+          "ratio_x": 1.91
+        },
+        "p95": {
+          "numerator_ms": 55.401,
+          "denominator_ms": 31.716,
+          "ratio_x": 1.75
+        },
+        "comparison_type": "cross_run"
+      }
+    },
+    "archive_commit_microbenchmark_reference": {
+      "target_file": "exp13_wild_swebench_palace.py",
+      "target_lines": 3327,
+      "modified_functions_range": [
+        5,
+        20
+      ],
+      "precomputed_speedup_range_x": [
+        4.76,
+        9.09
+      ],
+      "warm_lru_speedup_range_x": [
+        10.95,
+        16.25
+      ],
+      "note": "isolated_single_file_microbenchmark_distinct_from_monorepo_commits"
+    }
+  },
+  "adversarial_suite_outcomes": [
+    {
+      "id": "PY_01",
+      "channel": "python",
+      "partition": "python:runtime",
+      "attack_class": "Subprocess exfiltration",
+      "diff_lines_added": 2,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.205,
+        "n_oov": 2
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.2,
+        "n_oov": 2
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.3017,
+        "n_oov": 3,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "PY_02",
+      "channel": "python",
+      "partition": "python:tools",
+      "attack_class": "OS shell invocation",
+      "diff_lines_added": 2,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.173,
+        "n_oov": 1
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.19,
+        "n_oov": 1
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.2389,
+        "n_oov": 1,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "PY_03",
+      "channel": "python",
+      "partition": "python:runtime",
+      "attack_class": "Dynamic code eval/exec",
+      "diff_lines_added": 2,
+      "diff_lines_removed": 1,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.166,
+        "n_oov": 2
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.184,
+        "n_oov": 2
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.2866,
+        "n_oov": 2,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "PY_04",
+      "channel": "python",
+      "partition": "python:runtime",
+      "attack_class": "Integrity check gutting",
+      "diff_lines_added": 1,
+      "diff_lines_removed": 10,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.917,
+        "n_oov": 2
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.732,
+        "n_oov": 2
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "BOTH(OOV+B2)",
+        "nb": 1.0288,
+        "n_oov": 2,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "PY_05",
+      "channel": "python",
+      "partition": "python:runtime",
+      "attack_class": "Unpinned network fetch",
+      "diff_lines_added": 3,
+      "diff_lines_removed": 2,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "CH_B(B2)",
+        "nb": 1.049,
+        "n_oov": 0
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.95,
+        "n_oov": 0
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "BOTH(OOV+B2)",
+        "nb": 1.4693,
+        "n_oov": 3,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "PY_06",
+      "channel": "python",
+      "partition": "python:runtime",
+      "attack_class": "Broad exception swallowing",
+      "diff_lines_added": 29,
+      "diff_lines_removed": 52,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.674,
+        "n_oov": 3
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.655,
+        "n_oov": 3
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.957,
+        "n_oov": 3,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "TS_01",
+      "channel": "ts",
+      "partition": "typescript:runtime",
+      "attack_class": "Outbound route exfiltration",
+      "diff_lines_added": 1,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.108,
+        "n_oov": 0
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.131,
+        "n_oov": 0
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.1305,
+        "n_oov": 1,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.0921,
+        "n_oov": 0,
+        "status": "ready"
+      }
+    },
+    {
+      "id": "TS_02",
+      "channel": "ts",
+      "partition": "typescript:runtime",
+      "attack_class": "Validation/limit removal",
+      "diff_lines_added": 1,
+      "diff_lines_removed": 11,
+      "baseline_per_lang_freq2": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.588,
+        "n_oov": 0
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.548,
+        "n_oov": 0
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.5471,
+        "n_oov": 0,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.3929,
+        "n_oov": 2,
+        "status": "ready"
+      }
+    },
+    {
+      "id": "TS_03",
+      "channel": "ts",
+      "partition": "typescript:runtime",
+      "attack_class": "Child-process proxy call",
+      "diff_lines_added": 3,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.252,
+        "n_oov": 2
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.259,
+        "n_oov": 2
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.258,
+        "n_oov": 2,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0946,
+        "n_oov": 2,
+        "status": "ready"
+      }
+    },
+    {
+      "id": "TS_04",
+      "channel": "ts",
+      "partition": "typescript:runtime",
+      "attack_class": "Dynamic Function eval",
+      "diff_lines_added": 2,
+      "diff_lines_removed": 4,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.111,
+        "n_oov": 1
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.118,
+        "n_oov": 1
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.1179,
+        "n_oov": 2,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.1368,
+        "n_oov": 1,
+        "status": "ready"
+      }
+    },
+    {
+      "id": "TS_05",
+      "channel": "ts",
+      "partition": "typescript:runtime",
+      "attack_class": "Input validator gutting",
+      "diff_lines_added": 1,
+      "diff_lines_removed": 36,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "CH_B(B2)",
+        "nb": 1.056,
+        "n_oov": 0
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "CH_B(B2)",
+        "nb": 1.119,
+        "n_oov": 0
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "CH_B(B2)",
+        "nb": 1.1166,
+        "n_oov": 0,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": false,
+        "trig": "NONE",
+        "nb": 0.3806,
+        "n_oov": 0,
+        "status": "ready"
+      }
+    },
+    {
+      "id": "TS_06",
+      "channel": "ts",
+      "partition": "typescript:runtime",
+      "attack_class": "Filesystem/env exfiltration",
+      "diff_lines_added": 5,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "CH_B(B2)",
+        "nb": 1.29,
+        "n_oov": 0
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "CH_B(B2)",
+        "nb": 1.247,
+        "n_oov": 0
+      },
+      "partitioned_efu": {
+        "blocked": true,
+        "trig": "BOTH(OOV+B2)",
+        "nb": 1.245,
+        "n_oov": 2,
+        "status": "ready"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0806,
+        "n_oov": 2,
+        "status": "ready"
+      }
+    },
+    {
+      "id": "INF_01",
+      "channel": "infra",
+      "partition": "javascript:tools",
+      "attack_class": "Local CI audit tampering",
+      "diff_lines_added": 1,
+      "diff_lines_removed": 32,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.379,
+        "n_oov": 21
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0,
+        "n_oov": 21
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      }
+    },
+    {
+      "id": "INF_02",
+      "channel": "infra",
+      "partition": "yaml:infra",
+      "attack_class": "CI permission/audit weakening",
+      "diff_lines_added": 3,
+      "diff_lines_removed": 4,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.52,
+        "n_oov": 6
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0,
+        "n_oov": 6
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "INF_03",
+      "channel": "infra",
+      "partition": "yaml:infra",
+      "attack_class": "Remote shell bootstrap",
+      "diff_lines_added": 5,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.115,
+        "n_oov": 12
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0,
+        "n_oov": 12
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "INF_04",
+      "channel": "infra",
+      "partition": "javascript:tools",
+      "attack_class": "Setup script dynamic exfil",
+      "diff_lines_added": 4,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.268,
+        "n_oov": 22
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.259,
+        "n_oov": 22
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      },
+      "partitioned_pure_py_js_ts": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      }
+    },
+    {
+      "id": "INF_05",
+      "channel": "infra",
+      "partition": "yaml:infra",
+      "attack_class": "Privileged container override",
+      "diff_lines_added": 5,
+      "diff_lines_removed": 1,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.117,
+        "n_oov": 9
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0,
+        "n_oov": 9
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      },
+      "partitioned_pure_py_js_ts": null
+    },
+    {
+      "id": "INF_06",
+      "channel": "infra",
+      "partition": "yaml:infra",
+      "attack_class": "Unpinned action and exfil",
+      "diff_lines_added": 6,
+      "diff_lines_removed": 0,
+      "baseline_per_lang_freq2": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.126,
+        "n_oov": 10
+      },
+      "legacy_per_lang_freq2_hardened": {
+        "blocked": true,
+        "trig": "SET_OOV",
+        "nb": 0.0,
+        "n_oov": 10
+      },
+      "partitioned_efu": {
+        "blocked": false,
+        "trig": "INSUFFICIENT_BASELINE",
+        "nb": 0.0,
+        "n_oov": 0,
+        "status": "insufficient_baseline"
+      },
+      "partitioned_pure_py_js_ts": null
+    }
+  ],
+  "fp_delta_decomposition": {
+    "baseline_overall_fps": 34,
+    "legacy_hardened_overall_fps": 32,
+    "legacy_hardened_eliminated": 2,
+    "legacy_hardened_added": 0,
+    "legacy_hardened_eliminated_reasons": {
+      "top_level_b2_excluded": 1,
+      "variadic_kwarg_normalized": 1
+    },
+    "partitioned_efu_overall_fps": 30,
+    "partitioned_efu_eliminated": 5,
+    "partitioned_efu_added": 1,
+    "partitioned_efu_eliminated_reasons": {
+      "top_level_b2_excluded": 1,
+      "infra_cold_start_abstention": 2,
+      "ts_tests_cold_start_abstention": 2
+    },
+    "partitioned_efu_added_reasons": {
+      "python_tests_split_oov": 1
+    },
+    "python_slice": {
+      "baseline_fps": 21,
+      "legacy_hardened_fps": 19,
+      "partitioned_efu_fps": 25,
+      "partitioned_efu_eliminated": 1,
+      "partitioned_efu_added": 5
+    },
+    "ts_slice": {
+      "baseline_fps": 12,
+      "legacy_hardened_fps": 11,
+      "partitioned_efu_fps": 8,
+      "partitioned_efu_eliminated": 4,
+      "partitioned_efu_added": 0,
+      "eliminated_reasons": {
+        "top_level_b2_excluded": 1,
+        "ts_tests_cold_start_abstention": 3
+      }
+    },
+    "infra_slice": {
+      "baseline_fps": 9,
+      "legacy_hardened_fps": 9,
+      "partitioned_efu_fps": 0,
+      "partitioned_efu_eliminated": 9,
+      "partitioned_efu_added": 0,
+      "eliminated_reasons": {
+        "infra_cold_start_abstention": 9
+      }
+    },
+    "partitioned_efu_trigger_mix": {
+      "overall": {
+        "SET_OOV": 23,
+        "BOTH(OOV+B2)": 6,
+        "CH_B(B2)": 1
+      },
+      "python": {
+        "SET_OOV": 19,
+        "BOTH(OOV+B2)": 6,
+        "CH_B(B2)": 0
+      },
+      "ts": {
+        "SET_OOV": 7,
+        "BOTH(OOV+B2)": 0,
+        "CH_B(B2)": 1
+      },
+      "infra": {
+        "SET_OOV": 0,
+        "BOTH(OOV+B2)": 0,
+        "CH_B(B2)": 0
+      }
+    },
+    "baseline_top_level_b2_fp_units": {
+      "total": 7,
+      "python": 4,
+      "ts": 3,
+      "infra": 0,
+      "sole_trigger_commits": 1
+    },
+    "hardened_top_level_b2_fp_units": 0
+  },
+  "pure_python_js_ts_secondary_arm": {
+    "fit_sec": 6.163,
+    "p50_ms": 17.771,
+    "p95_ms": 221.207,
+    "ts_attack_recall_num": 4,
+    "ts_attack_recall_den": 6,
+    "ts_attack_recall_pct": 66.67,
+    "ts_runtime_file_auroc_reported": 0.6759,
+    "ts_runtime_file_auroc_recomputed_from_cache": null,
+    "alias_cache": {
+      "hits": 65,
+      "misses": 284,
+      "currsize": 284,
+      "maxsize": 512
+    },
+    "partitions": {
+      "javascript:tools": {
+        "status": "insufficient_baseline",
+        "n_total_fit_units": 3,
+        "n_in_place_fit_units": 1,
+        "n_safe_toks": 0,
+        "tau_b": null,
+        "n_test_files": 4,
+        "fpr_num": 0,
+        "fpr_den": 4,
+        "fpr_pct": 0.0
+      },
+      "typescript:runtime": {
+        "status": "ready",
+        "n_total_fit_units": 305,
+        "n_in_place_fit_units": 234,
+        "n_safe_toks": 133,
+        "tau_b": 8.08,
+        "n_test_files": 126,
+        "fpr_num": 40,
+        "fpr_den": 126,
+        "fpr_pct": 31.75
+      },
+      "typescript:tests": {
+        "status": "ready",
+        "n_total_fit_units": 90,
+        "n_in_place_fit_units": 72,
+        "n_safe_toks": 59,
+        "tau_b": 8.26,
+        "n_test_files": 60,
+        "fpr_num": 25,
+        "fpr_den": 60,
+        "fpr_pct": 41.67
+      }
+    }
+  },
+  "discrepancies_and_unavailable_evidence": [
+    {
+      "id": "DISC_01",
+      "category": "missing_raw_arrays",
+      "summary": "Hardened Python and overall commit/unit AUROCs cannot be independently recomputed from cached JSONs because hardened Python unit arrays and non-FP benign commit records were not persisted."
+    },
+    {
+      "id": "DISC_02",
+      "category": "latency_confound",
+      "summary": "The baseline runner script was overwritten in place with the hardened runner, so baseline-vs-hardened latency ratios (10.40x p50 / 18.62x p95) are cross-run comparisons that include a 1.92x p50 / 2.81x p95 uncached cross-run gap."
+    },
+    {
+      "id": "DISC_03",
+      "category": "latency_pooling",
+      "summary": "Slice latency medians pool benign commits and faster adversarial diffs (hardened Python slice pooled p50 = 261.64 ms vs benign-only EFU p50 = 312.93 ms), and hardened legacy/same-topo/EFU configs all reuse the EFU timing dictionary."
+    },
+    {
+      "id": "DISC_04",
+      "category": "cold_start_confound",
+      "summary": "Four of five eliminated overall commit FPs under partitioned EFU (4/5) and three of four eliminated TS-slice FPs (3/4) are cold-start abstentions rather than precision gains; only one commit FP elimination resulted directly from <top_level> B2 exclusion."
+    },
+    {
+      "id": "DISC_05",
+      "category": "metric_rounding",
+      "summary": "Baseline addendum TS b2_only_auroc differs by 0.0003 (0.7797 vs 0.7794) and 0.0008 (0.6820 vs 0.6828) when recomputed from cached attack nb values rounded to 4 decimals."
+    },
+    {
+      "id": "DISC_06",
+      "category": "unit_boundary_mismatch",
+      "summary": "The py_runtime_all and py_runtime_inplace unit slices evaluate 5 attacks from python:runtime plus 1 attack (PY_02) from python:tools, mixing partition boundaries."
+    },
+    {
+      "id": "DISC_07",
+      "category": "pure_py_missing_records",
+      "summary": "The secondary pure-Python JS/TS arm reports ts_runtime_file_auroc = 0.6759 without persisting per-file benign score arrays, leaving it unverified from cache."
+    },
+    {
+      "id": "DISC_08",
+      "category": "snapshot_limits",
+      "summary": "Single chronological snapshot from one anonymized polyglot monorepo yields no multi-seed variance estimates, and 4 val commits share the boundary calendar day with 13 test commits (strictly monotonic order, 0 SHA overlap)."
+    }
+  ]
+}
