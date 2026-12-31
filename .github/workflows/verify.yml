@@ -1,4 +1,4 @@
-name: Verify v2.0 Artifacts
+name: Verify v2.1 Artifacts
 
 on:
   push:
@@ -24,7 +24,8 @@ jobs:
       - name: Run full zero-cheat, style, SHA256, and JSON consistency suite
         run: pytest -v tests/
 
-      - name: Regenerate v1.0 and v2.0 publication figures from verified JSON logs
+      - name: Regenerate v1.0, v2.0, and v2.1 publication figures from verified JSON logs
         run: |
           python scripts/plot_paper_figures.py --results-dir results --out-dir figures
           python scripts/plot_v2_figures.py --results-dir results --out-dir figures
+          python scripts/plot_exp15_figures.py --results-dir results --out-dir figures --archive-dir archive/exp15_diagnostics

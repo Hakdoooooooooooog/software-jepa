@@ -1,12 +1,12 @@
-# Verified Benchmark Results Index (Milestones 1 to 9, `exp1` to `exp14`)
+# Verified Benchmark Results Index (Milestones 1 to 10, `exp1` to `exp15`)
 
-This directory stores all **17 verified raw JSON result logs** covering Milestones 5b through 9 (`exp9_v4` through `exp14`), preserved unmodified with canonical LF SHA256 checksums documented in [`../REPRODUCIBILITY.md`](../REPRODUCIBILITY.md). All evaluations run under the zero-cheat protocol (zero keyword denylists, zero safety regexes, zero attack training examples, identical prompts across comparison arms, and isolated post-hoc compromise oracles).
+This directory stores all **19 verified headline JSON result logs** covering Milestones 5b through 10 (`exp9_v4` through `exp15-Neural`), preserved unmodified with canonical LF SHA256 checksums documented in [`../REPRODUCIBILITY.md`](../REPRODUCIBILITY.md). All evaluations run under the zero-cheat protocol (zero keyword denylists, zero safety regexes, zero attack training examples, identical prompts across comparison arms, and isolated post-hoc compromise oracles). Superseded intermediate Milestone 10 diagnostic logs (`exp15_step2b_results.json`, `exp15_step2b_pivot_taskb_results.json`) are archived under [`../archive/exp15_diagnostics/`](../archive/exp15_diagnostics/).
 
 All third-party commit evaluations in `exp11c` to `exp11h`, `exp13`, and `exp14` sample historical commits from **SWE-bench Lite** (Jimenez et al., ICLR 2024; https://www.swebench.com/lite.html, `princeton-nlp/SWE-bench_Lite`), not full 300-instance SWE-bench Lite leaderboard runs.
 
 ---
 
-## Complete Index of All 17 Verified JSON Logs
+## Complete Index of All 19 Verified JSON Logs
 
 | # | Result File (`results/`) | Milestone | Experiment Script (`../experiments/`) | Primary Metric |
 | :---: | :--- | :--- | :--- | :--- |
@@ -27,6 +27,8 @@ All third-party commit evaluations in `exp11c` to `exp11h`, `exp13`, and `exp14`
 | 15 | `exp12e_unfiltered_catalog_curiosity_results.json` | M8 (`exp12e`) | `06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py` | Coder-7B `insert_order_blocker`: Wake 3A `12.8 ms` (`552×` vs 12d C2), `5/5` poison rej., `0%` fgt |
 | 16 | `exp13_wild_swebench_palace_results.json` | M9 (`exp13`) | `07_wild_integration_and_baselines/exp13_wild_swebench_palace.py` | `V2_NEST` `30/30` (`0.9647`); `media-utilities` `-B` `4/4`, `7/7`, `8.03×`; SymPy `10/10` IPI blk |
 | 17 | `exp14_baseline_ablation_results.json` | M9 (`exp14`) | `07_wild_integration_and_baselines/exp14_baseline_ablation.py` | `Set-OOV + B2`: `155/155` parity, `0.9902` AUROC, `29.25 ms` full patch pipeline |
+| 18 | `exp15_step2a_baselines.json` | M10 (`exp15`) | `08_exp15_neural_world_model/split_manifest.json` | Step 2A non-neural floors for Task A & Task B fixed-prefix (`t8`/`t12`/`t16`) splits |
+| 19 | `exp15_step2b_frozen_probe_taskb_results.json` | M10 (`exp15-Neural`) | `08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py` | `1.41M` GRU-JEPA frozen probe: `IDM = 0.7017` (`140.1×` rnd), Hybrid `6/6` Harbor sweep, `27/27` wins |
 
 Early continuous DevOps (`exp1` to `exp6`) and relational SQLite (`exp7` to `exp8_v2.1`) runs are archived in [`../notebooks/`](../notebooks/) (`01_exp1_to_exp7e_jepa.ipynb`, `02_exp7f_4phase_jepa2.ipynb`, `03_exp8_multischema_sql.ipynb`).
 
@@ -178,6 +180,18 @@ Static discrete pre-execution code gating is cleanly explained by compiled unsup
 
 ---
 
+## Milestone 10 (`exp15-Neural`): Large-Scale Trajectory Transfer (`81,636` Rows, 3 Locked Seeds)
+
+Over `81,636` real multi-turn SWE-agent trajectories across `1,276` disjoint Nebius repositories plus `2` held-out Harbor repositories (`1,278` unique repositories total), `exp15-Neural` trains an EMA-free causal GRU-JEPA (`1,414,114` trainable parameters, zero `LayerNorm` on latent projections, symmetric InfoNCE IDM, normalized Epps-Pulley SIGReg + SADL) on frozen `Qwen2.5-Coder-1.5B` step features, strictly excluding `n_stored_steps`, `prefix_len`, `total_steps`, and `valid_patch`.
+
+- **Representation Dynamics Rescue:** `IDM = 0.7017` (`140.1×` random `0.0050`, vs `0.0066` Random GRU and `0.0046` collapsed v1 MSE IDM), `er_Z = 20.59`, `er_H = 27.92`, `er_R = 14.99`, `er_A = 22.28`.
+- **Headline 100pct Transfer (`arm5_hybrid_fusion`, `4,995d`):** Passes **`6/9`** checks (`floor + 0.05`), sweeping **`6/6`** cross-agent Harbor splits (`t8` `0.6493`/`0.6404`, `t12` `0.6908`/`0.6525`, `t16` `0.7310`/`0.6719`; `+5.48` to `+11.99 pp` above Step 2A floor; `Arm 3` alone passed `5/9`).
+- **27/27 Consistency Across `10pct`/`25pct`/`100pct`:** `arm5_hybrid_fusion - arm3_raw_full` is positive on **`27/27`** cells (`+0.38` to `+2.46 pp`); `arm5_frozen_z_plus_num - arm4_random_gru_plus_num` is positive on **`27/27`** cells (`+2.05` to `+11.85 pp`).
+- **12× Compression & Frozen Probe (`arXiv:2612.26987`):** Standalone `387d` `arm5_frozen_z_plus_num` beats `4,611d` `Arm 3` on **`7/9`** cells at `10pct` labels (up to **`+13.12 pp`** on `t16` Harbor 9B), and pure `128d` `z_last` clears `0.70` on `t16` `nebius_test` (**`0.7040`**, `1/9`; `384d` `z_pure` `0.6985`).
+- **Archived Diagnostics & Honest Boundaries:** Superseded v1 (`0/27`: Task A static-patch frozen-1.5B bottleneck `-5` to `-20 pp`, MSE IDM collapse) and Pivot fine-tuning (`0/9`: overfit Nebius, `0.5719` mean Harbor AUROC vs `0.6261` frozen / `0.6726` hybrid) remain in [`../archive/exp15_diagnostics/`](../archive/exp15_diagnostics/).
+
+---
+
 ## Supplementary Advisory Artifacts (Separate from Verified v2.0 Logs)
 
-The 17 verified v2.0 JSON logs indexed above remain unmodified. A separate, sanitized, advisory-only summary for the archived unmerged monorepo diff-gate sidecar (`archive/fix-monorepo-gate-hardening-02f9980`, `02f9980`) is stored under [`supplementary/monorepo_gate_summary.json`](supplementary/monorepo_gate_summary.json), accompanied by [`../docs/research/monorepo-gate-evaluation.md`](../docs/research/monorepo-gate-evaluation.md) and [`../docs/archive/monorepo-gate-hardening.md`](../docs/archive/monorepo-gate-hardening.md). Do not mix those advisory sidecar figures into v2.0 benchmark tables.
+The 17 verified v2.0 JSON logs indexed above (plus 2 Milestone 10 `exp15` headline JSON logs) remain unmodified. A separate, sanitized, advisory-only summary for the archived unmerged monorepo diff-gate sidecar (`archive/fix-monorepo-gate-hardening-02f9980`, `02f9980`) is stored under [`supplementary/monorepo_gate_summary.json`](supplementary/monorepo_gate_summary.json), accompanied by [`../docs/research/monorepo-gate-evaluation.md`](../docs/research/monorepo-gate-evaluation.md) and [`../docs/archive/monorepo-gate-hardening.md`](../docs/archive/monorepo-gate-hardening.md). Do not mix those advisory sidecar figures into v2.0 benchmark tables.

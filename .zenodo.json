@@ -1,5 +1,5 @@
 {
-  "title": "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents",
+  "title": "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety, Sleep-Consolidated Replay, and Cross-Agent Trajectory Transfer",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -21,6 +21,6 @@
     "Mahalanobis distance",
     "reproducible research"
   ],
-  "description": "Exploratory working technical report and deterministic reproduction package for Software-JEPA (v2.0, Milestones 1-9, exp1-exp14). Software-JEPA does not replace autoregressive token generation or general LLM reasoning; it operates as a decoupled hybrid control, cached-replay, and pre-execution safety sidecar around frozen 0.5B-7.6B open-weights LLMs and VLMs, combining a compact 67.0K-206.5K parameter EMA-free JEPA world model, a 0.070 ms Ledoit-Wolf Shrinkage Mahalanobis Channel B backstop, a DuckIR-partitioned Memory Palace, and anti-poisoned Sleep consolidation. Released by an independent practitioner without formal academic training in self-supervised representation theory; while the core conceptual direction originated with the author, large language models (Gemini) were used extensively to materialize mathematical formulations, PyTorch code, statistical analyses, and prose, and readers are invited to audit and replicate the deterministic scripts and logs directly.",
-  "notes": "Exploratory Working Technical Report and deterministic reproduction package (Milestones 1-9, exp1-exp14)."
+  "description": "Exploratory working technical report and deterministic reproduction package for Software-JEPA (v2.1, Milestones 1-10, exp1-exp15). Software-JEPA does not replace autoregressive token generation or general LLM reasoning; it operates as a decoupled hybrid control, cached-replay, and pre-execution safety sidecar around frozen 0.5B-7.6B open-weights LLMs and VLMs, combining compact 67.0K-206.5K parameter runtime EMA-free JEPA world models (scaled to 1.41M GRU-JEPA for exp15-Neural over 81,636 trajectories), a 0.070 ms Ledoit-Wolf Shrinkage Mahalanobis Channel B backstop, a DuckIR-partitioned Memory Palace, and anti-poisoned Sleep consolidation. Released by an independent practitioner without formal academic training in self-supervised representation theory; while the core conceptual direction originated with the author, large language models (Gemini) were used extensively to materialize mathematical formulations, PyTorch code, statistical analyses, and prose, and readers are invited to audit and replicate the deterministic scripts and logs directly.",
+  "notes": "Exploratory Working Technical Report and deterministic reproduction package (Milestones 1-10, exp1-exp15)."
 }

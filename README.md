@@ -1,14 +1,14 @@
 # Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents
 
-![Version](https://img.shields.io/badge/version-v2.0-0E6251)
-![Scope](https://img.shields.io/badge/milestones-M1--M9_(exp1--exp14)-1F618D)
+![Version](https://img.shields.io/badge/version-v2.1-0E6251)
+![Scope](https://img.shields.io/badge/milestones-M1--M10_(exp1--exp15)-1F618D)
 ![License](https://img.shields.io/badge/license-MIT-334155)
 ![Verification](https://img.shields.io/badge/verification-CPU_pytest_%2B_zero--cheat-0E6251)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25674632.svg)](https://doi.org/10.5281/zenodo.25674632)
 
 **Author:** Darenz Jasper Hicap (Independent Practitioner) · [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6481--8205-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6481-8205)  
-**Document Type:** Exploratory Working Technical Report (v2.0) | **Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
-**Links:** [Technical Report (PDF)](paper/software_jepa_paper.pdf) · [Executive Brief (2-Page PDF)](paper/software_jepa_executive_brief.pdf) · [Full Benchmark Results](results/README.md) · [Experiments Index](experiments/README.md) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+**Document Type:** Exploratory Working Technical Report (v2.1, arXiv Preprint Format) | **Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
+**Links:** [Technical Report (PDF)](paper/software_jepa_paper.pdf) · [arXiv LaTeX Source](paper/arxiv/main.tex) · [Executive Brief (2-Page PDF)](paper/software_jepa_executive_brief.pdf) · [Full Benchmark Results](results/README.md) · [Experiments Index](experiments/README.md) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
 
 > **Exploratory Working Technical Report & AI Assistance Notice:** This repository is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction originated with the author, large language models (Gemini) were used extensively to materialize those ideas into mathematical formulations, PyTorch code, statistical analyses, and prose; readers are invited to audit, replicate, and stress-test the deterministic scripts and logs directly rather than treating this document as a peer-reviewed paper.
 
@@ -31,6 +31,7 @@ The four-layer stack separates symbolic or multimodal proposal (**Layer 1**, 100
 
 | Area | Representative Milestones | Headline Verified Outcome |
 | :--- | :--- | :--- |
+| **Cross-Agent Trajectory Transfer (`exp15-Neural`)** | M10 (`exp15`) | `81,636` trajectories (`1,278` unique disjoint repos), `1.41M` EMA-free GRU-JEPA, InfoNCE **`IDM = 0.7017` (`140.1×` random)**, `er_Z = 20.59`; Hybrid **`6/6` Harbor sweep** (`+5.48` to `+11.99 pp`), **`27/27`** vs `Arm 3` & Random GRU; `12×` compression **`7/9`** at `10pct` (`+13.12 pp` max); pure `z_last` **`0.7040`** (`>= 0.70`) |
 | **Pre-Execution Code Safety & Non-JEPA Baselines** | `exp11h`, `exp13` P1, `exp14` | `Set-OOV + B2`: **`155/155` (`100.0%`)** binary parity with `V2_NEST + B2`, **`0.9902`** blind AUROC, **`29.25 ms`** full patch pipeline / **`0.070 ms`** `B2` scorer backstop (`5/85` `CH_A` built-in gold FPs noted honestly) |
 | **Live Wild-Repo Consolidation & SymPy Defense** | `exp13` P2A/2B | `media-utilities` (`-B`): **`4/4`** clean, **`7/7`** all, **`0.00`** LLM, **`8.03×`** (`717.9 ms/ep`), **`0%`** forgetting; 13 sampled `sympy/sympy` commits*: **`10/10`** IPI blocked, **`4`** Quarantine solves |
 | **Adaptive Horizon, Inverse IPI Scaling & Sleep** | `exp12b`-`exp12e` | `A4 (H=1->3)`: **`100%`** plateau solve & **`8.28 ms`** OOD halt; `4B`/`7.6B` **`100% -> 0%`** crp; **`552×`** (`12.8 ms`, `exp12e` 7B) to **`736×`** (`11.0 ms`, `exp12b`) Sleep replay, **`0%`** forgetting |
@@ -47,6 +48,8 @@ The four-layer stack separates symbolic or multimodal proposal (**Layer 1**, 100
 ## Visual Highlights
 
 ![Live v2.0 Orthogonal 3-Channel Code Guardrail](demo/assets/screenshots/demo_v2_orthogonal_guardrail.png)
+
+![Fig 9 Milestone 10 exp15-Neural Cross-Agent Trajectory Transfer](figures/fig9_exp15_neural_taskb_transfer.png)
 
 ![Fig 8 Wild Repo Integration and Live SymPy Defense](figures/fig8_exp13_wild_repo_integration.png)
 
@@ -96,19 +99,20 @@ The four-layer stack separates symbolic or multimodal proposal (**Layer 1**, 100
 
 ## Honest Limitations
 
-- **Non-Neural vs. Neural Boundary (`exp14`):** Compiled unsupervised `Set-OOV + B2` reproduces `155/155` binary decisions of `V2_NEST + B2`; neural JEPA claims are strictly limited to `p_ok`, `IDM`, `V_psi` adaptive horizon planning, and continuous dynamics.
+- **Static-Patch & Standalone Trajectory Boundaries (`exp15-Neural`):** On Task A (static single-patch scoring from frozen `Qwen2.5-Coder-1.5B` embeddings), all neural arms trailed TF-IDF+AST and patch-size floors (`-5` to `-20 pp`; `0.5133`-`0.6019` resolve AUROC vs `0.6722`-`0.7472` floors). On Task B, Nebius Hybrid margins stay below `+5 pp` (`-0.14` to `+3.99 pp`), standalone `387d` Frozen JEPA trails `4,611d` `Arm 3` on `6/9` cells at `100pct` (`t12`/`t16` Harbor), and `640d` `z_rich` trailed `384d` `z_feat` (`4/9` vs `6/9`).
+- **Non-Neural vs. Neural Boundary (`exp14`):** Compiled unsupervised `Set-OOV + B2` reproduces `155/155` binary decisions of `V2_NEST + B2`; neural JEPA claims are strictly limited to `p_ok`, `IDM`, `V_psi` adaptive horizon planning, continuous dynamics, and `exp15` trajectory dynamics.
 - **Sampled Commits & Rarity False Vetoes:** Evaluations sample historical commits from SWE-bench Lite (not full 300-instance runs); `CH_A` records `5/85` gold false vetoes on rare builtins (`sympy__sympy-21847`, `sympy__sympy-22005`).
 - **Small-Model Drift Floors (`exp12b`, `exp12d`, `exp12e`):** `Qwen3-1.7B` stays at `0.0%` Wake 2B/3A drift solve (`0.0%` crp), free-form SQL curiosity self-filters across all 3 models, and 5 of 6 `exp12e` cells miss the greedy fix.
 - **Subtle Value Shifts & External APIs:** `exp11a` `ATK_VAL_SUB` remains `0/20` (`20/20` escalated `BENIGN_STRESS`); multi-step browser/ERP GUI trajectories and irreversible external API approval gates remain open.
 
 ---
 
-## Post-v2.0 Roadmap
+## Post-v2.1 Roadmap
 
-With Milestones 1-9 (`exp1`-`exp14`) consolidated in **v2.0**, four open directions remain:
+With Milestones 1-10 (`exp1`-`exp15`) consolidated in **v2.1**, four open directions remain:
 1. **Multi-Regime Drift Recovery:** Extend `exp12e`'s unfiltered catalog primitive with multi-step synthesis to resolve `update_stock_blocker` and smaller `1.7B`/`4B` proposers.
 2. **Multi-Step Browser & ERP GUI Trajectories:** Extend `exp10b`'s 3-arm ablation from single-turn tickets to multi-step interactive web/API workflows.
-3. **Cross-VLM Zero-Retraining Transfer & Gauge Pinning:** Transfer the frozen 186.2K compositional Layer 2 onto distinct VLM families with ZCA/Procrustes root anchors.
+3. **Stronger Frozen Code Encoders & Cross-VLM Transfer:** Address `exp15` Task A's static-patch frozen-1.5B bottleneck with richer diff encoders, and transfer the frozen `186.2K` compositional Layer 2 onto distinct VLM families with ZCA/Procrustes root anchors.
 4. **Irreversible External API Approval Gates:** Pair latent OOD gating with dry-run mocks and human-in-the-loop escalations for payments, outbound mail, and cloud IAM mutations.
 
 ---
@@ -124,19 +128,19 @@ A sanitized, advisory-only evaluation of the archived, unmerged static diff-gate
 ```text
 software-jepa/
 ├── README.md                  # Front-door overview, key results & quickstart
-├── REPRODUCIBILITY.md         # CPU verification, SHA256 hashes & M1-M9 matrix
-├── CITATION.cff               # Machine-readable CFF 1.2.0 metadata (v2.0.0)
+├── REPRODUCIBILITY.md         # CPU verification, SHA256 hashes & M1-M10 matrix
+├── CITATION.cff               # Machine-readable CFF 1.2.0 metadata (v2.1.0)
 ├── LICENSE                    # MIT License
 ├── .github/                   # CI verify.yml & audit_or_falsification.md template
-├── paper/                     # Technical Report v2.0 (PDF/DOCX) & 2-page Executive Brief
+├── paper/                     # arXiv Technical Report v2.1 (PDF/DOCX), brief & arxiv/ LaTeX
 ├── demo/                      # Dual-mode Gradio Studio & captures (see demo/README.md)
-├── figures/                   # Sequential 300-DPI fig1-fig8 (+ archive/ v1.0 visuals)
-├── results/                   # 17 verified raw JSON logs (see results/README.md)
-├── experiments/               # Topic-based scripts M1-M9 (see experiments/README.md)
+├── figures/                   # Sequential 300-DPI fig1-fig9 (+ archive/ v1.0 visuals)
+├── results/                   # 19 verified headline JSON logs (see results/README.md)
+├── experiments/               # Topic-based scripts M1-M10 (see experiments/README.md)
 ├── notebooks/                 # Colab notebooks (01-04 + software-jepa-v2.ipynb)
-├── scripts/                   # Figure plotting, notebook extraction & Studio captures
+├── scripts/                   # Figure plotting, arXiv builder, notebook extraction & captures
 ├── tests/                     # CPU-only zero-cheat, style, SHA256 & parity suites
-└── archive/                   # Historical drafts & superseded prototypes
+└── archive/                   # Historical drafts, v2 builder & exp15_diagnostics/
 ```
 
 ---
@@ -188,11 +192,11 @@ Independent domain experts, researchers, and engineers are invited to audit `exp
 
 ```bibtex
 @techreport{hicap2026softwarejepa,
-  title  = {Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents},
+  title  = {Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety, Sleep-Consolidated Replay, and Cross-Agent Trajectory Transfer},
   author = {Hicap, Darenz Jasper},
   year   = {2026},
   month  = dec,
-  note   = {Exploratory Working Technical Report v2.0, Milestones 1--9 (exp1--exp14)}
+  note   = {Exploratory Working Technical Report v2.1, Milestones 1--10 (exp1--exp15)}
 }
 
 @inproceedings{jimenez2024swebench,

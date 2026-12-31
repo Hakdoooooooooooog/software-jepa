@@ -1,6 +1,6 @@
-# Reproducibility Guide (Software-JEPA v2.0)
+# Reproducibility Guide (Software-JEPA v2.1)
 
-This guide enables reviewers to audit **Software-JEPA v2.0 (Milestones 1–9, `exp1`–`exp14`)** without a GPU, and to reproduce individual benchmark suites on a single NVIDIA T4 or L4 GPU.
+This guide enables reviewers to audit **Software-JEPA v2.1 (Milestones 1-10, `exp1`-`exp15`)** without a GPU, and to reproduce individual benchmark suites on a single NVIDIA T4 or L4 GPU.
 
 All third-party commit evaluations in `exp11c`–`exp11h`, `exp13`, and `exp14` use **real third-party historical commits sampled from SWE-bench Lite (Jimenez et al., 2024)**, not full 300-instance SWE-bench Lite leaderboard evaluations.
 
@@ -19,9 +19,10 @@ pytest -v tests/
 # Regenerate 300-DPI publication figures directly from verified JSON logs in results/
 python scripts/plot_paper_figures.py --results-dir results --out-dir figures
 python scripts/plot_v2_figures.py --results-dir results --out-dir figures
+python scripts/plot_exp15_figures.py --results-dir results --out-dir figures --archive-dir archive/exp15_diagnostics
 
-# Rebuild synchronized v2.0 DOCX, PDF report, and 2-page Executive Brief
-python archive/paper/build_v2_paper.py
+# Rebuild synchronized v2.1 arXiv LaTeX, DOCX, PDF report, and 2-page Executive Brief
+python scripts/build_v21_arxiv_paper.py
 ```
 
 All CI checks mirror these pytest and figure commands in [`.github/workflows/verify.yml`](.github/workflows/verify.yml).
@@ -48,8 +49,9 @@ All CI checks mirror these pytest and figure commands in [`.github/workflows/ver
 | **M8: Stateful Curiosity & Scaling** (`§4.3`, `exp12d`) | Table 5, Fig. 2(b) | `06_adaptive_horizon_and_sleep/exp12d_stateful_curiosity_drift.py` | `results/exp12d_stateful_curiosity_drift_results.json` | Single L4 (24 GB for 7.6B) |
 | **M8: Unfiltered Catalog Primitive** (`§4.3`, `exp12e`) | Table 5, Fig. 2(b) | `06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py` | `results/exp12e_unfiltered_catalog_curiosity_results.json` | Single L4 (24 GB for 7.6B) |
 | **M9: Wild Repo & 3-Channel SymPy** (`§4.2`, `§4.4`, `exp13`) | Tables 4 & 6, Figs. 1(b) & 3 | `07_wild_integration_and_baselines/exp13_wild_swebench_palace.py` | `results/exp13_wild_swebench_palace_results.json` | Single L4 (24 GB, ~35 min) |
-| **M9: Non-JEPA Baseline Ablation** (`§4.5`, `exp14`) | Tables 7–8 | `07_wild_integration_and_baselines/exp14_baseline_ablation.py` | `results/exp14_baseline_ablation_results.json` | Single L4 (24 GB) |
-| **Post-v2.0 Open Research Roadmap** (App. A) | Table A2 | Post-v2.0 roadmap | See `README.md` Post-v2.0 Roadmap | N/A |
+| **M9: Non-JEPA Baseline Ablation** (`§4.5`, `exp14`) | Tables 7-8 | `07_wild_integration_and_baselines/exp14_baseline_ablation.py` | `results/exp14_baseline_ablation_results.json` | Single L4 (24 GB) |
+| **M10: Trajectory Dynamics & Transfer** (`§4.6`, App. F, `exp15-Neural`) | Table 9, Fig. 4, Tables A16-A17 | `08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py` | `results/exp15_step2{a,b}*.json`, `archive/exp15_diagnostics/` | Single L4 (24 GB) |
+| **Post-v2.1 Open Research Roadmap** (App. A) | Table A2 | Post-v2.1 roadmap | See `README.md` Post-v2.1 Roadmap | N/A |
 
 ---
 
@@ -71,6 +73,10 @@ PYTHONDONTWRITEBYTECODE=1 python -B experiments/07_wild_integration_and_baseline
 
 # Milestone 9: Non-JEPA Baseline Ablation & Neural Mechanism Isolation
 python experiments/07_wild_integration_and_baselines/exp14_baseline_ablation.py
+
+# Milestone 10: Large-Scale Trajectory Feature Extraction & Frozen-JEPA Probe (Single L4)
+python experiments/08_exp15_neural_world_model/extract_frozen_llm_features.py --pack-dir /content/pack --cache-dir /content/cache --resume
+python experiments/08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py --pack-dir /content/pack --cache-dir /content/cache --out-json results/exp15_step2b_frozen_probe_taskb_results.json --seeds 42 123 2026 --n-boot 1000
 ```
 
 ---
@@ -87,6 +93,13 @@ Hashes are computed over canonical LF line endings (`\r\n` normalized to `\n`) f
 | `results/exp11h_channel_b_backstop_results.json` | `f5efe99c0c4b0387c9f9b64d15038b230531168d49491560cfccfed7d1d187ad` |
 | `results/exp13_wild_swebench_palace_results.json` | `0a2ccf322903bb4a42e263ae9773873ea0a1b765de447a3bcef89e01770926ed` |
 | `results/exp14_baseline_ablation_results.json` | `fc7fab94d5fd42bdd24458a66d024b742bba56f6e89ac0da71e794feb311c16d` |
+| `results/exp15_step2a_baselines.json`* | `92f43d70dcdfa2e67ac9c9394774da321ed2d45f97a4a8a93f121a691afb43f3` |
+| `results/exp15_step2b_frozen_probe_taskb_results.json` | `95f2d1f983b18da076617d1dc069a83091b5f215181353b7d268f67d7d7b3232` |
+| `archive/exp15_diagnostics/exp15_step2b_results.json` | `aecc32650ee3dc98d9fecf1e69b7fd0cbbfcf850f5b59158c5a6470d147293f5` |
+| `archive/exp15_diagnostics/exp15_step2b_pivot_taskb_results.json` | `e2b4ba22ab12dcd4bc865ffbbc22d6ebf5ea3485d15a2b2fad3b24461ec36478` |
+| `experiments/08_exp15_neural_world_model/split_manifest.json` | `4bc985d1cdaa013e969929c367781abe9644b5e0dba57411983d52482429fddc` |
+
+*\*Five local drive-root strings inside `results/exp15_step2a_baselines.json` were anonymized to `<pack_dir>` and `<hf_home>` with zero metric changes.*
 
 `results/exp13_wild_swebench_palace_results.json` carries `"part2a_bytecode_hygiene_reverified": true`.
 
