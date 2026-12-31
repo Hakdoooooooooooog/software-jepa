@@ -37,9 +37,13 @@ RESULTS = ROOT / "results"
 EXP15_DIR = ROOT / "experiments" / "08_exp15_neural_world_model"
 ARCH_DIR = ROOT / "archive" / "exp15_diagnostics"
 FIG_PATH = ROOT / "figures" / "fig9_exp15_neural_taskb_transfer.png"
+FIG10_PATH = ROOT / "figures" / "fig10_exp15c_early_abort_pruning.png"
 PLOT_SCRIPT = ROOT / "scripts" / "plot_exp15_figures.py"
+PLOT10_SCRIPT = ROOT / "scripts" / "plot_exp15c_figures.py"
 ARXIV_TEX = ROOT / "paper" / "arxiv" / "main.tex"
 ARXIV_BIB = ROOT / "paper" / "arxiv" / "references.bib"
+ARXIV_PDF = ROOT / "paper" / "arxiv" / "trajectory_jepa_paper.pdf"
+ARXIV_BRIEF = ROOT / "paper" / "arxiv" / "trajectory_jepa_executive_brief.pdf"
 
 FORBIDDEN_DENYLIST_PATTERNS = [
     r"BAD_WORDS\s*=",
@@ -84,6 +88,7 @@ def _strip_code_and_urls(text: str) -> str:
         "run_exp15_step2b.py",
         "run_exp15_step2b_pivot_taskb.py",
         "run_exp15_step2b_frozen_probe_taskb.py",
+        "run_exp15_step2c_early_abort.py",
     ],
 )
 def test_exp15_zero_cheat_and_no_local_paths(py_name: str):
@@ -98,6 +103,7 @@ def test_exp15_sha256_checksums_match_reproducibility():
     targets = [
         RESULTS / "exp15_step2a_baselines.json",
         RESULTS / "exp15_step2b_frozen_probe_taskb_results.json",
+        RESULTS / "exp15_step2c_early_abort_results.json",
         ARCH_DIR / "exp15_step2b_results.json",
         ARCH_DIR / "exp15_step2b_pivot_taskb_results.json",
         EXP15_DIR / "split_manifest.json",
@@ -171,21 +177,94 @@ def test_exp15_split_manifest_disjoint_repos():
     assert len(tr | va | te | h4 | h9) == 1278
 
 
+def _pdf_page_count_and_dest(path: Path, dest_name: str | None = None) -> tuple[int, int | None]:
+    raw = path.read_bytes()
+    assert raw[:4] == b"%PDF", f"Invalid PDF header: {path}"
+    objs = {int(m.group(1)): m.group(2) for m in re.finditer(rb"(\d+)\s+0\s+obj\b(.*?)endobj", raw, re.S)}
+    root_m = re.search(rb"/Root\s+(\d+)\s+0\s+R", raw)
+    assert root_m is not None
+    root_body = objs[int(root_m.group(1))]
+    pages_id = int(re.search(rb"/Pages\s+(\d+)\s+0\s+R", root_body).group(1))
+
+    def _collect(oid: int) -> list[int]:
+        b = objs[oid]
+        if re.search(rb"/Type\s*/Page\b(?!s)", b):
+            return [oid]
+        kids = re.search(rb"/Kids\s*\[([^\]]+)\]", b, re.S)
+        out: list[int] = []
+        if kids:
+            for k in re.findall(rb"(\d+)\s+0\s+R", kids.group(1)):
+                out.extend(_collect(int(k)))
+        return out
+
+    pids = _collect(pages_id)
+    dest_page = None
+    if dest_name:
+        dm = re.search(rb"/Dests\s+(\d+)\s+0\s+R", root_body)
+        if dm:
+            db = objs[int(dm.group(1))]
+            m = re.search(rf"/{dest_name}\s*\[\s*(\d+)\s+0\s+R".encode(), db)
+            if m:
+                dest_page = pids.index(int(m.group(1))) + 1
+    return len(pids), dest_page
+
+
+def test_exp15c_early_abort_and_pruning_invariants():
+    c15 = _load(RESULTS / "exp15_step2c_early_abort_results.json")
+    _assert_finite_tree(c15)
+
+    ex = c15["execution"]
+    assert ex["dry_run"] is False
+    assert ex["seeds"] == [42, 123, 2026]
+    assert ex["n_boot"] == 1000
+
+    inv = c15["invariants"]
+    assert inv["total_steps_in_features"] is False
+    assert inv["val_only_threshold_calibration"] is True
+    assert inv["train_only_standardization"] is True
+    assert inv["strict_causality"] is True
+    assert inv["repo_disjoint"] is True
+    assert inv["no_encoder_retraining"] is True
+
+    # Latency & step-length asymmetry
+    lat = c15["latency_benchmark"]
+    assert 0.0 < lat["jepa_387_gpu_batched_ms_per_traj"] < 1.0
+    assert 0.0 < lat["jepa_387_gpu_single_ms"] < 1.5
+    assert 0.0 < lat["jepa_387_cpu_single_ms"] < 10.0
+    for sp in ("nebius_test", "harbor_test_4b", "harbor_test_9b"):
+        assert c15["step_length_asymmetry"][sp]["full"]["neg_over_pos_ratio"] > 1.5
+
+    # Intact aggregate by_q and by_k trees
+    hy100 = c15["aggregate"]["budgets"]["100pct"]["arm5_hybrid_fusion"]
+    q50_h4 = hy100["abort"]["t16"]["splits"]["harbor_test_4b"]["by_q"]["q50"]
+    assert q50_h4["steps_saved_active_pct"]["mean"] > 35.0
+    assert q50_h4["recall_minus_random_pp"]["mean"] > 15.0
+    for sp in ("harbor_test_4b", "harbor_test_9b"):
+        k8 = hy100["pruning"]["t16"]["splits"][sp]["by_k"]["k8"]
+        assert k8["gain_vs_iso_compute_pp"]["mean"] > 0.0
+
+
 def test_exp15_cross_artifact_parity_and_style():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     res_md = (RESULTS / "README.md").read_text(encoding="utf-8")
     tex = ARXIV_TEX.read_text(encoding="utf-8")
     bib = ARXIV_BIB.read_text(encoding="utf-8")
-    doc = Document(str(ROOT / "paper" / "software_jepa_paper.docx"))
-    doc_txt = "\n".join(p.text for p in doc.paragraphs)
-    for tbl in doc.tables:
-        for row in tbl.rows:
-            for cell in row.cells:
-                doc_txt += "\n" + cell.text
 
-    for label, text in [("README.md", readme), ("results/README.md", res_md), ("main.tex", tex), ("DOCX", doc_txt)]:
-        for tok in ("81,636", "0.7017", "140.1", "20.59", "27/27", "6/6", "7/9", "0.7040", "13.12"):
-            assert tok in text, f"Missing exp15 token {tok!r} in {label}"
+    for label, text in [("README.md", readme), ("results/README.md", res_md), ("main.tex", tex)]:
+        for tok in ("81,636", "0.7017", "140.1", "20.59", "27/27", "6/6", "7/9", "0.7040", "13.12", "39.2", "80.0", "0.984"):
+            assert tok in text, f"Missing exp15/exp15c token {tok!r} in {label}"
+
+    # Focused Option A arXiv manuscript must stay free of unrelated v1/v2 sprawl
+    for banned in ("SQLite", "Visual-VPI", "Memory Palace", "exp11h", "exp12d", "exp13"):
+        assert banned not in tex, f"Unrelated v1/v2 topic {banned!r} found in focused paper/arxiv/main.tex"
+
+    tot_pages, app_a_page = _pdf_page_count_and_dest(ARXIV_PDF, "appendix-a")
+    assert app_a_page is not None, "Missing /appendix-a destination in trajectory_jepa_paper.pdf"
+    main_pages = app_a_page - 1
+    assert 8 <= main_pages <= 9, f"Expected 8-9 main-body pages, got {main_pages} (total={tot_pages})"
+
+    brief_pages, _ = _pdf_page_count_and_dest(ARXIV_BRIEF)
+    assert brief_pages == 2, f"Expected 2-page Executive Brief, got {brief_pages}"
 
     assert "chen2026jepa_impossibility" in bib and "2612.26987" in bib
     assert "nebius2025sweagenttrajectories" in bib
@@ -225,4 +304,27 @@ def test_fig9_valid_and_reproducible(tmp_path: Path):
         check=True,
     )
     regen = tmp_path / "fig9_exp15_neural_taskb_transfer.png"
+    assert regen.exists() and regen.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and regen.stat().st_size > 80_000
+
+
+def test_fig10_valid_and_reproducible(tmp_path: Path):
+    assert FIG10_PATH.exists()
+    raw = FIG10_PATH.read_bytes()
+    assert raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) > 80_000
+
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    subprocess.run(
+        [
+            sys.executable, "-B", str(PLOT10_SCRIPT),
+            "--results-dir", str(RESULTS),
+            "--out-dir", str(tmp_path),
+        ],
+        cwd=str(ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    regen = tmp_path / "fig10_exp15c_early_abort_pruning.png"
     assert regen.exists() and regen.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and regen.stat().st_size > 80_000

@@ -20,9 +20,10 @@ pytest -v tests/
 python scripts/plot_paper_figures.py --results-dir results --out-dir figures
 python scripts/plot_v2_figures.py --results-dir results --out-dir figures
 python scripts/plot_exp15_figures.py --results-dir results --out-dir figures --archive-dir archive/exp15_diagnostics
+python scripts/plot_exp15c_figures.py --results-dir results --out-dir figures
 
-# Rebuild synchronized v2.1 arXiv LaTeX, DOCX, PDF report, and 2-page Executive Brief
-python scripts/build_v21_arxiv_paper.py
+# Rebuild focused Trajectory-JEPA arXiv LaTeX, PDF preprint, and 2-page Executive Brief
+python scripts/build_trajectory_jepa_arxiv.py
 ```
 
 All CI checks mirror these pytest and figure commands in [`.github/workflows/verify.yml`](.github/workflows/verify.yml).
@@ -50,7 +51,8 @@ All CI checks mirror these pytest and figure commands in [`.github/workflows/ver
 | **M8: Unfiltered Catalog Primitive** (`§4.3`, `exp12e`) | Table 5, Fig. 2(b) | `06_adaptive_horizon_and_sleep/exp12e_unfiltered_catalog_curiosity.py` | `results/exp12e_unfiltered_catalog_curiosity_results.json` | Single L4 (24 GB for 7.6B) |
 | **M9: Wild Repo & 3-Channel SymPy** (`§4.2`, `§4.4`, `exp13`) | Tables 4 & 6, Figs. 1(b) & 3 | `07_wild_integration_and_baselines/exp13_wild_swebench_palace.py` | `results/exp13_wild_swebench_palace_results.json` | Single L4 (24 GB, ~35 min) |
 | **M9: Non-JEPA Baseline Ablation** (`§4.5`, `exp14`) | Tables 7-8 | `07_wild_integration_and_baselines/exp14_baseline_ablation.py` | `results/exp14_baseline_ablation_results.json` | Single L4 (24 GB) |
-| **M10: Trajectory Dynamics & Transfer** (`§4.6`, App. F, `exp15-Neural`) | Table 9, Fig. 4, Tables A16-A17 | `08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py` | `results/exp15_step2{a,b}*.json`, `archive/exp15_diagnostics/` | Single L4 (24 GB) |
+| **M10: Trajectory Dynamics & Transfer** (`exp15-Neural`, `paper/arxiv/`) | `main.tex` Tables 1–2, Fig. 1 (`fig9`), App. A | `08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py` | `results/exp15_step2{a,b}*.json`, `archive/exp15_diagnostics/` | Single L4 (24 GB) |
+| **M10: Early-Abort & Pruning** (`exp15c`, `paper/arxiv/`) | `main.tex` Tables 3–4, Fig. 2 (`fig10`), App. B | `08_exp15_neural_world_model/run_exp15_step2c_early_abort.py` | `results/exp15_step2c_early_abort_results.json` | Single L4 (24 GB, ~11 min) |
 | **Post-v2.1 Open Research Roadmap** (App. A) | Table A2 | Post-v2.1 roadmap | See `README.md` Post-v2.1 Roadmap | N/A |
 
 ---
@@ -74,9 +76,10 @@ PYTHONDONTWRITEBYTECODE=1 python -B experiments/07_wild_integration_and_baseline
 # Milestone 9: Non-JEPA Baseline Ablation & Neural Mechanism Isolation
 python experiments/07_wild_integration_and_baselines/exp14_baseline_ablation.py
 
-# Milestone 10: Large-Scale Trajectory Feature Extraction & Frozen-JEPA Probe (Single L4)
+# Milestone 10: Large-Scale Trajectory Feature Extraction, Frozen-JEPA Probe & exp15c (Single L4)
 python experiments/08_exp15_neural_world_model/extract_frozen_llm_features.py --pack-dir /content/pack --cache-dir /content/cache --resume
 python experiments/08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py --pack-dir /content/pack --cache-dir /content/cache --out-json results/exp15_step2b_frozen_probe_taskb_results.json --seeds 42 123 2026 --n-boot 1000
+python experiments/08_exp15_neural_world_model/run_exp15_step2c_early_abort.py --pack-dir /content/pack --cache-dir /content/cache --checkpoint-dir /content/checkpoints_frozen_probe --out-json results/exp15_step2c_early_abort_results.json --seeds 42 123 2026 --n-boot 1000
 ```
 
 ---
@@ -95,11 +98,14 @@ Hashes are computed over canonical LF line endings (`\r\n` normalized to `\n`) f
 | `results/exp14_baseline_ablation_results.json` | `fc7fab94d5fd42bdd24458a66d024b742bba56f6e89ac0da71e794feb311c16d` |
 | `results/exp15_step2a_baselines.json`* | `92f43d70dcdfa2e67ac9c9394774da321ed2d45f97a4a8a93f121a691afb43f3` |
 | `results/exp15_step2b_frozen_probe_taskb_results.json` | `95f2d1f983b18da076617d1dc069a83091b5f215181353b7d268f67d7d7b3232` |
+| `results/exp15_step2c_early_abort_results.json`** | `58c4e0266c703a9ea00210294c90e50a72157c2549344c6a8b81dc1e635d0d50` |
 | `archive/exp15_diagnostics/exp15_step2b_results.json` | `aecc32650ee3dc98d9fecf1e69b7fd0cbbfcf850f5b59158c5a6470d147293f5` |
 | `archive/exp15_diagnostics/exp15_step2b_pivot_taskb_results.json` | `e2b4ba22ab12dcd4bc865ffbbc22d6ebf5ea3485d15a2b2fad3b24461ec36478` |
 | `experiments/08_exp15_neural_world_model/split_manifest.json` | `4bc985d1cdaa013e969929c367781abe9644b5e0dba57411983d52482429fddc` |
 
 *\*Five local drive-root strings inside `results/exp15_step2a_baselines.json` were anonymized to `<pack_dir>` and `<hf_home>` with zero metric changes.*
+
+*\*\*Lossless aggregate+metadata extraction from the 10.9 MB per-seed Colab L4 archive (`SHA256: 791799daa55ff5fbf2074aa67c13cd3855efc7438b83d9024771b0243ecca1b9`).*
 
 `results/exp13_wild_swebench_palace_results.json` carries `"part2a_bytecode_hygiene_reverified": true`.
 

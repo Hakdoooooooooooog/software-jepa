@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use Software-JEPA or its benchmark artifacts, please cite this exploratory working technical report."
-title: "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety, Sleep-Consolidated Replay, and Cross-Agent Trajectory Transfer"
+message: "If you use Trajectory-JEPA, Software-JEPA v2.0, or its benchmark artifacts, please cite this exploratory working technical report."
+title: "Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning"
 type: software
 version: "2.1.0"
 date-released: "2026-12-31"
 doi: "10.5281/zenodo.25674632"
 license: MIT
 repository-code: "https://github.com/Hakdoooooooooooog/software-jepa"
-abstract: "Software-JEPA v2.1 consolidates Milestones 1-10 (exp1-exp15): a decoupled 4-layer runtime pairing frozen open-weights LLMs/VLMs (0.5B-7.6B) with compact 67.0K-206.5K parameter EMA-free JEPA world models, a 0.070 ms Ledoit-Wolf Shrinkage Mahalanobis Channel B backstop, neutral AST-nesting topology (V2_NEST), stall-triggered adaptive horizon control (H=1->3), unfiltered catalog consolidation, exp14 non-JEPA baseline positioning (Set-OOV + B2, Bandit, Qwen3-4B judge), and exp15-Neural large-scale trajectory transfer (81,636 trajectories across 1,278 unique disjoint repos, 1.41M EMA-free GRU-JEPA, InfoNCE IDM 0.7017, 6/6 Harbor transfer sweep, 27/27 causal and orthogonal wins)."
+abstract: "Trajectory-JEPA (v2.1, exp15-Neural and exp15c) trains an EMA-free 1,414,114-parameter causal GRU-JEPA world model over 81,636 coding-agent trajectories across 1,278 unique disjoint repositories using frozen Qwen2.5-Coder-1.5B features, InfoNCE inverse dynamics (IDM 0.7017, 140.1x random), and normalized SIGReg, delivering 6/6 cross-agent Harbor transfer, 27/27 causal and fusion wins, 7/9 low-label 12x compression wins, pure z_last 0.7040 AUROC, and val-calibrated early-abort and parallel rollout pruning at sub-millisecond GPU latency. Builds on the frozen Software-JEPA v2.0 baseline (exp1-exp14, DOI 10.5281/zenodo.25674632)."
 authors:
   - family-names: "Hicap"
     given-names: "Darenz Jasper"
@@ -17,22 +17,22 @@ keywords:
   - world-models
   - jepa
   - llm-agents
-  - runtime-safety
-  - visual-prompt-injection
-  - continual-learning
-  - sleep-consolidation
-  - zero-retraining
+  - coding-agents
+  - trajectory-monitoring
+  - early-abort
+  - rollout-pruning
+  - cross-agent-transfer
   - swe-bench-lite
 preferred-citation:
   type: report
-  title: "Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety, Sleep-Consolidated Replay, and Cross-Agent Trajectory Transfer"
+  title: "Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning"
   authors:
     - family-names: "Hicap"
       given-names: "Darenz Jasper"
       orcid: "https://orcid.org/0009-0000-6481-8205"
   year: 2026
   month: 12
-  notes: "Exploratory Working Technical Report v2.1, Milestones 1--10 (exp1--exp15)"
+  notes: "Exploratory Working Technical Report (arXiv preprint track), v2.1 (exp15-Neural and exp15c); frozen v2.0 baseline exp1--exp14 archived at DOI 10.5281/zenodo.25674632"
 references:
   - type: conference-paper
     title: "SWE-bench: Can Language Models Resolve Real-world Github Issues?"

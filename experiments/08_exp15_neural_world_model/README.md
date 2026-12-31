@@ -11,13 +11,14 @@ This directory contains the canonical runnable scripts, Colab L4 notebook, and r
 
 ## Script Pipeline
 
-Because `run_exp15_step2b_frozen_probe_taskb.py` imports shared model definitions and utilities directly from sibling scripts, all four Python modules remain together in this directory:
+Because `run_exp15_step2b_frozen_probe_taskb.py` and `run_exp15_step2c_early_abort.py` import shared model definitions and utilities directly from sibling scripts, all five Python modules remain together in this directory:
 
 1. `extract_frozen_llm_features.py`: Batched frozen `Qwen2.5-Coder-1.5B` step/issue/test/patch feature extraction with exact string deduplication, length-sorted dynamic padding, `bfloat16`/`sdpa` inference, and atomic per-array `--resume` checkpoints.
 2. `run_exp15_step2b.py`: Shared data loaders, GPU L2-regularized logistic regression, falsification helpers, and the archived v1 baseline runner (`archive/exp15_diagnostics/exp15_step2b_results.json`).
 3. `run_exp15_step2b_pivot_taskb.py`: Dynamics-first Task B pretraining (`GRU-JEPA`, InfoNCE IDM, normalized SIGReg, `1,414,114` params) and the archived end-to-end fine-tuning diagnostic (`archive/exp15_diagnostics/exp15_step2b_pivot_taskb_results.json`).
 4. `run_exp15_step2b_frozen_probe_taskb.py`: Headline frozen-JEPA linear probe and hybrid fusion evaluation (`results/exp15_step2b_frozen_probe_taskb_results.json`), comparing `Arm 3` raw Qwen (`4,611d`), `Arm 4` random GRU (`387d`), `Arm 5` frozen JEPA (`128d`/`384d`/`387d`), and `Arm 5` hybrid fusion (`4,995d`) across `10pct`, `25pct`, and `100pct` label budgets over 3 locked seeds (`[42, 123, 2026]`, `n_boot=1000`).
-5. `exp15_step2b_colab_l4.ipynb`: Self-contained NVIDIA L4 notebook staging data and feature caches on local `/content/` NVMe SSD.
+5. `run_exp15_step2c_early_abort.py`: Strictly causal operational evaluation (`exp15c`) reusing the locked pretrained checkpoints (zero encoder retraining) to measure validation-calibrated single-rollout early-abort step savings, parallel rollout pruning (`N -> top-k`) vs exact hypergeometric iso-compute random baselines, resolved-vs-failed step-length asymmetry, and GPU/CPU monitor latency (`results/exp15_step2c_early_abort_results.json`). `total_steps` is isolated strictly outside feature extraction for post-hoc accounting only.
+6. `exp15_step2b_colab_l4.ipynb`: Self-contained NVIDIA L4 notebook staging data and feature caches on local `/content/` NVMe SSD.
 
 ## CLI Reproduction (Single NVIDIA L4, 24 GB VRAM)
 
@@ -31,10 +32,17 @@ python experiments/08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_tas
   --pack-dir /content/pack --cache-dir /content/cache \
   --out-json results/exp15_step2b_frozen_probe_taskb_results.json \
   --seeds 42 123 2026 --n-boot 1000
+
+# 3. Run exp15c Early-Abort & Parallel Rollout Pruning (reuses locked checkpoints)
+python experiments/08_exp15_neural_world_model/run_exp15_step2c_early_abort.py \
+  --pack-dir /content/pack --cache-dir /content/cache \
+  --checkpoint-dir /content/checkpoints_frozen_probe \
+  --out-json results/exp15_step2c_early_abort_results.json \
+  --seeds 42 123 2026 --n-boot 1000
 ```
 
 ## Provenance Pointers
 
-- **Headline Result JSONs:** [`../../results/exp15_step2a_baselines.json`](../../results/exp15_step2a_baselines.json) and [`../../results/exp15_step2b_frozen_probe_taskb_results.json`](../../results/exp15_step2b_frozen_probe_taskb_results.json).
+- **Headline Result JSONs:** [`../../results/exp15_step2a_baselines.json`](../../results/exp15_step2a_baselines.json), [`../../results/exp15_step2b_frozen_probe_taskb_results.json`](../../results/exp15_step2b_frozen_probe_taskb_results.json), and [`../../results/exp15_step2c_early_abort_results.json`](../../results/exp15_step2c_early_abort_results.json).
 - **Superseded Diagnostic Logs & PyTorch Unit Tests:** [`../../archive/exp15_diagnostics/`](../../archive/exp15_diagnostics/).
-- **Publication Figure:** [`../../figures/fig9_exp15_neural_taskb_transfer.png`](../../figures/fig9_exp15_neural_taskb_transfer.png) via [`../../scripts/plot_exp15_figures.py`](../../scripts/plot_exp15_figures.py).
+- **Publication Figures:** [`../../figures/fig9_exp15_neural_taskb_transfer.png`](../../figures/fig9_exp15_neural_taskb_transfer.png) via [`../../scripts/plot_exp15_figures.py`](../../scripts/plot_exp15_figures.py) and [`../../figures/fig10_exp15c_early_abort_pruning.png`](../../figures/fig10_exp15c_early_abort_pruning.png) via [`../../scripts/plot_exp15c_figures.py`](../../scripts/plot_exp15c_figures.py).

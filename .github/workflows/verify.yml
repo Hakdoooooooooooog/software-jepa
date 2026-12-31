@@ -29,3 +29,4 @@ jobs:
           python scripts/plot_paper_figures.py --results-dir results --out-dir figures
           python scripts/plot_v2_figures.py --results-dir results --out-dir figures
           python scripts/plot_exp15_figures.py --results-dir results --out-dir figures --archive-dir archive/exp15_diagnostics
+          python scripts/plot_exp15c_figures.py --results-dir results --out-dir figures

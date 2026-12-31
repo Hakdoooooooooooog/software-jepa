@@ -260,17 +260,17 @@ def test_paper_v2_sequential_captions_and_zero_broken_xrefs():
     assert app_idx != -1, "Missing Appendix A: heading"
     main_txt, app_txt = full[:app_idx], full[app_idx:]
 
-    # Main Tables 1..9 and Figures 1..4
-    t_main = [main_txt.find(f"Table {n}:") for n in range(1, 10)]
+    # Main Tables 1..8 and Figures 1..3 (frozen v2.0 technical report)
+    t_main = [main_txt.find(f"Table {n}:") for n in range(1, 9)]
     assert all(i != -1 for i in t_main), f"Missing main Table caption: {t_main}"
     assert t_main == sorted(t_main), f"Main Table captions out of order: {t_main}"
 
-    f_main = [main_txt.find(f"Figure {n}:") for n in range(1, 5)]
+    f_main = [main_txt.find(f"Figure {n}:") for n in range(1, 4)]
     assert all(i != -1 for i in f_main), f"Missing main Figure caption: {f_main}"
     assert f_main == sorted(f_main), f"Main Figure captions out of order: {f_main}"
 
-    # Appendix Tables A1..A17 and Figures A1..A7
-    t_app = [app_txt.find(f"Table A{n}:") for n in range(1, 18)]
+    # Appendix Tables A1..A15 and Figures A1..A7 (frozen v2.0 technical report)
+    t_app = [app_txt.find(f"Table A{n}:") for n in range(1, 16)]
     assert all(i != -1 for i in t_app), f"Missing Appendix Table caption: {t_app}"
     assert t_app == sorted(t_app), f"Appendix Table captions out of order: {t_app}"
 
@@ -279,8 +279,8 @@ def test_paper_v2_sequential_captions_and_zero_broken_xrefs():
     assert f_app == sorted(f_app), f"Appendix Figure captions out of order: {f_app}"
 
     # Zero broken Table/Figure prose cross-references
-    valid_tables = {str(n) for n in range(1, 10)} | {f"A{n}" for n in range(1, 18)}
-    valid_figs = {str(n) for n in range(1, 5)} | {f"A{n}" for n in range(1, 8)}
+    valid_tables = {str(n) for n in range(1, 9)} | {f"A{n}" for n in range(1, 16)}
+    valid_figs = {str(n) for n in range(1, 4)} | {f"A{n}" for n in range(1, 8)}
     for p in doc.paragraphs:
         txt = p.text.strip()
         if txt.startswith(("Table ", "Figure ")):
@@ -420,9 +420,9 @@ def test_v2_figures_6_to_8_valid_pngs():
         assert len(raw) > 80_000, f"Unexpectedly small PNG: {p} ({len(raw)} bytes)"
 
 
-def test_results_readme_indexes_all_19_jsons():
+def test_results_readme_indexes_all_20_jsons():
     json_files = sorted(p.name for p in RESULTS.glob("*.json"))
-    assert len(json_files) == 19, f"Expected 19 JSON files in results/, found {len(json_files)}: {json_files}"
+    assert len(json_files) == 20, f"Expected 20 JSON files in results/, found {len(json_files)}: {json_files}"
     results_readme = (RESULTS / "README.md").read_text(encoding="utf-8")
     missing = [fn for fn in json_files if fn not in results_readme]
     assert not missing, f"Missing JSON files from results/README.md: {missing}"
@@ -445,7 +445,7 @@ def test_relative_links_and_images_resolve():
 
 def test_figures_no_duplicates_and_archive_intact():
     top_pngs = sorted(p.name for p in FIGURES.glob("*.png"))
-    assert len(top_pngs) == 9, f"Expected 9 top-level figures (fig1-fig9), got {top_pngs}"
+    assert len(top_pngs) == 10, f"Expected 10 top-level figures (fig1-fig10), got {top_pngs}"
     assert not any(n.startswith(("fig6_m7a", "fig7_m8")) for n in top_pngs), (
         f"Superseded v1.0 archive figures must live in figures/archive/: {top_pngs}"
     )
@@ -477,7 +477,8 @@ def test_citation_cff_is_v2_and_no_personal_paths():
         ".zenodo.json",
         "scripts/plot_v2_figures.py",
         "scripts/plot_exp15_figures.py",
-        "scripts/build_v21_arxiv_paper.py",
+        "scripts/plot_exp15c_figures.py",
+        "scripts/build_trajectory_jepa_arxiv.py",
         "archive/paper/build_v2_paper.py",
         ".github/ISSUE_TEMPLATE/audit_or_falsification.md",
     ):

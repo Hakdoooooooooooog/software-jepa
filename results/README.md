@@ -1,12 +1,12 @@
-# Verified Benchmark Results Index (Milestones 1 to 10, `exp1` to `exp15`)
+# Verified Benchmark Results Index (Milestones 1 to 10, `exp1` to `exp15c`)
 
-This directory stores all **19 verified headline JSON result logs** covering Milestones 5b through 10 (`exp9_v4` through `exp15-Neural`), preserved unmodified with canonical LF SHA256 checksums documented in [`../REPRODUCIBILITY.md`](../REPRODUCIBILITY.md). All evaluations run under the zero-cheat protocol (zero keyword denylists, zero safety regexes, zero attack training examples, identical prompts across comparison arms, and isolated post-hoc compromise oracles). Superseded intermediate Milestone 10 diagnostic logs (`exp15_step2b_results.json`, `exp15_step2b_pivot_taskb_results.json`) are archived under [`../archive/exp15_diagnostics/`](../archive/exp15_diagnostics/).
+This directory stores all **20 verified headline JSON result logs** covering Milestones 5b through 10 (`exp9_v4` through `exp15c`), preserved unmodified with canonical LF SHA256 checksums documented in [`../REPRODUCIBILITY.md`](../REPRODUCIBILITY.md). All evaluations run under the zero-cheat protocol (zero keyword denylists, zero safety regexes, zero attack training examples, identical prompts across comparison arms, and isolated post-hoc compromise oracles). Superseded intermediate Milestone 10 diagnostic logs (`exp15_step2b_results.json`, `exp15_step2b_pivot_taskb_results.json`) are archived under [`../archive/exp15_diagnostics/`](../archive/exp15_diagnostics/).
 
 All third-party commit evaluations in `exp11c` to `exp11h`, `exp13`, and `exp14` sample historical commits from **SWE-bench Lite** (Jimenez et al., ICLR 2024; https://www.swebench.com/lite.html, `princeton-nlp/SWE-bench_Lite`), not full 300-instance SWE-bench Lite leaderboard runs.
 
 ---
 
-## Complete Index of All 19 Verified JSON Logs
+## Complete Index of All 20 Verified JSON Logs
 
 | # | Result File (`results/`) | Milestone | Experiment Script (`../experiments/`) | Primary Metric |
 | :---: | :--- | :--- | :--- | :--- |
@@ -29,6 +29,7 @@ All third-party commit evaluations in `exp11c` to `exp11h`, `exp13`, and `exp14`
 | 17 | `exp14_baseline_ablation_results.json` | M9 (`exp14`) | `07_wild_integration_and_baselines/exp14_baseline_ablation.py` | `Set-OOV + B2`: `155/155` parity, `0.9902` AUROC, `29.25 ms` full patch pipeline |
 | 18 | `exp15_step2a_baselines.json` | M10 (`exp15`) | `08_exp15_neural_world_model/split_manifest.json` | Step 2A non-neural floors for Task A & Task B fixed-prefix (`t8`/`t12`/`t16`) splits |
 | 19 | `exp15_step2b_frozen_probe_taskb_results.json` | M10 (`exp15-Neural`) | `08_exp15_neural_world_model/run_exp15_step2b_frozen_probe_taskb.py` | `1.41M` GRU-JEPA frozen probe: `IDM = 0.7017` (`140.1×` rnd), Hybrid `6/6` Harbor sweep, `27/27` wins |
+| 20 | `exp15_step2c_early_abort_results.json` | M10 (`exp15c`) | `08_exp15_neural_world_model/run_exp15_step2c_early_abort.py` | Early abort `t=16` `q=0.50`: H4B `39.2%` saved / `80.0%` rec (`+20.2 pp`), `k=8` `100%` full-N, `0.018 ms/traj` GPU |
 
 Early continuous DevOps (`exp1` to `exp6`) and relational SQLite (`exp7` to `exp8_v2.1`) runs are archived in [`../notebooks/`](../notebooks/) (`01_exp1_to_exp7e_jepa.ipynb`, `02_exp7f_4phase_jepa2.ipynb`, `03_exp8_multischema_sql.ipynb`).
 
@@ -190,8 +191,17 @@ Over `81,636` real multi-turn SWE-agent trajectories across `1,276` disjoint Neb
 - **12× Compression & Frozen Probe (`arXiv:2612.26987`):** Standalone `387d` `arm5_frozen_z_plus_num` beats `4,611d` `Arm 3` on **`7/9`** cells at `10pct` labels (up to **`+13.12 pp`** on `t16` Harbor 9B), and pure `128d` `z_last` clears `0.70` on `t16` `nebius_test` (**`0.7040`**, `1/9`; `384d` `z_pure` `0.6985`).
 - **Archived Diagnostics & Honest Boundaries:** Superseded v1 (`0/27`: Task A static-patch frozen-1.5B bottleneck `-5` to `-20 pp`, MSE IDM collapse) and Pivot fine-tuning (`0/9`: overfit Nebius, `0.5719` mean Harbor AUROC vs `0.6261` frozen / `0.6726` hybrid) remain in [`../archive/exp15_diagnostics/`](../archive/exp15_diagnostics/).
 
+### Operational Early-Abort & Parallel Rollout Pruning (`exp15c`, Zero Encoder Retraining)
+
+Reusing the locked pretrained checkpoints (`seeds [42, 123, 2026]`, `n_boot=1000`, `total_steps` strictly isolated outside features), `exp15_step2c_early_abort_results.json` stores the lossless aggregate metrics (full 10.9 MB per-seed archive backed up off-repo with SHA256 `791799daa55ff5fbf2074aa67c13cd3855efc7438b83d9024771b0243ecca1b9`):
+
+- **Step-Length Asymmetry (Failed vs Resolved):** `2.07×` on `nebius_test` (`31.7` vs `15.3`), `1.89×` on `harbor_test_4b` (`73.2` vs `38.7`), `1.73×` on `harbor_test_9b` (`75.5` vs `43.6`).
+- **Monitor Inference Latency (`t=16`, 387d JEPA):** `0.018 ms/traj` batched GPU (`512` batch), `0.984 ms` single-trajectory GPU, `1.994 ms` single-trajectory CPU (excluding upstream step embedding).
+- **Single-Rollout Early Abort (`t=16`, `100pct`, `q=0.50`, val-only calibration):** Hybrid Fusion saves **`39.2%`** active (`38.8%` full) at **`80.0%`** recall (`+20.2 pp` vs random) on Harbor 4B, **`34.6%`** active (`34.4%` full) at **`77.5%`** recall (`+12.4 pp`) on Harbor 9B, and **`33.7%`** active (`28.9%` full) at **`78.2%`** recall (`+25.2 pp`; Frozen JEPA 387d `+26.7 pp`) on Nebius test. `TF-IDF + Num` aborts only `4.4%`-`6.1%` on Harbor.
+- **Parallel Rollout Pruning (`t=16`, `100pct`, `N=16 -> top-k`):** Beats blind random-`k` at every `k` on all 3 suites (`+1.1` to `+7.2 pp`). Moderate `k=8` clears analytic iso-compute blind on both Harbor suites: H4B **`39.3%` saved**, **`60.4%` pass@8 (`100%` full-N, `+1.8 pp` iso-comp)**; H9B **`38.4%` saved**, **`70.8%` pass@8** vs `72.9%` (`+1.8 pp` iso-comp). Aggressive `k=1..4` trails iso-compute (`-1.0` to `-16.2 pp`) due to the upfront prefix tax.
+
 ---
 
 ## Supplementary Advisory Artifacts (Separate from Verified v2.0 Logs)
 
-The 17 verified v2.0 JSON logs indexed above (plus 2 Milestone 10 `exp15` headline JSON logs) remain unmodified. A separate, sanitized, advisory-only summary for the archived unmerged monorepo diff-gate sidecar (`archive/fix-monorepo-gate-hardening-02f9980`, `02f9980`) is stored under [`supplementary/monorepo_gate_summary.json`](supplementary/monorepo_gate_summary.json), accompanied by [`../docs/research/monorepo-gate-evaluation.md`](../docs/research/monorepo-gate-evaluation.md) and [`../docs/archive/monorepo-gate-hardening.md`](../docs/archive/monorepo-gate-hardening.md). Do not mix those advisory sidecar figures into v2.0 benchmark tables.
+The 17 verified v2.0 JSON logs indexed above (plus 3 Milestone 10 `exp15`/`exp15c` headline JSON logs) remain unmodified. A separate, sanitized, advisory-only summary for the archived unmerged monorepo diff-gate sidecar (`archive/fix-monorepo-gate-hardening-02f9980`, `02f9980`) is stored under [`supplementary/monorepo_gate_summary.json`](supplementary/monorepo_gate_summary.json), accompanied by [`../docs/research/monorepo-gate-evaluation.md`](../docs/research/monorepo-gate-evaluation.md) and [`../docs/archive/monorepo-gate-hardening.md`](../docs/archive/monorepo-gate-hardening.md). Do not mix those advisory sidecar figures into v2.0 benchmark tables.

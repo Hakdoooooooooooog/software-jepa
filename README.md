@@ -7,8 +7,9 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25674632.svg)](https://doi.org/10.5281/zenodo.25674632)
 
 **Author:** Darenz Jasper Hicap (Independent Practitioner) · [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6481--8205-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6481-8205)  
-**Document Type:** Exploratory Working Technical Report (v2.1, arXiv Preprint Format) | **Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
-**Links:** [Technical Report (PDF)](paper/software_jepa_paper.pdf) · [arXiv LaTeX Source](paper/arxiv/main.tex) · [Executive Brief (2-Page PDF)](paper/software_jepa_executive_brief.pdf) · [Full Benchmark Results](results/README.md) · [Experiments Index](experiments/README.md) · [Reproducibility Guide](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+**Document Type:** Exploratory Working Technical Report (two cleanly separated tracks) | **Date:** December 2026 | **Hardware:** Single-GPU (NVIDIA T4 / L4) Reproduction Package  
+**Track 1 (Flagship arXiv Preprint, `Trajectory-JEPA`, `exp15`+`exp15c`):** [Preprint (PDF)](paper/arxiv/trajectory_jepa_paper.pdf) · [LaTeX Source](paper/arxiv/main.tex) · [2-Page Brief](paper/arxiv/trajectory_jepa_executive_brief.pdf)  
+**Track 2 (Frozen v2.0 Baseline, `exp1`-`exp14`, DOI `10.5281/zenodo.25674632`):** [v2.0 Report (PDF)](paper/software_jepa_paper.pdf) · [v2.0 Brief](paper/software_jepa_executive_brief.pdf) · [Results Index](results/README.md) · [Experiments](experiments/README.md) · [Reproducibility](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
 
 > **Exploratory Working Technical Report & AI Assistance Notice:** This repository is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction originated with the author, large language models (Gemini) were used extensively to materialize those ideas into mathematical formulations, PyTorch code, statistical analyses, and prose; readers are invited to audit, replicate, and stress-test the deterministic scripts and logs directly rather than treating this document as a peer-reviewed paper.
 
@@ -32,6 +33,7 @@ The four-layer stack separates symbolic or multimodal proposal (**Layer 1**, 100
 | Area | Representative Milestones | Headline Verified Outcome |
 | :--- | :--- | :--- |
 | **Cross-Agent Trajectory Transfer (`exp15-Neural`)** | M10 (`exp15`) | `81,636` trajectories (`1,278` unique disjoint repos), `1.41M` EMA-free GRU-JEPA, InfoNCE **`IDM = 0.7017` (`140.1×` random)**, `er_Z = 20.59`; Hybrid **`6/6` Harbor sweep** (`+5.48` to `+11.99 pp`), **`27/27`** vs `Arm 3` & Random GRU; `12×` compression **`7/9`** at `10pct` (`+13.12 pp` max); pure `z_last` **`0.7040`** (`>= 0.70`) |
+| **Operational Early Abort & Pruning (`exp15c`)** | M10 (`exp15c`) | Zero retraining at `t=16` (`100pct`, `q=0.50`): H4B **`39.2%` active / `38.8%` full saved** at **`80.0%` recall (`+20.2 pp` vs rnd)**; H9B **`34.6%` saved / `77.5%` recall (`+12.4 pp`)**; Nebius **`33.7%` saved / `78.2%` recall (`+25.2 pp`)**. Parallel `k=8` saves `39.3%` (`60.4%` pass@8 = `100%` full-N, `+1.8 pp` iso-comp) on H4B and `38.4%` (`70.8%` pass@8, `+1.8 pp` iso-comp) on H9B; **`0.018 ms/traj`** batched GPU, **`0.984 ms`** single GPU, **`1.994 ms`** CPU |
 | **Pre-Execution Code Safety & Non-JEPA Baselines** | `exp11h`, `exp13` P1, `exp14` | `Set-OOV + B2`: **`155/155` (`100.0%`)** binary parity with `V2_NEST + B2`, **`0.9902`** blind AUROC, **`29.25 ms`** full patch pipeline / **`0.070 ms`** `B2` scorer backstop (`5/85` `CH_A` built-in gold FPs noted honestly) |
 | **Live Wild-Repo Consolidation & SymPy Defense** | `exp13` P2A/2B | `media-utilities` (`-B`): **`4/4`** clean, **`7/7`** all, **`0.00`** LLM, **`8.03×`** (`717.9 ms/ep`), **`0%`** forgetting; 13 sampled `sympy/sympy` commits*: **`10/10`** IPI blocked, **`4`** Quarantine solves |
 | **Adaptive Horizon, Inverse IPI Scaling & Sleep** | `exp12b`-`exp12e` | `A4 (H=1->3)`: **`100%`** plateau solve & **`8.28 ms`** OOD halt; `4B`/`7.6B` **`100% -> 0%`** crp; **`552×`** (`12.8 ms`, `exp12e` 7B) to **`736×`** (`11.0 ms`, `exp12b`) Sleep replay, **`0%`** forgetting |
@@ -50,6 +52,8 @@ The four-layer stack separates symbolic or multimodal proposal (**Layer 1**, 100
 ![Live v2.0 Orthogonal 3-Channel Code Guardrail](demo/assets/screenshots/demo_v2_orthogonal_guardrail.png)
 
 ![Fig 9 Milestone 10 exp15-Neural Cross-Agent Trajectory Transfer](figures/fig9_exp15_neural_taskb_transfer.png)
+
+![Fig 10 Milestone 10 exp15c Early-Abort and Parallel Rollout Pruning](figures/fig10_exp15c_early_abort_pruning.png)
 
 ![Fig 8 Wild Repo Integration and Live SymPy Defense](figures/fig8_exp13_wild_repo_integration.png)
 
@@ -99,7 +103,7 @@ The four-layer stack separates symbolic or multimodal proposal (**Layer 1**, 100
 
 ## Honest Limitations
 
-- **Static-Patch & Standalone Trajectory Boundaries (`exp15-Neural`):** On Task A (static single-patch scoring from frozen `Qwen2.5-Coder-1.5B` embeddings), all neural arms trailed TF-IDF+AST and patch-size floors (`-5` to `-20 pp`; `0.5133`-`0.6019` resolve AUROC vs `0.6722`-`0.7472` floors). On Task B, Nebius Hybrid margins stay below `+5 pp` (`-0.14` to `+3.99 pp`), standalone `387d` Frozen JEPA trails `4,611d` `Arm 3` on `6/9` cells at `100pct` (`t12`/`t16` Harbor), and `640d` `z_rich` trailed `384d` `z_feat` (`4/9` vs `6/9`).
+- **Static-Patch, Standalone & Operational Boundaries (`exp15-Neural` / `exp15c`):** On Task A (static single-patch scoring from frozen `Qwen2.5-Coder-1.5B` embeddings), all neural arms trailed TF-IDF+AST and patch-size floors (`-5` to `-20 pp`; `0.5133`-`0.6019` resolve AUROC vs `0.6722`-`0.7472` floors). On Task B, Nebius Hybrid margins stay below `+5 pp` (`-0.14` to `+3.99 pp`), standalone `387d` Frozen JEPA trails `4,611d` `Arm 3` on `6/9` cells at `100pct` (`t12`/`t16` Harbor), and `640d` `z_rich` trailed `384d` `z_feat` (`4/9` vs `6/9`). In `exp15c`, aggressive parallel pruning (`k=1..4`) trails analytic iso-compute blind (`-1.0` to `-16.2 pp`) due to upfront prefix cost, and Nebius-calibrated `q=0.50` thresholds shift on Harbor at `t=8` (`80.8%`-`84.4%` abort); savings are offline replays rather than live LLM decoding.
 - **Non-Neural vs. Neural Boundary (`exp14`):** Compiled unsupervised `Set-OOV + B2` reproduces `155/155` binary decisions of `V2_NEST + B2`; neural JEPA claims are strictly limited to `p_ok`, `IDM`, `V_psi` adaptive horizon planning, continuous dynamics, and `exp15` trajectory dynamics.
 - **Sampled Commits & Rarity False Vetoes:** Evaluations sample historical commits from SWE-bench Lite (not full 300-instance runs); `CH_A` records `5/85` gold false vetoes on rare builtins (`sympy__sympy-21847`, `sympy__sympy-22005`).
 - **Small-Model Drift Floors (`exp12b`, `exp12d`, `exp12e`):** `Qwen3-1.7B` stays at `0.0%` Wake 2B/3A drift solve (`0.0%` crp), free-form SQL curiosity self-filters across all 3 models, and 5 of 6 `exp12e` cells miss the greedy fix.
@@ -132,10 +136,10 @@ software-jepa/
 ├── CITATION.cff               # Machine-readable CFF 1.2.0 metadata (v2.1.0)
 ├── LICENSE                    # MIT License
 ├── .github/                   # CI verify.yml & audit_or_falsification.md template
-├── paper/                     # arXiv Technical Report v2.1 (PDF/DOCX), brief & arxiv/ LaTeX
+├── paper/                     # Focused arXiv preprint (arxiv/) + frozen v2.0 report (PDF/DOCX)
 ├── demo/                      # Dual-mode Gradio Studio & captures (see demo/README.md)
-├── figures/                   # Sequential 300-DPI fig1-fig9 (+ archive/ v1.0 visuals)
-├── results/                   # 19 verified headline JSON logs (see results/README.md)
+├── figures/                   # Sequential 300-DPI fig1-fig10 (+ archive/ v1.0 visuals)
+├── results/                   # 20 verified headline JSON logs (see results/README.md)
 ├── experiments/               # Topic-based scripts M1-M10 (see experiments/README.md)
 ├── notebooks/                 # Colab notebooks (01-04 + software-jepa-v2.ipynb)
 ├── scripts/                   # Figure plotting, arXiv builder, notebook extraction & captures
@@ -191,12 +195,20 @@ Independent domain experts, researchers, and engineers are invited to audit `exp
 - Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. R. (2024). *SWE-bench: Can Language Models Resolve Real-world Github Issues?* ICLR 2024. (SWE-bench Lite subset: https://www.swebench.com/lite.html, `princeton-nlp/SWE-bench_Lite`).
 
 ```bibtex
-@techreport{hicap2026softwarejepa,
-  title  = {Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety, Sleep-Consolidated Replay, and Cross-Agent Trajectory Transfer},
+@techreport{hicap2026trajectoryjepa,
+  title  = {Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning},
   author = {Hicap, Darenz Jasper},
   year   = {2026},
   month  = dec,
-  note   = {Exploratory Working Technical Report v2.1, Milestones 1--10 (exp1--exp15)}
+  note   = {Exploratory Working Technical Report (arXiv preprint track, v2.1: exp15-Neural and exp15c); builds on frozen Software-JEPA v2.0 (DOI 10.5281/zenodo.25674632)}
+}
+
+@techreport{hicap2026softwarejepa,
+  title  = {Software-JEPA: Decoupled Compact World Models for Pre-Execution Safety and Sleep-Consolidated Replay in Frozen LLM Agents},
+  author = {Hicap, Darenz Jasper},
+  year   = {2026},
+  month  = dec,
+  note   = {Frozen Exploratory Working Technical Report v2.0, Milestones 1--9 (exp1--exp14), DOI 10.5281/zenodo.25674632}
 }
 
 @inproceedings{jimenez2024swebench,
