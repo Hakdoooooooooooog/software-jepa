@@ -129,7 +129,7 @@ def plot_fig10_exp15c(rep: dict, out_path: Path):
             ax.legend(loc="lower left", fontsize=6.0, ncol=1, framealpha=0.92)
 
     # ------------------------------------------------------------------
-    # Panels (b1, b2): Parallel Rollout Pruning (t=16, N=16 -> top-k)
+    # Panels (b1, b2): Parallel Rollout Pruning (t=16, eligible tasks)
     # ------------------------------------------------------------------
     ks = ["k1", "k2", "k4", "k8"]
     prune_specs = [
@@ -139,14 +139,14 @@ def plot_fig10_exp15c(rep: dict, out_path: Path):
         ("arm4_random_gru_plus_num", "Random GRU (387d)", SLATE, "x", "--", 1.3),
     ]
     for ax, sp, title in [
-        (ax_pr_4b, "harbor_test_4b", "(b) Parallel Pruning: Harbor 4B (t=16, N=16)"),
-        (ax_pr_9b, "harbor_test_9b", "Harbor 9B (t=16, N=16)"),
+        (ax_pr_4b, "harbor_test_4b", "(b) Harbor 4B (48 tasks, mean N=15.44)"),
+        (ax_pr_9b, "harbor_test_9b", "Harbor 9B (48 tasks, mean N=15.79)"),
     ]:
         hy_pk = agg_b["arm5_hybrid_fusion"]["pruning"]["t16"]["splits"][sp]["by_k"]
         full_pass = _m(agg_b["arm5_hybrid_fusion"]["pruning"]["t16"]["splits"][sp]["full_n_pass_pct"])
         cx_ref = [_m(hy_pk[k]["compute_frac_pct"]) for k in ks] + [100.0]
         iso_ref = [_m(hy_pk[k]["blind_iso_compute_pct"]) for k in ks] + [full_pass]
-        ax.plot(cx_ref, iso_ref, color=RED, linestyle="--", linewidth=1.25, label="Blind Iso-Compute", zorder=2)
+        ax.plot(cx_ref, iso_ref, color=RED, linestyle="--", linewidth=1.25, label="Blind (est. step budget)", zorder=2)
         ax.axhline(full_pass, color="#777777", linestyle=":", linewidth=1.0, label=f"Full-N Pass ({full_pass:.1f}%)", zorder=1)
 
         for akey, alabel, col, mk, ls, lw in prune_specs:
@@ -167,7 +167,7 @@ def plot_fig10_exp15c(rep: dict, out_path: Path):
         ax.set_ylabel("Task Pass@k (%)")
         ax.set_xlim(28, 105)
         if ax is ax_pr_9b:
-            ax.set_xlabel("Compute Budget Used (% of Full-N Steps)")
+            ax.set_xlabel("Steps used (% of all active rollouts)")
         ax.grid(True, linestyle="--", alpha=0.35, color="#AAAAAA")
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
@@ -205,7 +205,7 @@ def plot_fig10_exp15c(rep: dict, out_path: Path):
         lat_lines.append(f"GPU single-traj:   {lat['jepa_387_gpu_single_ms']:.3f} ms")
     if "jepa_387_cpu_single_ms" in lat:
         lat_lines.append(f"CPU single-traj:   {lat['jepa_387_cpu_single_ms']:.3f} ms")
-    lat_lines.append("Zero encoder retraining; L4 CUDA")
+    lat_lines.append("Precomputed Qwen inputs, L4 GPU")
 
     ax_asym.text(
         0.04, 0.97, "\n".join(lat_lines),
@@ -215,7 +215,7 @@ def plot_fig10_exp15c(rep: dict, out_path: Path):
         zorder=5,
     )
 
-    ax_asym.set_title("(c) Episode Step-Length Asymmetry\n& Sub-ms Monitor Latency", fontsize=9.5)
+    ax_asym.set_title("(c) Episode Step-Length Asymmetry\n& GRU + probe timing only", fontsize=9.5)
     ax_asym.set_xticks(xc)
     ax_asym.set_xticklabels([lbl for _, lbl in split_order], fontsize=7.8)
     ax_asym.set_ylabel("Mean Total Steps per Episode")

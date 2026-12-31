@@ -15,7 +15,7 @@ Select all categories that apply:
 
 ## Target File(s) and Line Reference(s)
 
-Specify exact paths and line ranges (for example, `experiments/07_wild_integration_and_baselines/exp14_baseline_ablation.py#L120-L160` or `results/exp13_wild_swebench_palace_results.json`):
+Specify exact paths and line ranges (for example, `experiments/08_exp15_neural_world_model/paired_probe.py#L120-L160` or `results/exp15_step2c_early_abort_results.json`):
 
 ```text
 

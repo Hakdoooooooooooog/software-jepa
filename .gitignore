@@ -11,3 +11,9 @@ venv/
 results/tier1_10seed/
 results/tier2_3seed/
 *.gdoc
+
+# Local study inputs, cached embeddings and prediction files
+/data/
+/checkpoints_frozen_probe/
+*.npz
+/paired/

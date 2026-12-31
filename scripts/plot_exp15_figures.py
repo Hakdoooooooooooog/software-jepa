@@ -129,7 +129,7 @@ def plot_fig9_exp15(s2a: dict, fp: dict, pv: dict, v1: dict, out_path: Path):
         if fp["falsification"]["verdicts_by_arm"]["arm5_hybrid_fusion"]["task_b"][t][s]["pass"]
     )
     callout_a = (
-        f"Hybrid sweeps {hy_pass}/6 cross-agent Harbor cells\n"
+        f"Hybrid meets the target in {hy_pass}/6 cross-agent Harbor cells\n"
         f"(+{min(hy_excess):.2f} to +{max(hy_excess):.2f} pp over Step 2A floor; 3 seeds)"
     )
     axA.text(
@@ -150,7 +150,7 @@ def plot_fig9_exp15(s2a: dict, fp: dict, pv: dict, v1: dict, out_path: Path):
     axA.legend(loc="upper center", bbox_to_anchor=(0.50, 0.875), ncol=2, fontsize=6.4, framealpha=0.95)
 
     # ------------------------------------------------------------------
-    # Panel (b): Causal Pretraining, Fusion & Low-Label Compression Deltas
+    # Panel (b): Pretraining, Fusion & Low-Label Compression Deltas
     # ------------------------------------------------------------------
     budgets = ["10pct", "25pct", "100pct"]
     bud_labels = ["10% Labels\n(2,298 t16)", "25% Labels\n(6,035 t16)", "100% Labels\n(24,317 t16)"]
@@ -224,7 +224,7 @@ def plot_fig9_exp15(s2a: dict, fp: dict, pv: dict, v1: dict, out_path: Path):
         zorder=5,
     )
 
-    axB.set_title("(b) Causal, Fusion & 12x Compression Deltas")
+    axB.set_title("(b) AUROC differences by label budget")
     axB.set_xticks(xb)
     axB.set_xticklabels(bud_labels, fontsize=7.9)
     axB.set_ylabel("AUROC Delta (percentage points)")

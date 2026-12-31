@@ -1,13 +1,11 @@
 cff-version: 1.2.0
-message: "If you use Trajectory-JEPA, Software-JEPA v2.0, or its benchmark artifacts, please cite this exploratory working technical report."
-title: "Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning"
+message: "Cite this preprint for Trajectory-JEPA. For archived work use the original v2.0 citation."
+title: "Trajectory-JEPA: Self-Supervised Representations for Early Coding-Agent Success Prediction"
 type: software
-version: "2.1.0"
-date-released: "2026-12-31"
-doi: "10.5281/zenodo.25674632"
+version: "3.0.0"
 license: MIT
 repository-code: "https://github.com/Hakdoooooooooooog/software-jepa"
-abstract: "Trajectory-JEPA (v2.1, exp15-Neural and exp15c) trains an EMA-free 1,414,114-parameter causal GRU-JEPA world model over 81,636 coding-agent trajectories across 1,278 unique disjoint repositories using frozen Qwen2.5-Coder-1.5B features, InfoNCE inverse dynamics (IDM 0.7017, 140.1x random), and normalized SIGReg, delivering 6/6 cross-agent Harbor transfer, 27/27 causal and fusion wins, 7/9 low-label 12x compression wins, pure z_last 0.7040 AUROC, and val-calibrated early-abort and parallel rollout pruning at sub-millisecond GPU latency. Builds on the frozen Software-JEPA v2.0 baseline (exp1-exp14, DOI 10.5281/zenodo.25674632)."
+abstract: "A frozen trajectory encoder improves mean coding-agent success prediction over pooled Qwen features in 27 overlapping settings. Training uses 46,481 of 81,636 trajectories. Offline pruning ties raw Qwen on Harbor pass@8. Live cost savings remain unmeasured."
 authors:
   - family-names: "Hicap"
     given-names: "Darenz Jasper"
@@ -25,14 +23,14 @@ keywords:
   - swe-bench-lite
 preferred-citation:
   type: report
-  title: "Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning"
+  title: "Trajectory-JEPA: Self-Supervised Representations for Early Coding-Agent Success Prediction"
   authors:
     - family-names: "Hicap"
       given-names: "Darenz Jasper"
       orcid: "https://orcid.org/0009-0000-6481-8205"
-  year: 2026
-  month: 12
-  notes: "Exploratory Working Technical Report (arXiv preprint track), v2.1 (exp15-Neural and exp15c); frozen v2.0 baseline exp1--exp14 archived at DOI 10.5281/zenodo.25674632"
+  year: 2027
+  month: 1
+  notes: "Exploratory Working Technical Report (arXiv preprint track), v3.0 (exp15-Neural and exp15c); frozen v2.0 baseline exp1--exp14 archived at DOI 10.5281/zenodo.25674632"
 references:
   - type: conference-paper
     title: "SWE-bench: Can Language Models Resolve Real-world Github Issues?"

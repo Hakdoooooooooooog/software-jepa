@@ -4,28 +4,29 @@
 \graphicspath{{../../figures/}}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 
-\title{\textbf{Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning}}
+\title{\textbf{Trajectory-JEPA: Self-Supervised Representations for Early Coding-Agent Success Prediction}}
 \author{Darenz Jasper Hicap\\Independent Practitioner\\ORCID: \href{https://orcid.org/0009-0000-6481-8205}{0009-0000-6481-8205}}
-\date{December 2026 \quad (Exploratory Working Technical Report, v2.1)}
+\date{January 2027 \quad (Exploratory Working Technical Report, v3.0)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Multi-turn software engineering agents spend substantial inference compute executing long failing trajectories before final test evaluation. Failed episodes average 31.7 to 75.5 action turns compared to 15.3 to 43.6 turns for resolved episodes (1.73$\times$ to 2.07$\times$ asymmetry). This paper introduces \textbf{Trajectory-JEPA}, an EMA-free 1,414,114-parameter causal GRU-JEPA world model trained over 81,636 coding-agent trajectories spanning 1,278 unique repository-disjoint GitHub repositories using frozen \texttt{Qwen2.5-Coder-1.5B} step embeddings, symmetric InfoNCE inverse dynamics, normalized Epps-Pulley SIGReg, and unnormalized latent projections. Across three locked seeds, dynamics-first pretraining rescues inverse-dynamics action retrieval to 0.7017 (140.1$\times$ random, versus 0.0066 for a random GRU and 0.0046 for collapsed MSE pretraining) with effective rank $\mathrm{er}_Z=20.59$. Under a frozen linear probe with zero encoder retraining, hybrid latent-plus-raw fusion clears 6/9 preregistered target checks (floor $+ 0.05$ AUROC), sweeping 6/6 cross-agent Harbor 4B/9B cells (+5.48 to +11.99~pp over non-neural baselines). Across 27 (budget $\times$ horizon $\times$ split) cells, frozen JEPA beats random GRU on 27/27 cells and hybrid fusion beats raw 4,611d embeddings on 27/27 cells. At 10\% labels, the 12$\times$-compressed 387d probe beats 4,611d raw embeddings on 7/9 cells (up to +13.12~pp), and pure 128d $z_{\mathrm{last}}$ reaches 0.7040 AUROC on $t=16$ Nebius test. Operational evaluation (\texttt{exp15c}) translates these causal scores into validation-calibrated early-abort and parallel rollout pruning at 0.018~ms/trajectory batched GPU latency (0.984~ms single-trajectory GPU; 1.994~ms CPU). All scripts, checksums, and honest negative boundaries are released for independent audit.
+Can the first few actions of a coding agent predict whether it will resolve an issue? Trajectory-JEPA learns a recurrent representation from frozen Qwen embeddings using 46,481 training trajectories in a corpus of 81,636. Frozen linear probes use only the first 8, 12 or 16 actions. Adding the learned representation to pooled Qwen features raises mean AUROC by 0.38 to 2.46 points across 27 overlapping combinations of label budget, horizon and test suite. The gain is positive in 72 of 81 individual seed comparisons. Both held-out Harbor agents share 50 tasks from two repositories. In offline replay at step 16, keeping eight active attempts yields identical task success for raw Qwen and the combined model on both suites. The results support a modest ranking benefit. Step counts estimate potential savings only. Live token and GPU costs remain unmeasured, and probe timings exclude Qwen embedding extraction.
 \end{abstract}
 
 \section{Introduction}
-Modern coding agents powered by large language models iterate through dozens of shell, edit, and test turns per GitHub issue. When an attempt stalls or diverges, running the trajectory to its turn cap wastes wall-clock latency and token budget without improving patch resolution. Monitoring trajectories strictly from early prefixes ($t \in \{8, 12, 16\}$ action turns) enables two high-leverage runtime interventions: halting doomed single rollouts early and pruning unpromising candidates inside parallel best-of-$N$ sampling.
+Modern coding agents powered by large language models iterate through dozens of shell, edit, and test turns per GitHub issue. When an attempt stalls or diverges, running the trajectory to its turn cap wastes wall-clock latency and token budget without improving patch resolution. Monitoring trajectories strictly from early prefixes ($t \in \{8, 12, 16\}$ action turns) enables two high-leverage runtime interventions: halting low-scoring single rollouts early and pruning unpromising candidates inside parallel best-of-$N$ sampling.
 
+\subsection{Related work}
 Prior work on Joint-Embedding Predictive Architectures (JEPAs) demonstrates strong self-supervised representations for vision and video \citep{assran2023ijepa,assran2025vjepa2,balestriero2025lejepa,maes2026leworldmodel}, yet two critical questions arise when transferring JEPA to discrete, symbolic coding-agent trajectories. First, recent theoretical analysis warns that pure predictive objectives can satisfy global optimality while remaining uninformative for downstream discrimination \citep{chen2026jepa_impossibility}, motivating explicit inverse-dynamics grounding and empirical probes on unaugmented latent vectors. Second, end-to-end fine-tuning of sequence encoders over abundant in-distribution logs risks overfitting repository-specific artifacts and degrading cross-agent generalization.
 
-This study builds on the frozen exploratory runtime context of Software-JEPA v2.0 (DOI \texttt{10.5281/zenodo.25674632}) but focuses strictly on large-scale neural trajectory modeling (\texttt{exp15-Neural}) and operational compute pruning (\texttt{exp15c}). Four concrete contributions are presented:
+The central question is whether a learned summary of past actions improves success prediction beyond a strong probe on the same frozen language-model inputs. Four comparisons guide the analysis.
 \begin{enumerate}
   \item \textbf{Collapse-free trajectory pretraining:} A 1.41M-parameter EMA-free causal GRU-JEPA trained on frozen \texttt{Qwen2.5-Coder-1.5B} step embeddings using symmetric InfoNCE inverse dynamics, normalized Epps-Pulley SIGReg, and an unnormalized latent projector.
   \item \textbf{Zero-retraining cross-agent monitoring:} Three-seed, repository-disjoint evaluation across 81,636 trajectories (1,278 unique repositories) transferring from Nebius SWE-agent logs to unseen Harbor Qwen3-4B and Qwen3-9B agents without touching future turns or \texttt{total\_steps}.
   \item \textbf{Theoretical and compression diagnostics:} Direct empirical probing of pure 128d $z_{\mathrm{last}}$ and 384d pooled latents against the 0.70 threshold motivated by \citet{chen2026jepa_impossibility}, alongside 12$\times$-compressed low-label comparisons (387d vs.\ 4,611d raw features).
-  \item \textbf{Closing-the-loop operational evaluation (\texttt{exp15c}):} Validation-calibrated early-abort Pareto frontiers, parallel rollout pruning against exact hypergeometric iso-compute random baselines, step-length asymmetry analysis, and sub-millisecond inference latency measurements.
+  \item \textbf{Offline policy evaluation.} Compare early stopping and rollout selection with raw features and random selection under action-step budgets.
 \end{enumerate}
 
 \section{Method}
@@ -53,7 +54,7 @@ Pretraining runs strictly on unlabeled \texttt{nebius\_train} transitions for 12
 \end{itemize}
 
 \subsection{Validation-Calibrated Early-Abort and Parallel Rollout Pruning}
-To evaluate whether causal prefix scores save real inference steps without peeking at test labels, \texttt{exp15c} freezes the locked pretrained encoders from \texttt{exp15-Neural} (zero retraining) and defines two operational policies:
+Offline replay estimates how many recorded actions two policies could avoid. The observed suffix is charged in full for each continued attempt. No agent is rerun.
 
 \textbf{Policy 1 (Single-Rollout Early Abort).} For validation quantile $q \in \{0.20, 0.30, 0.40, 0.50, 0.60, 0.70\}$, threshold $\tau_q = Q_q(\{s(x)\}_{x \in \mathcal{D}_{\mathrm{val}}})$ is computed exclusively on \texttt{nebius\_val}. Any active test episode with $s(x) < \tau_q$ halts at turn $t$, paying $t$ steps instead of $T$. Active-pool step savings and resolve recall retained are:
 \begin{equation}
@@ -69,7 +70,7 @@ p_{\mathrm{blind}}(n, r, k) = 1 - \frac{\binom{n-r}{k}}{\binom{n}{k}}, \qquad
 m_{\mathrm{eff}} = \frac{C_{\mathrm{exec}}/|\mathcal{T}|}{\bar{T}}.
 \label{eq:prune}
 \end{equation}
-Confidence intervals (95\%) use 1,000 task-clustered bootstrap resamples.
+Blind random selection at a fixed count has an exact hypergeometric expectation. The step-matched comparison interpolates this curve using average rollout length. It approximates equal cost when lengths and available rollout counts vary across tasks.
 
 \section{Experimental Setup}
 \subsection{Dataset, Repository-Disjoint Splits, and Cross-Agent Transfer}
@@ -98,15 +99,15 @@ Total (unique repos / inst.) & 81,636 & 1,278 & 3,641* & 14,083 & 17.3 \\
 
 Label-efficiency experiments restrict supervised probe fitting strictly by task cluster: at $t=16$, \texttt{10pct} contains 2,298 labeled episodes (213 tasks), \texttt{25pct} contains 6,035 (537 tasks), and \texttt{100pct} contains 24,317 (2144 tasks). All headline experiments execute across 3 locked seeds (\texttt{42, 123, 2026}) on a single NVIDIA L4 GPU (24~GB VRAM) with $n_{\mathrm{boot}}=1{,}000$.
 
-\subsection{Evaluation Arms and Preregistered Falsification Floor}
-The monitoring ladder compares six strictly causal arms: (1) Step 2A non-neural floor (\texttt{TF-IDF + numeric} and prefix-counter baselines recorded prior to neural runs), (2) \texttt{Arm 3 Raw} (4,611d raw Qwen step/issue + 3 prefix scalars), (3) \texttt{Arm 4 Random GRU} (387d untrained encoder with identical architecture and parameter count), (4) \texttt{Pivot FT} (end-to-end supervised fine-tuning diagnostic), (5) \texttt{Frozen JEPA} (387d frozen pretrained latent summary + 3 scalars), and (6) \texttt{Hybrid Fusion} (4,995d frozen JEPA + raw Qwen). A preregistered target check passes if a neural arm exceeds the best Step 2A non-neural floor by at least $+0.05$ AUROC ($+5.0$~pp).
+\subsection{Evaluation Arms and Reference Falsification Floor}
+The study compares six methods using prefix information: (1) Step 2A non-neural floor (\texttt{TF-IDF + numeric} and prefix-counter baselines recorded prior to neural runs), (2) \texttt{Arm 3 Raw} (4,611d raw Qwen step/issue + 3 prefix scalars), (3) \texttt{Arm 4 Random GRU} (387d untrained encoder with identical architecture and parameter count), (4) \texttt{Pivot FT} (end-to-end supervised fine-tuning diagnostic), (5) \texttt{Frozen JEPA} (387d frozen pretrained latent summary + 3 scalars), and (6) \texttt{Hybrid Fusion} (4,995d frozen JEPA + raw Qwen). A reference target check passes if a neural arm exceeds the best Step 2A non-neural floor by at least $+0.05$ AUROC ($+5.0$~pp).
 
-\section{Representation Rescue and Cross-Agent Monitoring Results}
+\section{Early success prediction across agents}
 \subsection{Dynamics Rescue vs.\ Collapsed MSE and Random Encoders}
-Replacing MSE inverse-dynamics regression with symmetric InfoNCE IDM and normalized Epps-Pulley SIGReg resolves representation collapse completely. On \texttt{nebius\_val} (256 trajectories, 2,994 transitions), top-1 IDM action retrieval jumps from 0.0046 (v1 MSE collapse) and 0.0066 (untrained GRU, 1.31$\times$ random) to \textbf{0.7017} (140.1$\times$ random baseline 0.0050). Effective ranks confirm rich, non-collapsed geometry across all four subspaces: $\mathrm{er}_H = 27.92$, $\mathrm{er}_Z = 20.59$, $\mathrm{er}_R = 14.99$, and $\mathrm{er}_A = 22.28$.
+Replacing MSE inverse-dynamics regression with symmetric InfoNCE IDM and normalized Epps-Pulley SIGReg improves held-out retrieval. On \texttt{nebius\_val} (256 trajectories, 2,994 transitions), top-1 IDM action retrieval jumps from 0.0046 (v1 MSE collapse) and 0.0066 (untrained GRU, 1.31$\times$ random) to \textbf{0.7017} (140.1$\times$ random baseline 0.0050). Effective ranks confirm rich, non-collapsed geometry across all four subspaces: $\mathrm{er}_H = 27.92$, $\mathrm{er}_Z = 20.59$, $\mathrm{er}_R = 14.99$, and $\mathrm{er}_A = 22.28$.
 
 \subsection{Headline 100\% Budget Monitoring and Cross-Agent Transfer}
-Table~\ref{tab:taskb100} reports 3-seed mean AUROC at \texttt{100pct} label budget. Hybrid fusion clears 6/9 preregistered target checks, sweeping \textbf{6/6 cross-agent Harbor cells} (+5.48 to +11.99~pp above the Step 2A floor), whereas raw \texttt{Arm 3} alone passes 5/9. On the 6-cell Harbor mean, a clear diagnostic ladder separates representation quality: v1 collapsed Arm 4 (0.5000) $<$ Random GRU (0.5399) $<$ end-to-end Pivot fine-tuning (0.5719) $<$ Frozen JEPA (0.6261) $<$ Arm 3 Raw (0.6590) $<$ Hybrid Fusion (\textbf{0.6726}). Notably, freezing the JEPA encoder outperforms supervised fine-tuning on 8/9 cells, demonstrating that end-to-end adaptation over Nebius logs degrades transfer to distinct Harbor agents.
+Table 2 compares Hybrid directly with raw Qwen. At step 16 the respective AUROCs are 0.7152 versus 0.7038 on Nebius, 0.7310 versus 0.7237 on Harbor 4B and 0.6719 versus 0.6635 on Harbor 9B. The corresponding gains are 1.14, 0.72 and 0.84 AUROC points, with sample standard deviations across seeds of 0.38, 0.27 and 0.64 points. The separate five-point threshold over classical features is reached in 6/6 Harbor comparisons and none on Nebius. Raw Qwen already meets five of the six Harbor targets.
 
 \begin{table}[ht]
 \centering
@@ -115,41 +116,43 @@ Table~\ref{tab:taskb100} reports 3-seed mean AUROC at \texttt{100pct} label budg
 \small
 \begin{tabular}{llrrrrrrr}
 \toprule
-$t$ & Split & Floor & Rnd GRU & Arm 3 Raw & Frozen JEPA & Hybrid & Hyb$-$Floor (pp) & Target \\
+$t$ & Split & Floor & Rnd GRU & Arm 3 Raw & Frozen JEPA & Hybrid & Hyb$-$Raw (pp) & Target \\
 \midrule
-t8 & Nebius Test & 0.6754 & 0.6218 & 0.6527 & 0.6704 & \textbf{0.6740} & -0.14 & FAIL \\
-t8 & Harbor 4B & 0.5945 & 0.5264 & 0.6332 & 0.6278 & \textbf{0.6493} & +5.48 & PASS \\
-t8 & Harbor 9B & 0.5458 & 0.5389 & 0.6158 & 0.6368 & \textbf{0.6404} & +9.46 & PASS \\
-t12 & Nebius Test & 0.6658 & 0.6368 & 0.6789 & 0.6865 & \textbf{0.6897} & +2.39 & FAIL \\
-t12 & Harbor 4B & 0.5735 & 0.5120 & 0.6704 & 0.6115 & \textbf{0.6908} & +11.73 & PASS \\
-t12 & Harbor 9B & 0.5633 & 0.5343 & 0.6474 & 0.6031 & \textbf{0.6525} & +8.91 & PASS \\
-t16 & Nebius Test & 0.6753 & 0.6582 & 0.7038 & 0.7015 & \textbf{0.7152} & +3.99 & FAIL \\
-t16 & Harbor 4B & 0.6111 & 0.5677 & 0.7237 & 0.6527 & \textbf{0.7310} & +11.99 & PASS \\
-t16 & Harbor 9B & 0.6034 & 0.5599 & 0.6635 & 0.6249 & \textbf{0.6719} & +6.85 & PASS \\
+t8 & Nebius Test & 0.6754 & 0.6218 & 0.6527 & 0.6704 & \textbf{0.6740} & +2.13 & FAIL \\
+t8 & Harbor 4B & 0.5945 & 0.5264 & 0.6332 & 0.6278 & \textbf{0.6493} & +1.61 & PASS \\
+t8 & Harbor 9B & 0.5458 & 0.5389 & 0.6158 & 0.6368 & \textbf{0.6404} & +2.46 & PASS \\
+t12 & Nebius Test & 0.6658 & 0.6368 & 0.6789 & 0.6865 & \textbf{0.6897} & +1.08 & FAIL \\
+t12 & Harbor 4B & 0.5735 & 0.5120 & 0.6704 & 0.6115 & \textbf{0.6908} & +2.04 & PASS \\
+t12 & Harbor 9B & 0.5633 & 0.5343 & 0.6474 & 0.6031 & \textbf{0.6525} & +0.51 & PASS \\
+t16 & Nebius Test & 0.6753 & 0.6582 & 0.7038 & 0.7015 & \textbf{0.7152} & +1.14 & FAIL \\
+t16 & Harbor 4B & 0.6111 & 0.5677 & 0.7237 & 0.6527 & \textbf{0.7310} & +0.72 & PASS \\
+t16 & Harbor 9B & 0.6034 & 0.5599 & 0.6635 & 0.6249 & \textbf{0.6719} & +0.84 & PASS \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Causal Controls, 12$\times$ Low-Label Compression, and Pure-$z$ Probe}
-Across all 27 (budget $\times$ horizon $\times$ split) cells, the causal JEPA pretraining advantage over an identically shaped random GRU is positive on \textbf{27/27 cells} (+2.05 to +11.85~pp), and hybrid fusion improves over raw 4,611d embeddings on \textbf{27/27 cells} (+0.38 to +2.46~pp). Under label scarcity (\texttt{10pct}, only 2,298 labeled $t=16$ trajectories), the 12$\times$-compressed 387d frozen JEPA representation outperforms 4,611d raw \texttt{Arm 3} on \textbf{7/9 cells} (up to \textbf{+13.12~pp} on $t=16$ Harbor 9B), proving that self-supervised latent compression yields strong sample efficiency under domain shift.
+\subsection{Pretraining controls, 12$\times$ Low-Label Compression, and Pure-$z$ Probe}
+Frozen JEPA with counters improves on an untrained GRU in 27/27 three-seed means. Adding frozen features to raw Qwen improves 27/27 means, from +0.38 to +2.46 AUROC points. Only 72/81 individual seed comparisons favor Hybrid. All nine reversals occur on Harbor. At 10\% labels the 387-dimensional probe exceeds the 4,611-dimensional raw probe in 7/9 comparisons (maximum +13.12 points). The roughly twelvefold reduction concerns readout width only. Both methods require Qwen embeddings.
 
-Directly testing the theoretical concern of \citet{chen2026jepa_impossibility}, pure 128d $z_{\mathrm{last}}$ (with zero numeric counters and zero pooling) clears the 0.70 AUROC bar on $t=16$ \texttt{nebius\_test} (\textbf{0.7040}, 1/9 cells; pure 384d pooled $z$ reaches 0.6985). Figure~\ref{fig:exp15_transfer} visualizes the Harbor sweep, delta consistency, IDM rescue, and Harbor diagnostic ladder.
+The final 128-dimensional state alone reaches 0.7040 AUROC on Nebius at step 16. Only one of nine full-label comparisons reaches 0.70. This is a diagnostic of the learned features, not a general guarantee.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig9_exp15_neural_taskb_transfer.png}
-\caption{Milestone 10 (\texttt{exp15-Neural}) cross-agent transfer, causal pretraining deltas, IDM rescue, and 6-cell Harbor diagnostic ladder across 3 locked seeds (\texttt{42, 123, 2026}). Full 27-cell values appear in Table~\ref{tab:app_27cell}.}
+\caption{Harbor AUROC and representation diagnostics. Panel (b) summarizes nine overlapping comparisons per budget. Whiskers show the observed range across cells.}
 \label{fig:exp15_transfer}
 \end{figure}
 
-\section{Operational Compute Savings (\texttt{exp15c})}
+\section{Offline replay of stopping and selection (\texttt{exp15c})}
 \subsection{Step-Length Asymmetry and Monitor Inference Latency}
-Failed coding-agent episodes consume roughly twice as many action turns as resolved episodes across all three test suites: on \texttt{nebius\_test}, failed episodes average 31.7 turns versus 15.3 resolved (2.07$\times$); on \texttt{harbor\_test\_4b}, 73.2 versus 38.7 (1.89$\times$); and on \texttt{harbor\_test\_9b}, 75.5 versus 43.6 (1.73$\times$).
 
-Running the frozen 1.41M GRU-JEPA and 387d linear probe at $t=16$ adds negligible overhead relative to multi-second LLM turns: \textbf{0.018~ms/traj} batched on GPU ($B=512$), \textbf{0.984~ms} single-trajectory GPU, and \textbf{1.994~ms} single-trajectory CPU (excluding upstream step-text embedding extraction).
+
+Failed attempts average 1.73 to 2.07 times as many steps as successful ones. With precomputed inputs, the GRU and 387-dimensional probe take 0.018 ms per trajectory in batches of 512 on the L4, 0.984 ms individually on GPU and 1.994 ms individually on CPU. These timings exclude Qwen extraction and do not measure the full Hybrid pipeline.
 
 \subsection{Single-Rollout Early Abort (Validation-Calibrated)}
-Table~\ref{tab:exp15c_abort} evaluates Policy~1 at $t=16$, \texttt{100pct} labels, and validation-calibrated quantile $q=0.50$ (zero test peeking). Across all three test suites, Hybrid Fusion retains more resolved episodes than rate-matched random abort: on \texttt{harbor\_test\_4b}, aborting 40.2\% of active episodes saves \textbf{39.2\%} of active steps (38.8\% full-episode) while retaining 80.0\% of resolved attempts (+20.2~pp vs.\ random). On \texttt{harbor\_test\_9b}, it saves \textbf{34.6\%} active steps (34.4\% full-episode) at 77.5\% recall (+12.4~pp vs.\ random). On \texttt{nebius\_test}, it saves \textbf{33.7\%} active steps (28.9\% full-episode) at 78.2\% recall (+25.2~pp vs.\ random). In sharp contrast, \texttt{TF-IDF + Num} collapses under domain shift, aborting only 4.4--6.1\% of Harbor rollouts. Because cross-agent resolve rates differ (15.9\% Nebius vs.\ 37.8\%/49.0\% Harbor), quantile thresholds transfer with distribution shift (most visibly at $t=8$, where $q=0.50$ aborts 80.8--84.4\% of Harbor rollouts), underscoring the value of examining the full Pareto frontier ($q \in [0.20, 0.70]$) and calibration-free parallel top-$k$ pruning.
+At step 16 with full labels, each model uses its own median validation score. Hybrid saves 39.2\% of active steps on Harbor 4B while retaining 80.0\% of successes. On Harbor 9B it saves 34.6\% at 77.5\% recall. Raw Qwen saves more steps but retains fewer successes on both suites. Equal validation quantiles therefore produce different trade-offs. At step 8, this cutoff would stop 80.8\% to 84.4\% of Harbor attempts.
+
+At 80\% recall, estimated active steps saved by raw Qwen vs. Hybrid are Nebius Test 29.54\% vs. 31.47\%, Harbor 4B 38.59\% vs. 39.25\%, Harbor 9B 31.32\% vs. 31.20\%. This post hoc comparison linearly interpolates adjacent points on each three-seed mean curve. It does not select a deployment threshold.
 
 \begin{table}[ht]
 \centering
@@ -179,29 +182,29 @@ H9B & Hybrid Fusion (4,995d) & 34.9 & 34.6 & 34.4 & 77.5 & +12.4 \\
 \end{tabular}
 \end{table}
 
-\subsection{Parallel Rollout Pruning vs.\ Exact Iso-Compute Random}
-Table~\ref{tab:exp15c_prune} evaluates Policy~2 ($t=16$, keep top-$k$ active rollouts, \texttt{100pct} labels) for Hybrid Fusion. Hybrid Fusion beats blind random-$k$ at every $k$ on all three suites (+1.1 to +7.2~pp). Against the stricter analytic iso-compute baseline, \textbf{moderate pruning ($k=8$ of $N=16$) clears iso-compute on both Harbor suites}: Harbor 4B saves \textbf{39.3\%} compute while retaining \textbf{60.4\% pass@8 (100\% of full-$N$)} (+1.8~pp vs.\ iso-compute blind), and Harbor 9B saves \textbf{38.4\%} compute at \textbf{70.8\% pass@8} vs.\ 72.9\% full-$N$ (+1.8~pp vs.\ iso-compute blind). Aggressive pruning ($k \in \{1,2,4\}$) incurs the prefix tax across 12--15 discarded rollouts, trailing iso-compute blind by $-1.0$ to $-16.2$~pp even while outperforming blind random-$k$. Figure~\ref{fig:exp15c_pruning} displays the complete Pareto frontiers, pruning curves, step-length asymmetry, and latency measurements.
+\subsection{Parallel Rollout Pruning vs.\ Estimated Step-Matched Random Selection}
+At step 16, 48 of 50 tasks per Harbor suite retain at least eight active attempts. Mean candidate counts are 15.44 for 4B and 15.79 for 9B. Keeping eight gives the same mean task success for raw Qwen and Hybrid (60.42\% and 70.83\%, respectively by suite). Raw Qwen saves 39.53\% and 38.47\% of steps, slightly above Hybrid at 39.31\% and 38.35\%. Both outperform the approximate blind step-matched baseline by about 1.8 points. The evidence supports ranking attempts, but shows no incremental pruning benefit from JEPA here.
 
 \begin{table}[ht]
 \centering
-\caption{Parallel rollout pruning for Hybrid Fusion at $t=16$, 100\% label budget (3-seed means; exact hypergeometric blind baselines).}
+\caption{Parallel rollout pruning at $t=16$, 100\% label budget (three-seed percentages. Saved columns report steps and pass columns report task success. Matched estimates random selection at the Hybrid step budget. Blind uses exactly k draws).}
 \label{tab:exp15c_prune}
 \small
 \begin{tabular}{lrrrrrrr}
 \toprule
-Split (Full-$N$) & $k$ & Compute (\%) & Saved (\%) & Pass@$k$ (\%) & Blind-$k$ (\%) & Iso-Comp (\%) & Gain Iso (pp) \\
+Split (Full-$N$) & $k$ & Raw saved & Hyb saved & Hyb pass & Raw pass & Matched & Blind \\
 \midrule
-H4B (full 60.4\%) & 1 & 29.2 & 70.8 & 42.4 & 35.2 & 54.9 & -12.5 \\
-H4B (full 60.4\%) & 2 & 33.6 & 66.4 & 50.7 & 45.9 & 55.9 & -5.2 \\
-H4B (full 60.4\%) & 4 & 42.6 & 57.4 & 56.2 & 54.0 & 57.3 & -1.0 \\
-H4B (full 60.4\%) & 8 & 60.7 & 39.3 & 60.4 & 58.1 & 58.6 & +1.8 \\
-H9B (full 72.9\%) & 1 & 30.0 & 70.0 & 47.9 & 46.8 & 64.1 & -16.2 \\
-H9B (full 72.9\%) & 2 & 34.5 & 65.5 & 57.6 & 56.0 & 65.1 & -7.5 \\
-H9B (full 72.9\%) & 4 & 43.3 & 56.7 & 65.3 & 62.9 & 66.7 & -1.4 \\
-H9B (full 72.9\%) & 8 & 61.6 & 38.4 & 70.8 & 67.7 & 69.1 & +1.8 \\
-Neb. (full 24.9\%) & 1 & 39.9 & 60.1 & 11.3 & 7.3 & 19.2 & -7.9 \\
-Neb. (full 24.9\%) & 2 & 42.8 & 57.2 & 16.2 & 11.4 & 19.6 & -3.4 \\
-Neb. (full 24.9\%) & 4 & 49.6 & 50.4 & 19.0 & 16.1 & 20.3 & -1.4 \\
+H4B (full 60.4\%) & 1 & 70.7 & 70.8 & 42.4 & 43.8 & 54.9 & 35.2 \\
+H4B (full 60.4\%) & 2 & 66.4 & 66.4 & 50.7 & 50.0 & 55.9 & 45.9 \\
+H4B (full 60.4\%) & 4 & 57.8 & 57.4 & 56.2 & 56.2 & 57.3 & 54.0 \\
+H4B (full 60.4\%) & 8 & 39.5 & 39.3 & 60.4 & 60.4 & 58.6 & 58.1 \\
+H9B (full 72.9\%) & 1 & 70.2 & 70.0 & 47.9 & 52.1 & 64.1 & 46.8 \\
+H9B (full 72.9\%) & 2 & 65.6 & 65.5 & 57.6 & 56.2 & 65.1 & 56.0 \\
+H9B (full 72.9\%) & 4 & 56.9 & 56.7 & 65.3 & 64.6 & 66.7 & 62.9 \\
+H9B (full 72.9\%) & 8 & 38.5 & 38.4 & 70.8 & 70.8 & 69.1 & 67.7 \\
+Neb. (full 24.9\%) & 1 & 60.2 & 60.1 & 11.3 & 10.8 & 19.2 & 7.3 \\
+Neb. (full 24.9\%) & 2 & 57.2 & 57.2 & 16.2 & 15.9 & 19.6 & 11.4 \\
+Neb. (full 24.9\%) & 4 & 50.4 & 50.4 & 19.0 & 18.8 & 20.3 & 16.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -209,34 +212,34 @@ Neb. (full 24.9\%) & 4 & 49.6 & 50.4 & 19.0 & 16.1 & 20.3 & -1.4 \\
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig10_exp15c_early_abort_pruning.png}
-\caption{Operational compute-savings evaluation (\texttt{exp15c}) at $t=16$, 100\% labels: (a) validation-calibrated early-abort Pareto frontiers, (b) parallel rollout pruning vs.\ analytic blind iso-compute curves, and (c) resolved-vs-failed step-length asymmetry with sub-ms monitor latency.}
+\caption{Offline replay at step 16. Each Harbor pruning curve covers 48 tasks. Raw Qwen and Hybrid overlap at eight retained attempts. Timings exclude Qwen extraction and cover only the GRU and 387-dimensional probe.}
 \label{fig:exp15c_pruning}
 \end{figure}
 
-\section{Honest Negative Boundaries and Threats to Validity}
-A rigorous scientific record requires reporting where the approach fails or remains bounded:
+\section{Limitations}
+The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The original per-arm bootstrap used 1,000 task resamples. The saved summaries cannot recover paired intervals for the differences. Model selection across successive experiments also makes these results exploratory.
 \begin{itemize}
-  \item \textbf{Static-patch evaluation bottleneck (archived Task A):} On single static patches embedded with frozen \texttt{Qwen2.5-Coder-1.5B}, all neural arms trailed TF-IDF+AST and patch-size baselines by -19.9 to -8.9~pp (0.5133 to 0.6019 resolve AUROC vs.\ 0.6722 to 0.7472 floors). Trajectory dynamics, rather than static patch scoring, drive the positive gains reported here.
-  \item \textbf{In-distribution Nebius margins below +5 pp:} On \texttt{nebius\_test}, Hybrid Fusion clears the Step 2A floor by -0.14 to +3.99~pp, missing the strict $+5.0$~pp target check (0/3 Nebius vs.\ 6/6 Harbor).
+  \item \textbf{Static-patch evaluation bottleneck (archived Task A):} On single static patches embedded with frozen \texttt{Qwen2.5-Coder-1.5B}, all neural arms trailed TF-IDF+AST and patch-size baselines by -19.9 to -8.9~pp (0.5133 to 0.6019 resolve AUROC vs.\ 0.6722 to 0.7472 floors). The prediction results therefore apply only to the trajectory task.
+  \item \textbf{In-distribution Nebius margins below +5 pp:} On \texttt{nebius\_test}, Hybrid Fusion differs from the Step 2A floor by -0.14 to +3.99~pp, missing the strict $+5.0$~pp target check (0/3 Nebius vs.\ 6/6 Harbor).
   \item \textbf{Full-label standalone compression gap:} While 387d Frozen JEPA beats 4,611d raw embeddings on 7/9 cells at 10\% labels, at 100\% labels it trails raw 4,611d features on 6/9 cells, motivating hybrid fusion when abundant labels exist.
-  \item \textbf{Alternative feature-pooling caveat (\texttt{z\_rich}):} Expanding the frozen summary to 640d (\texttt{z\_rich}) reduced preregistered target passes from 6/9 to 4/9 (hybrid) and 1/9 (standalone), indicating diminishing returns from higher-dimensional handcrafted temporal pooling.
-  \item \textbf{End-to-end fine-tuning overfitting:} Supervised fine-tuning of the GRU-JEPA encoder on Nebius (\texttt{Pivot FT}, 0/9 target passes) degraded Harbor 6-cell mean AUROC to 0.5719, below the frozen encoder (0.6261).
-  \item \textbf{Aggressive pruning prefix tax and quantile shift (\texttt{exp15c}):} In parallel rollout pruning at $t=16$, aggressive $k \in \{1,2,4\}$ trails iso-compute blind ($-1.0$ to $-16.2$~pp) because all 16 prefixes are paid up front; only moderate $k=8$ clears iso-compute (+1.8~pp on both Harbor 4B and 9B). Under single-rollout quantile calibration, Nebius-derived thresholds shift on Harbor at $t=8$ (aborting 80.8--84.4\% at $q=0.50$).
+  \item \textbf{Alternative feature-pooling caveat (\texttt{z\_rich}):} Expanding the frozen summary to 640d (\texttt{z\_rich}) reduced reference target passes from 6/9 to 4/9 (hybrid) and 1/9 (standalone), indicating diminishing returns from higher-dimensional handcrafted temporal pooling.
+  \item \textbf{End-to-end fine-tuning transfer gap:} Supervised fine-tuning of the GRU-JEPA encoder on Nebius (\texttt{Pivot FT}, 0/9 target passes) degraded Harbor 6-cell mean AUROC to 0.5719, below the frozen encoder (0.6261).
+  \item \textbf{Aggressive pruning prefix tax and quantile shift (\texttt{exp15c}):} In parallel rollout pruning at $t=16$, aggressive $k \in \{1,2,4\}$ trails the estimated step-matched baseline ($-1.0$ to $-16.2$~pp) because all active prefixes are paid up front; only moderate $k=8$ exceeds that baseline (+1.8~pp on both Harbor 4B and 9B). Under single-rollout quantile calibration, Nebius-derived thresholds shift on Harbor at $t=8$ (aborting 80.8--84.4\% at $q=0.50$).
   \item \textbf{Offline replay simulation caveat (\texttt{exp15c}):} Early-abort and pruning savings are evaluated via deterministic offline replay over logged trajectories and do not re-run live LLM token generation. Real-world deployment latency must also include upstream step-embedding extraction and depends on provider batching.
 \end{itemize}
 
 \section{Conclusion}
-Trajectory-JEPA demonstrates that a compact, EMA-free 1.41M-parameter causal GRU-JEPA trained solely on unlabeled coding-agent transition dynamics overcomes predictive MSE collapse (IDM 0.7017, 140.1$\times$ random), generalizes zero-retraining across distinct agent model families (6/6 Harbor sweep, 27/27 causal and fusion wins), delivers strong low-label sample efficiency (7/9 wins at 10\% labels with 12$\times$ compression), and converts causal prefix scores into concrete compute savings under validation-calibrated early abort and parallel rollout pruning at sub-millisecond GPU latency. Open directions include stronger frozen diff encoders for static patch ranking, multi-step GUI agent trajectories, and live online LLM serving benchmarks.
+Frozen trajectory features consistently improved mean success ranking over pooled Qwen features in this study. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.
 
 \section*{Author Background and AI Assistance Statement}
-This exploratory working technical report is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction, research pivots, and experimental priorities originated with the author, large language models (Gemini) were used extensively to draft mathematical formulations, PyTorch implementation code, statistical verification scripts, and manuscript prose. All numerical claims, tables, figures, and checksums are generated deterministically from committed JSON logs and verified by an automated CPU-only test suite. Independent researchers are invited to inspect, falsify, and extend the codebase directly.
+This exploratory working technical report is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction, research pivots, and experimental priorities originated with the author, large language models (Gemini and Codex) were used extensively to draft mathematical formulations, PyTorch implementation code, statistical verification scripts, and manuscript prose. All numerical claims, tables, figures, and checksums are generated deterministically from committed JSON logs and verified by an automated CPU-only test suite. Independent researchers are invited to inspect, falsify, and extend the codebase directly.
 
 \nocite{*}
 \bibliographystyle{plainnat}
 \bibliography{references}
 
 \appendix
-\section{Full 27-Cell Task B AUROC and Causal Deltas}
+\section{Full 27-Cell Task B AUROC and AUROC differences}
 \label{appendix-a}
 Table~\ref{tab:app_27cell} reports 3-seed mean AUROC and paired deltas (in percentage points) for every (label budget $\times$ horizon $\times$ test split) cell evaluated in \texttt{exp15-Neural}.
 
@@ -283,13 +286,13 @@ Budget & $t$ & Split & Rnd GRU & Arm 3 & Frozen & Hybrid & JEPA$-$Rnd & Hyb$-$A3
 \end{longtable}
 }
 
-\section{Full Operational Early-Abort Breakdown (\texttt{exp15c})}
+\section{Full Simulated early abort Breakdown (\texttt{exp15c})}
 \label{appendix-b}
 Table~\ref{tab:app_exp15c} summarizes validation-calibrated Hybrid Fusion early-abort performance across \texttt{100pct} and \texttt{10pct} label budgets, horizons $t \in \{8, 12, 16\}$, and headline quantiles $q \in \{0.40, 0.50\}$.
 
 {\scriptsize
 \begin{longtable}{llllrrrrr}
-\caption{Hybrid Fusion validation-calibrated early abort across all budgets, horizons, and splits (3-seed means).}
+\caption{Hybrid Fusion validation-calibrated early abort at two label budgets across horizons and splits (3-seed means).}
 \label{tab:app_exp15c} \\
 \toprule
 Budget & $t$ & Split & $q$ & Abort (\%) & Saved Act.\ (\%) & Saved Full (\%) & Recall Act.\ (\%) & vs.\ Rnd (pp) \\

@@ -12,10 +12,10 @@ Checks:
 3. Full scientific invariant audit on exp15_step2b_frozen_probe_taskb_results.json
    (dry_run=False, seeds, n_boot, repo_disjoint, forbidden cols, no LayerNorm,
    param budget, strict label-budget monotonicity, 0 NaN/Inf, 6/6 Harbor sweep,
-   27/27 causal & orthogonal wins, 7/9 10pct compression, IDM 0.7017, er_Z 20.59,
+   27/27 positive mean differences, 7/9 10pct compression, IDM 0.7017, er_Z 20.59,
    and pure z_last >= 0.70).
 4. Cross-artifact metric parity across README.md, results/README.md,
-   paper/software_jepa_paper.docx, and paper/arxiv/main.tex.
+   paper/arxiv/main.tex.
 5. Editorial style (0 em-dashes, 0 first-person pronouns) on new docs and LaTeX.
 6. Figure 9 PNG integrity and reproducible regeneration into tmp_path.
 """
@@ -89,6 +89,7 @@ def _strip_code_and_urls(text: str) -> str:
         "run_exp15_step2b_pivot_taskb.py",
         "run_exp15_step2b_frozen_probe_taskb.py",
         "run_exp15_step2c_early_abort.py",
+        "paired_probe.py",
     ],
 )
 def test_exp15_zero_cheat_and_no_local_paths(py_name: str):
@@ -150,7 +151,7 @@ def test_exp15_frozen_probe_invariants_and_wins():
         for s in ("harbor_test_4b", "harbor_test_9b"):
             assert hv["task_b"][t][s]["pass"] is True
 
-    # 27/27 causal & orthogonal wins + 7/9 compression at 10pct
+    # 27/27 positive mean differences + 7/9 compression at 10pct
     deltas = fp["falsification"]["deltas"]
     horizons = ("t8", "t12", "t16")
     splits = ("nebius_test", "harbor_test_4b", "harbor_test_9b")
@@ -251,8 +252,14 @@ def test_exp15_cross_artifact_parity_and_style():
     bib = ARXIV_BIB.read_text(encoding="utf-8")
 
     for label, text in [("README.md", readme), ("results/README.md", res_md), ("main.tex", tex)]:
-        for tok in ("81,636", "0.7017", "140.1", "20.59", "27/27", "6/6", "7/9", "0.7040", "13.12", "39.2", "80.0", "0.984"):
+        for tok in ("81,636", "27/27", "72/81", "Hybrid", "raw Qwen"):
             assert tok in text, f"Missing exp15/exp15c token {tok!r} in {label}"
+
+    for tok in ("46,481", "0.7017", "140.1", "20.59", "6/6", "7/9", "0.7040", "13.12",
+                "39.2", "80.0", "0.984", "15.44", "15.79", "39.53", "38.47"):
+        assert tok in tex
+    assert "statistical significance" in tex and "individual seed" in tex
+    assert "N=16" not in tex and "trained over 81,636" not in tex
 
     # Focused Option A arXiv manuscript must stay free of unrelated v1/v2 sprawl
     for banned in ("SQLite", "Visual-VPI", "Memory Palace", "exp11h", "exp12d", "exp13"):

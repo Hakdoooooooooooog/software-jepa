@@ -1,5 +1,5 @@
 {
-  "title": "Trajectory-JEPA: Compact Self-Supervised World Models for Early Coding-Agent Monitoring and Cross-Agent Compute Pruning",
+  "title": "Trajectory-JEPA: Self-Supervised Representations for Early Coding-Agent Success Prediction",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -20,6 +20,7 @@
     "cross-agent transfer",
     "reproducible research"
   ],
-  "description": "Exploratory working technical report and deterministic reproduction package for Trajectory-JEPA (v2.1, exp15-Neural and exp15c), built alongside the frozen Software-JEPA v2.0 baseline (exp1-exp14, DOI 10.5281/zenodo.25674632). Trajectory-JEPA pairs frozen Qwen2.5-Coder-1.5B step embeddings with a compact 1,414,114-parameter EMA-free causal GRU-JEPA world model trained across 81,636 coding-agent trajectories and 1,278 unique disjoint repositories for cross-agent outcome monitoring, early-abort gating, and parallel rollout pruning. Released by an independent practitioner without formal academic training in self-supervised representation theory; while the core conceptual direction originated with the author, large language models (Gemini) were used extensively to materialize mathematical formulations, PyTorch code, statistical analyses, and prose, and readers are invited to audit and replicate the deterministic scripts and logs directly.",
-  "notes": "Exploratory Working Technical Report and deterministic reproduction package (Trajectory-JEPA v2.1, exp15-Neural and exp15c; frozen Software-JEPA v2.0 exp1-exp14 preserved)."
+  "description": "A frozen trajectory encoder improves mean coding-agent success prediction over pooled Qwen features in 27 overlapping settings. Training uses 46,481 of 81,636 trajectories. Offline pruning ties raw Qwen on Harbor pass@8. Live cost savings remain unmeasured.",
+  "notes": "Earlier Software-JEPA v2.0 report archived as DOI 10.5281/zenodo.25674632.",
+  "version": "3.0.0"
 }
