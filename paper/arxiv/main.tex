@@ -12,7 +12,7 @@
 \maketitle
 
 \begin{abstract}
-Can the first few actions of a coding agent predict whether it will resolve an issue? Trajectory-JEPA learns a recurrent representation from frozen Qwen embeddings using 46,481 training trajectories in a corpus of 81,636. Frozen linear probes use only the first 8, 12 or 16 actions. Adding the learned representation to pooled Qwen features raises mean AUROC by 0.38 to 2.46 points across 27 overlapping combinations of label budget, horizon and test suite. The gain is positive in 72 of 81 individual seed comparisons. Both held-out Harbor agents share 50 tasks from two repositories. In offline replay at step 16, keeping eight active attempts yields identical task success for raw Qwen and the combined model on both suites. The results support a modest ranking benefit. Step counts estimate potential savings only. Live token and GPU costs remain unmeasured, and probe timings exclude Qwen embedding extraction.
+Can the first few actions of a coding agent predict whether it will resolve an issue? Trajectory-JEPA learns a recurrent representation from frozen Qwen embeddings using 46,481 training trajectories in a corpus of 81,636. Frozen linear probes use only the first 8, 12 or 16 actions. Adding the learned representation to pooled Qwen features raises mean AUROC by 0.38 to 2.46 points across 27 overlapping combinations of label budget, horizon and test suite. The gain is positive in 72 of 81 individual seed comparisons. Paired 95\% intervals for the mean AUROC gain exclude zero in 14/27 settings (9/9 Nebius, 2/9 Harbor 4B and 3/9 Harbor 9B). All six full-label Harbor intervals include zero. Both held-out Harbor agents share 50 tasks from two repositories. In offline replay at step 16, keeping eight active attempts yields identical task success for raw Qwen and the combined model on both suites. The results support a modest ranking benefit. Step counts estimate potential savings only. Live token and GPU costs remain unmeasured, and probe timings exclude Qwen embedding extraction.
 \end{abstract}
 
 \section{Introduction}
@@ -131,6 +131,11 @@ t16 & Harbor 9B & 0.6034 & 0.5599 & 0.6635 & 0.6249 & \textbf{0.6719} & +0.84 & 
 \end{tabular}
 \end{table}
 
+\subsection{Reproducibility and paired uncertainty}
+The regenerated embedding file had a different SHA256. Refitting the probes with the same three encoder checkpoints changed individual AUROCs by at most 0.000178 for raw Qwen and 0.000163 for Hybrid. Both runs favored Hybrid in 27/27 means and 72/81 seed comparisons. Paired 95\% intervals for the mean AUROC gain exclude zero in 14/27 settings (9/9 Nebius, 2/9 Harbor 4B and 3/9 Harbor 9B). All six full-label Harbor intervals include zero.
+
+Within each setting, 1,000 bootstrap draws resampled tasks with replacement. Each draw kept every attempt for the sampled tasks and used identical task multiplicities for both methods and all seeds. The interval uses the 2.5th and 97.5th percentiles of the mean within-seed AUROC difference. Appendix C reports the replay estimates separately from the original measurements.
+
 \subsection{Pretraining controls, 12$\times$ Low-Label Compression, and Pure-$z$ Probe}
 Frozen JEPA with counters improves on an untrained GRU in 27/27 three-seed means. Adding frozen features to raw Qwen improves 27/27 means, from +0.38 to +2.46 AUROC points. Only 72/81 individual seed comparisons favor Hybrid. All nine reversals occur on Harbor. At 10\% labels the 387-dimensional probe exceeds the 4,611-dimensional raw probe in 7/9 comparisons (maximum +13.12 points). The roughly twelvefold reduction concerns readout width only. Both methods require Qwen embeddings.
 
@@ -217,7 +222,7 @@ Neb. (full 24.9\%) & 4 & 50.4 & 50.4 & 19.0 & 18.8 & 20.3 & 16.1 \\
 \end{figure}
 
 \section{Limitations}
-The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The original per-arm bootstrap used 1,000 task resamples. The saved summaries cannot recover paired intervals for the differences. Model selection across successive experiments also makes these results exploratory.
+The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The replay fixes the original encoders and test tasks. It checks computational reproducibility, without independently replicating training or sampling new repositories. The pointwise intervals have no adjustment for multiple comparisons. Model selection across successive experiments also makes these results exploratory.
 \begin{itemize}
   \item \textbf{Static-patch evaluation bottleneck (archived Task A):} On single static patches embedded with frozen \texttt{Qwen2.5-Coder-1.5B}, all neural arms trailed TF-IDF+AST and patch-size baselines by -19.9 to -8.9~pp (0.5133 to 0.6019 resolve AUROC vs.\ 0.6722 to 0.7472 floors). The prediction results therefore apply only to the trajectory task.
   \item \textbf{In-distribution Nebius margins below +5 pp:} On \texttt{nebius\_test}, Hybrid Fusion differs from the Step 2A floor by -0.14 to +3.99~pp, missing the strict $+5.0$~pp target check (0/3 Nebius vs.\ 6/6 Harbor).
@@ -229,7 +234,7 @@ The 27 settings reuse tasks, horizons and training data. The two Harbor agents s
 \end{itemize}
 
 \section{Conclusion}
-Frozen trajectory features consistently improved mean success ranking over pooled Qwen features in this study. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.
+The ranking gains reproduced closely. Evidence for a gain over raw Qwen was strongest on Nebius. The full-label Harbor data remain compatible with either a small gain or a loss. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.
 
 \section*{Author Background and AI Assistance Statement}
 This exploratory working technical report is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction, research pivots, and experimental priorities originated with the author, large language models (Gemini and Codex) were used extensively to draft mathematical formulations, PyTorch implementation code, statistical verification scripts, and manuscript prose. All numerical claims, tables, figures, and checksums are generated deterministically from committed JSON logs and verified by an automated CPU-only test suite. Independent researchers are invited to inspect, falsify, and extend the codebase directly.
@@ -342,4 +347,24 @@ Budget & $t$ & Split & $q$ & Abort (\%) & Saved Act.\ (\%) & Saved Full (\%) & R
 \end{longtable}
 }
 
+\section{Paired replay of Hybrid minus raw Qwen}
+Values are replayed gains in AUROC points with pointwise 95\% task-bootstrap intervals. Columns denote the fraction of labeled training data. A positive value favors Hybrid.
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Step & Suite & 10\% & 25\% & 100\% \\
+\midrule
+t8 & Nebius Test & 1.539 [0.623, 2.454] & 1.676 [0.984, 2.393] & 2.129 [1.225, 3.100]\\
+t8 & Harbor 4B & 1.274 [0.129, 2.482] & 0.918 [-0.214, 2.166] & 1.603 [-3.304, 6.087]\\
+t8 & Harbor 9B & 1.299 [0.008, 2.607] & 1.185 [0.184, 2.339] & 2.455 [-2.527, 7.314]\\
+t12 & Nebius Test & 1.090 [0.400, 1.726] & 1.689 [0.922, 2.455] & 1.080 [0.261, 1.848]\\
+t12 & Harbor 4B & 0.438 [-0.874, 1.685] & 0.791 [-0.322, 1.948] & 2.039 [-0.152, 4.595]\\
+t12 & Harbor 9B & 0.591 [-1.128, 2.241] & 0.700 [-0.324, 1.726] & 0.504 [-1.099, 2.246]\\
+t16 & Nebius Test & 2.389 [1.370, 3.397] & 1.419 [0.737, 2.059] & 1.139 [0.476, 1.819]\\
+t16 & Harbor 4B & 1.980 [0.337, 3.691] & 0.420 [-0.365, 1.237] & 0.726 [-0.650, 2.169]\\
+t16 & Harbor 9B & 2.029 [0.451, 3.793] & 0.376 [-0.373, 1.090] & 0.836 [-0.445, 2.290]\\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{document}

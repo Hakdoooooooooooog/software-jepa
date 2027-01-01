@@ -1,7 +1,7 @@
 """
 Build the focused Option A arXiv preprint package under paper/arxiv/:
   - paper/arxiv/main.tex
-  - paper/arxiv/trajectory_jepa_paper.pdf            (8-9 page main body + Appendices A-B)
+  - paper/arxiv/trajectory_jepa_paper.pdf            (8-9 page main body + Appendices A-C)
   - paper/arxiv/trajectory_jepa_executive_brief.pdf  (exact 2-page brief)
 
 Reads strictly from verified JSON logs:
@@ -170,6 +170,27 @@ def _audit_editorial(text: str, label: str) -> None:
     assert not hits, f"First-person pronoun(s) {hits} found in {label}"
 
 
+def replay_rows(d):
+    """Replayed mean gain and task-bootstrap bounds in AUROC points."""
+    for t in HORIZONS:
+        for split in SPLITS:
+            row = [t, SPLIT_LABEL[split]]
+            for budget in BUDGETS:
+                cell = d["replay"][f"{budget}_{t}_{split}"]
+                lo, hi = cell["ci95"]
+                row.append(f"{100*cell['delta']:.3f} [{100*lo:.3f}, {100*hi:.3f}]")
+            yield row
+
+
+def replay_summary(d):
+    cells = d["replay"]
+    above = [sum(r["ci95"][0] > 0 for key, r in cells.items() if key.endswith(split))
+             for split in SPLITS]
+    return (f"Paired 95% intervals for the mean AUROC gain exclude zero in {sum(above)}/27 settings "
+            f"({above[0]}/9 Nebius, {above[1]}/9 Harbor 4B and {above[2]}/9 Harbor 9B). "
+            "All six full-label Harbor intervals include zero.")
+
+
 def abstract(d):
     return (
         "Can the first few actions of a coding agent predict whether it will resolve an issue? "
@@ -178,7 +199,7 @@ def abstract(d):
         "first 8, 12 or 16 actions. Adding the learned representation to pooled Qwen features "
         f"raises mean AUROC by {d['hy_a3_min']:.2f} to {d['hy_a3_max']:.2f} points across 27 overlapping "
         "combinations of label budget, horizon and test suite. The gain is positive in 72 of "
-        "81 individual seed comparisons. Both held-out Harbor agents share 50 tasks from two "
+        f"81 individual seed comparisons. {replay_summary(d)} Both held-out Harbor agents share 50 tasks from two "
         "repositories. In offline replay at step 16, keeping eight active attempts yields identical "
         "task success for raw Qwen and the combined model on both suites. The results support "
         "a modest ranking benefit. Step counts estimate potential savings only. Live token and "
@@ -252,6 +273,7 @@ def collect_metrics() -> dict:
     ta_flrs = [ta_res[k]["global"]["floor"] for k in ("nebius_test_qualifying", "harbor_test_4b", "harbor_test_9b")]
 
     return {
+        "replay": _load(RESULTS / "replay" / "paired.json")["cells"],
         "s2a": s2a, "fp": fp, "c15": c15, "v1": v1, "pv": pv, "sp": sp,
         "agg100": agg100, "agg25": agg25, "agg10": agg10,
         "deltas": deltas, "floors_tb": floors_tb, "verdicts": verdicts,
@@ -519,6 +541,11 @@ $t$ & Split & Floor & Rnd GRU & Arm 3 Raw & Frozen JEPA & Hybrid & Hyb$-$Raw (pp
 \end{{tabular}}
 \end{{table}}
 
+\subsection{{Reproducibility and paired uncertainty}}
+The regenerated embedding file had a different SHA256. Refitting the probes with the same three encoder checkpoints changed individual AUROCs by at most 0.000178 for raw Qwen and 0.000163 for Hybrid. Both runs favored Hybrid in 27/27 means and 72/81 seed comparisons. {replay_summary(d).replace('%', chr(92) + '%')}
+
+Within each setting, 1,000 bootstrap draws resampled tasks with replacement. Each draw kept every attempt for the sampled tasks and used identical task multiplicities for both methods and all seeds. The interval uses the 2.5th and 97.5th percentiles of the mean within-seed AUROC difference. Appendix C reports the replay estimates separately from the original measurements.
+
 \subsection{{Pretraining controls, 12$\times$ Low-Label Compression, and Pure-$z$ Probe}}
 Frozen JEPA with counters improves on an untrained GRU in 27/27 three-seed means. Adding frozen features to raw Qwen improves 27/27 means, from +{d['hy_a3_min']:.2f} to +{d['hy_a3_max']:.2f} AUROC points. Only 72/81 individual seed comparisons favor Hybrid. All nine reversals occur on Harbor. At 10\% labels the 387-dimensional probe exceeds the 4,611-dimensional raw probe in 7/9 comparisons (maximum +{d['fz10_max']:.2f} points). The roughly twelvefold reduction concerns readout width only. Both methods require Qwen embeddings.
 
@@ -581,7 +608,7 @@ Split (Full-$N$) & $k$ & Raw saved & Hyb saved & Hyb pass & Raw pass & Matched &
 \end{{figure}}
 
 \section{{Limitations}}
-The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The original per-arm bootstrap used 1,000 task resamples. The saved summaries cannot recover paired intervals for the differences. Model selection across successive experiments also makes these results exploratory.
+The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The replay fixes the original encoders and test tasks. It checks computational reproducibility, without independently replicating training or sampling new repositories. The pointwise intervals have no adjustment for multiple comparisons. Model selection across successive experiments also makes these results exploratory.
 \begin{{itemize}}
   \item \textbf{{Static-patch evaluation bottleneck (archived Task A):}} On single static patches embedded with frozen \texttt{{Qwen2.5-Coder-1.5B}}, all neural arms trailed TF-IDF+AST and patch-size baselines by {d['ta_delta_min']:.1f} to {d['ta_delta_max']:.1f}~pp ({d['ta_min']:.4f} to {d['ta_max']:.4f} resolve AUROC vs.\ {d['ta_flr_min']:.4f} to {d['ta_flr_max']:.4f} floors). The prediction results therefore apply only to the trajectory task.
   \item \textbf{{In-distribution Nebius margins below +5 pp:}} On \texttt{{nebius\_test}}, Hybrid Fusion differs from the Step 2A floor by {d['neb_excess_min']:+.2f} to {d['neb_excess_max']:+.2f}~pp, missing the strict $+5.0$~pp target check (0/3 Nebius vs.\ 6/6 Harbor).
@@ -593,7 +620,7 @@ The 27 settings reuse tasks, horizons and training data. The two Harbor agents s
 \end{{itemize}}
 
 \section{{Conclusion}}
-Frozen trajectory features consistently improved mean success ranking over pooled Qwen features in this study. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.
+The ranking gains reproduced closely. Evidence for a gain over raw Qwen was strongest on Nebius. The full-label Harbor data remain compatible with either a small gain or a loss. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.
 
 \section*{{Author Background and AI Assistance Statement}}
 This exploratory working technical report is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction, research pivots, and experimental priorities originated with the author, large language models (Gemini and Codex) were used extensively to draft mathematical formulations, PyTorch implementation code, statistical verification scripts, and manuscript prose. All numerical claims, tables, figures, and checksums are generated deterministically from committed JSON logs and verified by an automated CPU-only test suite. Independent researchers are invited to inspect, falsify, and extend the codebase directly.
@@ -645,6 +672,18 @@ Budget & $t$ & Split & $q$ & Abort (\%) & Saved Act.\ (\%) & Saved Full (\%) & R
 \end{{longtable}}
 }}
 
+\section{{Paired replay of Hybrid minus raw Qwen}}
+Values are replayed gains in AUROC points with pointwise 95\% task-bootstrap intervals. Columns denote the fraction of labeled training data. A positive value favors Hybrid.
+\begin{{center}}
+\small
+\begin{{tabular}}{{llrrr}}
+\toprule
+Step & Suite & 10\% & 25\% & 100\% \\
+\midrule
+{chr(10).join(" & ".join(row) + chr(92)*2 for row in replay_rows(d))}
+\bottomrule
+\end{{tabular}}
+\end{{center}}
 \end{{document}}
 """
 
@@ -893,7 +932,10 @@ code {{ font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1
 <thead><tr><th>t</th><th>Split</th><th>Floor</th><th>Rnd GRU</th><th>Arm 3 Raw</th><th>Frozen JEPA</th><th>Hybrid</th><th>Hyb&minus;Raw (pp)</th><th>Target</th></tr></thead>
 <tbody>{''.join(t2_html)}</tbody></table></div>
 
-<h3>4.3 Pretraining controls, 12&times; Low-Label Compression, and Pure-z Probe</h3>
+<h3>4.3 Reproducibility and paired uncertainty</h3>
+<p>The regenerated embedding file had a different SHA256. Refitting the probes with the same three encoder checkpoints changed individual AUROCs by at most 0.000178 for raw Qwen and 0.000163 for Hybrid. Both runs favored Hybrid in 27/27 means and 72/81 seed comparisons. {replay_summary(d)}</p>
+<p>Within each setting, 1,000 bootstrap draws resampled tasks with replacement. Each draw kept every attempt for the sampled tasks and used identical task multiplicities for both methods and all seeds. The interval uses the 2.5th and 97.5th percentiles of the mean within-seed AUROC difference. Appendix C reports the replay estimates separately from the original measurements.</p>
+<h3>4.4 Pretraining controls, 12&times; Low-Label Compression, and Pure-z Probe</h3>
 <p>Frozen JEPA with counters improves on an untrained GRU in 27/27 three-seed means. Adding frozen features to raw Qwen improves 27/27 means, from +{d['hy_a3_min']:.2f} to +{d['hy_a3_max']:.2f} AUROC points. Only 72/81 individual seed comparisons favor Hybrid. All nine reversals occur on Harbor. At 10% labels the 387-dimensional probe exceeds the 4,611-dimensional raw probe in 7/9 comparisons (maximum +{d['fz10_max']:.2f} points). The roughly twelvefold reduction concerns readout width only. Both methods require Qwen embeddings.</p><p>The final 128-dimensional state alone reaches 0.7040 on Nebius at step 16. Only one of nine full-label comparisons reaches 0.70.</p>
 
 <div class="fig-float">
@@ -930,7 +972,7 @@ code {{ font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1
 </div>
 
 <h2>6. Limitations</h2>
-<p>The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The original per-arm bootstrap used 1,000 task resamples. The saved summaries cannot recover paired intervals for the differences. Model selection across successive experiments also makes these results exploratory.</p>
+<p>The 27 settings reuse tasks, horizons and training data. The two Harbor agents share 50 issues from just two repositories. Repeated positive means describe consistency within these samples. They do not establish statistical significance or generalization across arbitrary agents. Seed variation measures training sensitivity. The replay fixes the original encoders and test tasks. It checks computational reproducibility, without independently replicating training or sampling new repositories. The pointwise intervals have no adjustment for multiple comparisons. Model selection across successive experiments also makes these results exploratory.</p>
 <ul>
 <li><b>Static-patch bottleneck (archived Task A):</b> On static single-patch resolution scoring using frozen <code>Qwen2.5-Coder-1.5B</code> embeddings, all neural arms trailed TF-IDF+AST and patch-size floors by {d['ta_delta_min']:.1f} to {d['ta_delta_max']:.1f} pp ({d['ta_min']:.4f} to {d['ta_max']:.4f} vs. {d['ta_flr_min']:.4f} to {d['ta_flr_max']:.4f}). This study does not establish a gain on static patches.</li>
 <li><b>In-distribution Nebius margin:</b> On <code>nebius_test</code>, Hybrid Fusion differs from the Step 2A floor by {d['neb_excess_min']:+.2f} to {d['neb_excess_max']:+.2f} pp, missing the strict +5.0 pp target check (0/3 Nebius vs. 6/6 Harbor).</li>
@@ -942,7 +984,7 @@ code {{ font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1
 </ul>
 
 <h2>7. Conclusion</h2>
-<p>Frozen trajectory features consistently improved mean success ranking over pooled Qwen features in this study. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.</p>
+<p>The ranking gains reproduced closely. Evidence for a gain over raw Qwen was strongest on Nebius. The full-label Harbor data remain compatible with either a small gain or a loss. The practical effect depends on the decision rule. The two models tied on Harbor task success when eight candidates continued. A prospective evaluation should compare both monitors on new repositories under matched success constraints and measure generated tokens, embedding overhead, GPU time and wall-clock duration.</p>
 
 <h2>Author Background and AI Assistance Statement</h2>
 <p>This exploratory working technical report is released by an independent practitioner without formal academic training in self-supervised representation theory or world-model mathematics. While the core conceptual direction, research pivots, and evaluation priorities originated with the author, large language models (Gemini and Codex) were used extensively to draft mathematical formulations, PyTorch implementation code, statistical verification scripts, and manuscript prose. All numerical claims, tables, figures, and checksums are generated deterministically from committed JSON logs and audited via automated CPU-only tests. Independent researchers are invited to inspect, falsify, and extend the repository directly.</p>
@@ -963,6 +1005,12 @@ code {{ font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1
 <thead><tr><th>Budget</th><th>t</th><th>Split</th><th>q</th><th>Abort (%)</th><th>Saved Act. (%)</th><th>Saved Full (%)</th><th>Recall Act. (%)</th><th>vs. Rnd (pp)</th></tr></thead>
 <tbody>{''.join(ta2_html)}</tbody></table>
 
+<div class="tbl-wrap">
+<h2>Appendix C. Paired replay of Hybrid minus raw Qwen</h2>
+<p>Values are replayed gains in AUROC points with pointwise 95% task-bootstrap intervals. Columns denote the fraction of labeled training data. A positive value favors Hybrid.</p>
+<table class="small-tbl"><thead><tr><th>Step</th><th>Suite</th><th>10%</th><th>25%</th><th>100%</th></tr></thead>
+<tbody>{''.join('<tr><td>' + '</td><td>'.join(row) + '</td></tr>' for row in replay_rows(d))}</tbody></table>
+</div>
 </body></html>
 """
 
@@ -1023,7 +1071,7 @@ li {{ margin-bottom: 2.2pt; }}
 </div>
 
 <h2>1. Early success prediction across agents (<code>exp15-Neural</code>)</h2>
-<p>The training split contains 46,481 of 81,636 trajectories. Both Harbor agents face the same 50 tasks on two held-out repositories. Hybrid improves 72/81 individual seed comparisons. The 27 means are correlated and do not establish significance.</p>
+<p>The training split contains 46,481 of 81,636 trajectories. Both Harbor agents face the same 50 tasks on two held-out repositories. Hybrid improves 72/81 individual seed comparisons. {replay_summary(d)} These pointwise intervals share tasks and hold the three seeds fixed.</p>
 <table>
 <thead><tr><th>Diagnostic / Comparison (3 Locked Seeds)</th><th>Measured Result</th><th>Scientific Significance</th></tr></thead>
 <tbody>

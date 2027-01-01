@@ -82,3 +82,41 @@ def test_notebook_backs_up_all_verified_arrays():
     assert "f.name != 'task_b_step_emb.npz'" not in stage
     assert "assert 'task_b_step_emb.npz' in meta['files']" in extract
     assert "sha256_file(tmp) != expected" in extract
+
+
+def test_paired_replay_matches_original_and_paper():
+    results = ROOT / "results"
+    original = json.loads(next(results.glob("*probe*.json")).read_text())
+    docs = (ROOT / "REPRODUCIBILITY.md").read_text(encoding="utf8")
+    for name in ("paired.json", "comparison.json"):
+        data = (results / "replay" / name).read_bytes().replace(b"\\r\\n", b"\\n")
+        assert hashlib.sha256(data).hexdigest() in docs
+    replay = json.loads((results / "replay/paired.json").read_text())
+    changes = json.loads((results / "replay/comparison.json").read_text())
+    assert changes["historical_hash_match"] is False
+    assert replay["seeds"] == changes["seed_order"] == [42, 123, 2026]
+    assert replay["n_boot"] == 1000 and replay["rng_seed"] == 1503
+    assert len(replay["cells"]) == len(changes["auroc_changes"]) == 27
+    counts = {}
+    wins = 0
+    for key, row in replay["cells"].items():
+        budget, horizon, split = key.split("_", 2)
+        arms = original["aggregate"]["arms_by_budget"][budget]
+        for label, arm, values in [("raw", "arm3_raw_full", [row["raw"]] * 3),
+                                   ("hybrid", "arm5_hybrid_fusion", row["hybrid"])]:
+            old = arms[arm]["task_b"][horizon]["splits"][split]["values"]
+            diff = np.subtract(values, old)
+            np.testing.assert_allclose(diff, changes["auroc_changes"][key][label], atol=1e-12)
+            assert max(abs(diff)) < (0.000178 if label == "raw" else 0.000163)
+        assert row["valid_draws"] == 1000
+        assert row["delta"] == pytest.approx(np.mean(row["hybrid"]) - row["raw"])
+        lo, hi = row["ci95"]
+        assert lo < row["delta"] < hi and row["delta"] > 0
+        wins += sum(v > row["raw"] for v in row["hybrid"])
+        counts[split] = counts.get(split, 0) + int(lo > 0)
+        if budget == "100pct" and split.startswith("harbor"):
+            assert lo < 0 < hi
+    assert wins == 72
+    assert counts == {"nebius_test": 9, "harbor_test_4b": 2, "harbor_test_9b": 3}
+    tex = (ROOT / "paper/arxiv/main.tex").read_text(encoding="utf8")
+    assert "14/27 settings" in tex and "All six full-label Harbor intervals include zero" in tex

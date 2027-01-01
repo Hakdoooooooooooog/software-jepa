@@ -16,11 +16,15 @@ A 1.41M-parameter GRU learns from unlabeled transitions on 46,481 training traje
 | Harbor 4B | 0.7237 | 0.7310 | +0.72 ? 0.27 |
 | Harbor 9B | 0.6635 | 0.6719 | +0.84 ? 0.64 |
 
+## Does the gain reproduce?
+
+Regenerating the embeddings and refitting the probes with the same three encoder checkpoints changed every AUROC by less than 0.00018. The [paired replay](results/README.md) also shows where the evidence is strongest. The 95% interval for Hybrid minus raw Qwen stayed above zero in all nine Nebius settings and five of 18 Harbor settings. **All six full-label Harbor intervals included zero.** These pointwise intervals describe uncertainty across tasks with the models held fixed.
+
 ## What happens when the score guides a decision?
 
 In offline replay, continuing eight attempts per eligible task gave **identical pass@8** for raw Qwen and Hybrid on both Harbor suites. Raw Qwen saved slightly more steps. Stopping single attempts at the validation median retained more successes with Hybrid but saved fewer steps. The [matched-recall comparison](results/README.md) shows how small the differences are at a common recall target.
 
-The study counts recorded actions. Live tokens, GPU cost and elapsed time remain unmeasured. Paired task intervals require a prediction rerun.
+The study counts recorded actions. Live tokens, GPU cost and elapsed time remain unmeasured.
 
 ## Research record
 

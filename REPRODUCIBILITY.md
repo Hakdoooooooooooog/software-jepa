@@ -17,7 +17,11 @@ The last command needs Chrome, Edge or Chromium. Layout and PDF metadata can dif
 
 ## GPU replication and statistical scope
 
-Follow the [experiment guide](experiments/08_exp15_neural_world_model/README.md). The input parquet pack, embeddings and model weights are external. The original Drive backup omitted the large step array. The original aggregate AUROCs and individual-arm intervals do not identify paired intervals. No paired significance claim is made. The optional replay saves scores and resamples task IDs with replacement, preserving all attempts and sharing each draw across both methods and all three seeds. Percentiles describe test-task uncertainty conditional on the fitted models. The 27 intervals are pointwise and share examples.
+Follow the [experiment guide](experiments/08_exp15_neural_world_model/README.md). The input parquet pack, embeddings and model weights are external. The original cache omitted the large step array from its backup. The recovery restored 275,000 embeddings from 11 shards and regenerated the remaining 769,844 unique summaries. The original step file SHA256 was cb7f0acfa16f704adc0f54158f2815c8b6485fd45a12d7d47343bdc6065cffbe. The regenerated file SHA256 was 3d2fcce6a48a000755bb52f6c8ced8a3da631ea019b77dff9548c803ce5f0fd7. The source of the byte difference is unknown.
+
+The [paired replay](results/replay/paired.json) refit the linear probes using the original encoder checkpoints. The [comparison](results/replay/comparison.json) stores replay minus original AUROC in seed order 42, 123, 2026. The raw probe is deterministic and repeated for alignment. The individual predictions remain outside Git. The CPU checks validate aggregate consistency. Recomputing the intervals requires the saved scores or a new replay.
+
+Each setting uses 1,000 draws with RNG seed 1503. Task IDs are resampled with replacement, preserving all attempts and sharing each draw across both methods and all three seeds. The statistic is the mean of the three within-seed AUROC differences. The bounds are the 2.5th and 97.5th percentiles. Percentiles describe test-task uncertainty conditional on the fitted models. The 27 intervals are pointwise and share examples.
 
 ## SHA256 with LF line endings
 
@@ -28,3 +32,5 @@ Follow the [experiment guide](experiments/08_exp15_neural_world_model/README.md)
 - results/exp15_step2b_frozen_probe_taskb_results.json  `95f2d1f983b18da076617d1dc069a83091b5f215181353b7d268f67d7d7b3232`
 - results/exp15_step2c_early_abort_results.json  `58c4e0266c703a9ea00210294c90e50a72157c2549344c6a8b81dc1e635d0d50`
 - results/trajectory_audit.json  `237c265f82bf7754e7179c42234cc48b9c806d7a069ef2af0893a44f8b743517`
+- results/replay/comparison.json  `e4bbb8405b96d2e0a569fac46cb668e41fa1ea51d5b3565e056e4ee224fdca8e`
+- results/replay/paired.json  `e8987f6bdb8c9e3a3ecd2ff535448184b240c068a44ab5a98948cb7faaed711b`

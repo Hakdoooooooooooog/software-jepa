@@ -6,6 +6,18 @@ The [frozen-probe log](exp15_step2b_frozen_probe_taskb_results.json) reports thr
 
 [Seed differences and sample standard deviations](trajectory_audit.json) describe training variability. The original aggregate logs cannot supply paired task intervals. [Earlier diagnostic runs](../archive/exp15_diagnostics/README.md) document the static-patch, collapse and fine-tuning results.
 
+## Paired replay
+
+The [replay estimates](replay/paired.json) and [changes from the original run](replay/comparison.json) cover raw Qwen and Hybrid. A different embedding file hash led to a check of downstream scores. The absolute AUROC change stayed below 0.00018 for every seed and method. The positive counts remained 27/27 for means and 72/81 for individual seed comparisons.
+
+| Suite | Settings with a positive lower 95% bound | Full-label step 16 gain in AUROC points [95% interval] |
+|---|---:|---:|
+| Nebius | 9/9 | +1.139 [0.476, 1.819] |
+| Harbor 4B | 2/9 | +0.726 [-0.650, 2.169] |
+| Harbor 9B | 3/9 | +0.836 [-0.445, 2.290] |
+
+All five positive Harbor intervals occur with reduced labels. All six full-label Harbor intervals include zero. The 14/27 count is descriptive. The intervals overlap in task coverage and are unadjusted for multiple comparisons. The replay reused the same test suites and encoder checkpoints. It did not rerun the stopping or pruning simulations.
+
 ## Offline decisions
 
 [Replay log](exp15_step2c_early_abort_results.json) ? [Figure](../figures/fig10_exp15c_early_abort_pruning.png)
