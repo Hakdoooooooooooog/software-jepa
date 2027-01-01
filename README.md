@@ -8,9 +8,11 @@ Adding a learned summary of the first 8, 12 or 16 actions to frozen Qwen feature
 
 ## Mission and vision
 
-**Our mission** is to test whether learning from a coding agent's early actions and their observed outcomes helps predict issue resolution. We compare against simpler methods and report where the gains hold up across agents and repositories.
+**Our mission** at Software-JEPA is to develop and test lightweight, self-supervised models that learn from how coding agents interact with software. We study how these models can help agents draw on past experience and anticipate the consequences of proposed actions.
 
-**Our vision** is to help developers choose which attempts to continue when a coding agent tries several ways to solve an issue. We want those decisions to save time and compute without reducing the number of issues resolved, even on unfamiliar agents and repositories.
+**Our vision** is a coding agent whose language model reasons and writes code alongside a predictive companion. We want that companion to organize experience across sessions into a searchable “memory palace,” recall what happened in similar situations, and flag actions that may cause harm or stray from the developer's intent. One question is whether those warnings could help detect prompt injection alongside independent security controls.
+
+**Our current focus** is Trajectory-JEPA. We test whether an agent's first few actions and their observed outcomes help predict issue resolution across agents and repositories. This study leaves persistent memory, prediction of action consequences and prompt injection detection for future work.
 
 ## What the model adds
 
