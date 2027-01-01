@@ -1,18 +1,20 @@
-# Trajectory-JEPA: Self-Supervised Representations for Early Coding-Agent Success Prediction
+# Software-JEPA
+
+**Overarching goal:** Help a coding agent spend fewer tokens, remember useful past work, and stop a failing or harmful run earlier.
+
+Software-JEPA develops and tests lightweight models that learn from how coding agents interact with software. The intended system is a predictive companion beside the language model. That companion should anticipate the consequences of proposed actions, recall what happened in similar situations, and flag actions that may cause harm or stray from the developer's intent. One later question is whether those warnings could help detect prompt injection alongside independent security controls.
+
+Every later experiment can be checked against that goal: does this help a coding agent spend fewer tokens, remember useful past work, or stop a failing or harmful run earlier?
+
+## Current study: Trajectory-JEPA
 
 **Can a coding agent's first few actions predict whether it will resolve an issue?**
+
+Trajectory-JEPA is the current study under that goal. It tests whether an agent's first few actions and their observed outcomes help predict issue resolution across agents and repositories. Persistent memory, prediction of action consequences, live token savings, and prompt injection detection remain for later work.
 
 Adding a learned summary of the first 8, 12 or 16 actions to frozen Qwen features improved mean AUROC by **0.38 to 2.46 points**. The improvement appeared in 27/27 three-seed averages and 72/81 individual seed comparisons. These settings share tasks, so the counts describe consistency and do not establish statistical significance.
 
 [Research paper](paper/arxiv/trajectory_jepa_paper.pdf) ? [Two-page brief](paper/arxiv/trajectory_jepa_executive_brief.pdf) ? [Results](results/README.md) ? [Reproduce the study](REPRODUCIBILITY.md)
-
-## Mission and vision
-
-**Our mission** at Software-JEPA is to develop and test lightweight, self-supervised models that learn from how coding agents interact with software. We study how these models can help agents draw on past experience and anticipate the consequences of proposed actions.
-
-**Our vision** is a coding agent whose language model reasons and writes code alongside a predictive companion. We want that companion to organize experience across sessions into a searchable “memory palace,” recall what happened in similar situations, and flag actions that may cause harm or stray from the developer's intent. One question is whether those warnings could help detect prompt injection alongside independent security controls.
-
-**Our current focus** is Trajectory-JEPA. We test whether an agent's first few actions and their observed outcomes help predict issue resolution across agents and repositories. This study leaves persistent memory, prediction of action consequences and prompt injection detection for future work.
 
 ## What the model adds
 
