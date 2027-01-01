@@ -1,0 +1,2564 @@
+{
+  "artifact": "exp15_step2a_baselines.json",
+  "experiment": "exp15-Neural",
+  "step": "2A",
+  "execution": {
+    "host": "local-pc",
+    "cpu_only": true,
+    "gpu_training": false,
+    "pytorch_gpu": false,
+    "scratch_root": "<pack_dir>",
+    "hf_home": "<hf_home>",
+    "repo_modified": false,
+    "bootstrap": {
+      "n_resample": 1000,
+      "unit": "task/instance_id",
+      "ci": "95%"
+    }
+  },
+  "split_manifest": {
+    "path": "<pack_dir>/split_manifest.json",
+    "sizes": {
+      "nebius_train": {
+        "rows": 46481,
+        "valid_patch_rows": 41367,
+        "repos": 1188,
+        "instances": 2193,
+        "qualifying_multi_attempt_instances": 428,
+        "resolved_rows": 7397,
+        "resolve_rate": 0.1591402938835223
+      },
+      "nebius_val": {
+        "rows": 9182,
+        "valid_patch_rows": 8290,
+        "repos": 52,
+        "instances": 341,
+        "qualifying_multi_attempt_instances": 121,
+        "resolved_rows": 2121,
+        "resolve_rate": 0.23099542583315183
+      },
+      "nebius_test": {
+        "rows": 24373,
+        "valid_patch_rows": 20901,
+        "repos": 36,
+        "instances": 1057,
+        "qualifying_multi_attempt_instances": 252,
+        "resolved_rows": 3871,
+        "resolve_rate": 0.15882328806466173
+      },
+      "harbor_test_4b": {
+        "rows": 800,
+        "valid_patch_rows": 761,
+        "repos": 2,
+        "instances": 50,
+        "qualifying_multi_attempt_instances": 50,
+        "resolved_rows": 302,
+        "resolve_rate": 0.3775
+      },
+      "harbor_test_9b": {
+        "rows": 800,
+        "valid_patch_rows": 780,
+        "repos": 2,
+        "instances": 50,
+        "qualifying_multi_attempt_instances": 50,
+        "resolved_rows": 392,
+        "resolve_rate": 0.49
+      }
+    },
+    "repo_counts": {
+      "nebius_train": 1188,
+      "nebius_val": 52,
+      "nebius_test": 36
+    },
+    "qualifying_instances": {
+      "nebius_test": 252,
+      "nebius_val": 121
+    },
+    "assertions": {
+      "repos_train_intersect_val": [],
+      "repos_train_intersect_test": [],
+      "repos_val_intersect_test": [],
+      "nebius_intersect_harbor_repos": [],
+      "all_passed": true
+    },
+    "drop_counts": {
+      "nebius": {
+        "empty_or_null": 9478,
+        "malformed_diff": 0,
+        "valid_patch": 70558,
+        "n": 80036
+      },
+      "harbor_test_4b": {
+        "n": 800,
+        "empty_or_null": 39,
+        "malformed_diff": 0,
+        "reward_null": 4,
+        "valid_patch": 761,
+        "valid_and_labeled": 759
+      },
+      "harbor_test_9b": {
+        "n": 800,
+        "empty_or_null": 20,
+        "malformed_diff": 0,
+        "reward_null": 5,
+        "valid_patch": 780,
+        "valid_and_labeled": 776
+      }
+    },
+    "max_test_repo_share": 0.25
+  },
+  "pack": {
+    "dataset_a": "<pack_dir>/data/patch_test_outcomes.parquet",
+    "dataset_a_rows": 72093,
+    "dataset_a_mb": 23.182,
+    "dataset_b": "<pack_dir>/data/trajectory_prefixes.parquet",
+    "dataset_b_rows": 81636,
+    "dataset_b_mb": 79.327,
+    "prefix_slices": {
+      "t8": {
+        "n_rows": 72630,
+        "all_prefix_len_eq_t": true,
+        "length_shortcut_auroc_if_constant": 0.5,
+        "by_split": {
+          "nebius_train": {
+            "n_active": 40550,
+            "resolve_rate": 0.15639950678175094,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "nebius_val": {
+            "n_active": 8129,
+            "resolve_rate": 0.22819534998154756,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "nebius_test": {
+            "n_active": 22351,
+            "resolve_rate": 0.15489239855040043,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "harbor_test_4b": {
+            "n_active": 800,
+            "resolve_rate": 0.3775,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "harbor_test_9b": {
+            "n_active": 800,
+            "resolve_rate": 0.49,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          }
+        },
+        "size_mb": 32.16
+      },
+      "t12": {
+        "n_rows": 57298,
+        "all_prefix_len_eq_t": true,
+        "length_shortcut_auroc_if_constant": 0.5,
+        "by_split": {
+          "nebius_train": {
+            "n_active": 31382,
+            "resolve_rate": 0.11901727104709706,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "nebius_val": {
+            "n_active": 6284,
+            "resolve_rate": 0.1834818586887333,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "nebius_test": {
+            "n_active": 18039,
+            "resolve_rate": 0.11940794944287378,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "harbor_test_4b": {
+            "n_active": 794,
+            "resolve_rate": 0.37405541561712846,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "harbor_test_9b": {
+            "n_active": 799,
+            "resolve_rate": 0.48936170212765956,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          }
+        },
+        "size_mb": 40.195
+      },
+      "t16": {
+        "n_rows": 45080,
+        "all_prefix_len_eq_t": true,
+        "length_shortcut_auroc_if_constant": 0.5,
+        "by_split": {
+          "nebius_train": {
+            "n_active": 24317,
+            "resolve_rate": 0.08800427684336061,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "nebius_val": {
+            "n_active": 4851,
+            "resolve_rate": 0.14038342609771182,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "nebius_test": {
+            "n_active": 14382,
+            "resolve_rate": 0.08302044221944097,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "harbor_test_4b": {
+            "n_active": 756,
+            "resolve_rate": 0.34656084656084657,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "harbor_test_9b": {
+            "n_active": 774,
+            "resolve_rate": 0.47416020671834624,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          }
+        },
+        "size_mb": 42.654
+      }
+    },
+    "pack_files_mb": {
+      "patch_test_outcomes.parquet": 23.182,
+      "trajectory_prefixes.parquet": 79.327,
+      "trajectory_prefix_t8.parquet": 32.16,
+      "trajectory_prefix_t12.parquet": 40.195,
+      "trajectory_prefix_t16.parquet": 42.654
+    },
+    "pack_total_mb": 217.517,
+    "pack_under_300mb": true
+  },
+  "task_a_patch_resolve_and_per_test": {
+    "resolve": {
+      "nebius_test": {
+        "arm0a_patch_size": {
+          "global": {
+            "auroc": 0.6888502108440543,
+            "bootstrap_mean": 0.6886254352193476,
+            "ci95": [
+              0.6606126365333771,
+              0.7158320471402221
+            ],
+            "n_tasks": 1053,
+            "n": 20901,
+            "positive_rate": 0.18520644945217932,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5878471786243856,
+            "n_tasks_scored": 253,
+            "ci95": [
+              0.559673765057716,
+              0.6157676152300822
+            ]
+          },
+          "features": [
+            "log(edited_lines+1)",
+            "files_touched"
+          ],
+          "uses_total_steps": false
+        },
+        "arm0b_size_plus_steps_confound_reference": {
+          "global": {
+            "auroc": 0.7393284496655422,
+            "bootstrap_mean": 0.7396970911179652,
+            "ci95": [
+              0.7172207341549269,
+              0.7615024527705195
+            ],
+            "n_tasks": 1053,
+            "n": 20901,
+            "positive_rate": 0.18520644945217932,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.6200392767844856,
+            "n_tasks_scored": 253,
+            "ci95": [
+              0.5906200021843706,
+              0.6497282823775082
+            ]
+          },
+          "features": [
+            "log(edited_lines+1)",
+            "files_touched",
+            "total_steps"
+          ],
+          "uses_total_steps": true,
+          "note": "Upper confound reference ONLY; not a legitimate patch-only floor."
+        },
+        "arm1_tfidf_astcfg": {
+          "global": {
+            "auroc": 0.7508612530988744,
+            "bootstrap_mean": 0.7503414603345959,
+            "ci95": [
+              0.7261355455679709,
+              0.7732634941676416
+            ],
+            "n_tasks": 1053,
+            "n": 20901,
+            "positive_rate": 0.18520644945217932,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.684264387462849,
+            "n_tasks_scored": 253,
+            "ci95": [
+              0.6555733591058505,
+              0.7122456030065799
+            ]
+          },
+          "tuned_C": 0.1,
+          "val_auroc": 0.7208752924941662
+        },
+        "arm2_cosine_knn15": {
+          "global": {
+            "auroc": 0.5340983733630366,
+            "bootstrap_mean": 0.5335591381156491,
+            "ci95": [
+              0.5022256770718723,
+              0.5685543000412306
+            ],
+            "n_tasks": 1053,
+            "n": 20901,
+            "positive_rate": 0.18520644945217932,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5479391284464097,
+            "n_tasks_scored": 253,
+            "ci95": [
+              0.525602721473602,
+              0.5688018863466102
+            ]
+          }
+        },
+        "arm2_bm25_knn15": {
+          "global": {
+            "auroc": 0.5340983733630366,
+            "bootstrap_mean": 0.5343399403401183,
+            "ci95": [
+              0.5011339392402173,
+              0.5655454666075563
+            ],
+            "n_tasks": 1053,
+            "n": 20901,
+            "positive_rate": 0.18520644945217932,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5479391284464097,
+            "n_tasks_scored": 253,
+            "ci95": [
+              0.5265409681497376,
+              0.5707212381825689
+            ]
+          }
+        }
+      },
+      "harbor_test_4b": {
+        "arm0a_patch_size": {
+          "global": {
+            "auroc": 0.7471705768979959,
+            "bootstrap_mean": 0.7458602197289375,
+            "ci95": [
+              0.6692222938798303,
+              0.818586950928792
+            ],
+            "n_tasks": 50,
+            "n": 759,
+            "positive_rate": 0.39789196310935443,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5723641836262028,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.47362957692014185,
+              0.6689360123050027
+            ]
+          },
+          "features": [
+            "log(edited_lines+1)",
+            "files_touched"
+          ],
+          "uses_total_steps": false
+        },
+        "arm0b_size_plus_steps_confound_reference": {
+          "global": {
+            "auroc": 0.8091171910096077,
+            "bootstrap_mean": 0.8077838857121792,
+            "ci95": [
+              0.7243295214996165,
+              0.8806707346186379
+            ],
+            "n_tasks": 50,
+            "n": 759,
+            "positive_rate": 0.39789196310935443,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.6556625852779698,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.562879635321943,
+              0.7541236381140228
+            ]
+          },
+          "features": [
+            "log(edited_lines+1)",
+            "files_touched",
+            "total_steps"
+          ],
+          "uses_total_steps": true,
+          "note": "Upper confound reference ONLY; not a legitimate patch-only floor."
+        },
+        "arm1_tfidf_astcfg": {
+          "global": {
+            "auroc": 0.6808077441418987,
+            "bootstrap_mean": 0.677015586543314,
+            "ci95": [
+              0.580541720582726,
+              0.7680189860891788
+            ],
+            "n_tasks": 50,
+            "n": 759,
+            "positive_rate": 0.39789196310935443,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5295159425688273,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.42110837384214794,
+              0.6367744894439605
+            ]
+          },
+          "tuned_C": 0.1,
+          "val_auroc": 0.7208752924941662
+        },
+        "arm2_cosine_knn15": {
+          "global": {
+            "auroc": 0.5378874606923936,
+            "bootstrap_mean": 0.538426855371614,
+            "ci95": [
+              0.4346827679739856,
+              0.645232178499388
+            ],
+            "n_tasks": 50,
+            "n": 759,
+            "positive_rate": 0.39789196310935443,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.460749298333433,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.36560008018601764,
+              0.5548477300610715
+            ]
+          }
+        },
+        "arm2_bm25_knn15": {
+          "global": {
+            "auroc": 0.45618922717985133,
+            "bootstrap_mean": 0.45558702418401276,
+            "ci95": [
+              0.3868218374971826,
+              0.5257220273287252
+            ],
+            "n_tasks": 50,
+            "n": 759,
+            "positive_rate": 0.39789196310935443,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5475160896795512,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.46387688166534324,
+              0.6272948403092634
+            ]
+          }
+        }
+      },
+      "harbor_test_9b": {
+        "arm0a_patch_size": {
+          "global": {
+            "auroc": 0.6721673044217689,
+            "bootstrap_mean": 0.6713904709667415,
+            "ci95": [
+              0.5941322546689924,
+              0.749524472212833
+            ],
+            "n_tasks": 50,
+            "n": 776,
+            "positive_rate": 0.5051546391752577,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5822080199003276,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.4893631968103122,
+              0.6727947143668298
+            ]
+          },
+          "features": [
+            "log(edited_lines+1)",
+            "files_touched"
+          ],
+          "uses_total_steps": false
+        },
+        "arm0b_size_plus_steps_confound_reference": {
+          "global": {
+            "auroc": 0.7694316007653061,
+            "bootstrap_mean": 0.7677530936518834,
+            "ci95": [
+              0.6728465242946319,
+              0.8455852054586233
+            ],
+            "n_tasks": 50,
+            "n": 776,
+            "positive_rate": 0.5051546391752577,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.6551538009711086,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.5617776921262498,
+              0.7471521308552558
+            ]
+          },
+          "features": [
+            "log(edited_lines+1)",
+            "files_touched",
+            "total_steps"
+          ],
+          "uses_total_steps": true,
+          "note": "Upper confound reference ONLY; not a legitimate patch-only floor."
+        },
+        "arm1_tfidf_astcfg": {
+          "global": {
+            "auroc": 0.6626275510204082,
+            "bootstrap_mean": 0.6618039424788059,
+            "ci95": [
+              0.5685189925291794,
+              0.7517421448667188
+            ],
+            "n_tasks": 50,
+            "n": 776,
+            "positive_rate": 0.5051546391752577,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.595163256437295,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.5044463853454239,
+              0.6757568704443705
+            ]
+          },
+          "tuned_C": 0.1,
+          "val_auroc": 0.7208752924941662
+        },
+        "arm2_cosine_knn15": {
+          "global": {
+            "auroc": 0.563124468537415,
+            "bootstrap_mean": 0.5655299906532514,
+            "ci95": [
+              0.4699843383926267,
+              0.6653425710788733
+            ],
+            "n_tasks": 50,
+            "n": 776,
+            "positive_rate": 0.5051546391752577,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5220315679690679,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.43582679980276134,
+              0.6166940707084937
+            ]
+          }
+        },
+        "arm2_bm25_knn15": {
+          "global": {
+            "auroc": 0.49811330782312924,
+            "bootstrap_mean": 0.49785645244884436,
+            "ci95": [
+              0.4263489701540541,
+              0.5725067603054274
+            ],
+            "n_tasks": 50,
+            "n": 776,
+            "positive_rate": 0.5051546391752577,
+            "n_boot": 1000
+          },
+          "within_task": {
+            "mean_within_task_auroc": 0.5508156747099054,
+            "n_tasks_scored": 26,
+            "ci95": [
+              0.45276479596792096,
+              0.6474970979874826
+            ]
+          }
+        }
+      }
+    },
+    "per_test_all": {},
+    "per_test_discriminative": {},
+    "per_test": {
+      "per_test_all": {
+        "tuned_C": 0.3,
+        "splits": {
+          "nebius_test": {
+            "n_rows": 1266251,
+            "positive_rate": 0.9241714320462531,
+            "arm0a_patch_size": {
+              "auroc": 0.6217790966003499,
+              "bootstrap_mean": 0.621863012204601,
+              "ci95": [
+                0.5963098169911036,
+                0.6457721858324125
+              ],
+              "n_tasks": 921,
+              "n": 1266251,
+              "positive_rate": 0.9241714320462531,
+              "n_boot": 1000
+            },
+            "arm1_tfidf_test_overlap_astcfg": {
+              "auroc": 0.617748570043293,
+              "bootstrap_mean": 0.6179511904588552,
+              "ci95": [
+                0.5839319949171966,
+                0.6504736672106889
+              ],
+              "n_tasks": 921,
+              "n": 1266251,
+              "positive_rate": 0.9241714320462531,
+              "n_boot": 1000
+            },
+            "arm2_knn_resolve_plus_overlap": {
+              "auroc": 0.5181411995673166,
+              "bootstrap_mean": 0.5186383378968028,
+              "ci95": [
+                0.49290517371632947,
+                0.5428950669187051
+              ],
+              "n_tasks": 921,
+              "n": 1266251,
+              "positive_rate": 0.9241714320462531,
+              "n_boot": 1000
+            }
+          },
+          "harbor_test_4b": {
+            "n_rows": 28743,
+            "positive_rate": 0.932157394843962,
+            "arm0a_patch_size": {
+              "auroc": 0.7020187917433467,
+              "bootstrap_mean": 0.700540779623265,
+              "ci95": [
+                0.6199217569484725,
+                0.7787599433786393
+              ],
+              "n_tasks": 50,
+              "n": 28743,
+              "positive_rate": 0.932157394843962,
+              "n_boot": 1000
+            },
+            "arm1_tfidf_test_overlap_astcfg": {
+              "auroc": 0.5511072448123171,
+              "bootstrap_mean": 0.5632030935568401,
+              "ci95": [
+                0.42956196755923726,
+                0.6967242872081382
+              ],
+              "n_tasks": 50,
+              "n": 28743,
+              "positive_rate": 0.932157394843962,
+              "n_boot": 1000
+            },
+            "arm2_knn_resolve_plus_overlap": {
+              "auroc": 0.59555504834309,
+              "bootstrap_mean": 0.5956320886485162,
+              "ci95": [
+                0.517021851558174,
+                0.6740817029110611
+              ],
+              "n_tasks": 50,
+              "n": 28743,
+              "positive_rate": 0.932157394843962,
+              "n_boot": 1000
+            }
+          },
+          "harbor_test_9b": {
+            "n_rows": 29795,
+            "positive_rate": 0.9607316663869777,
+            "arm0a_patch_size": {
+              "auroc": 0.6807772179300564,
+              "bootstrap_mean": 0.6751846828675491,
+              "ci95": [
+                0.5974289588892295,
+                0.7500035220192138
+              ],
+              "n_tasks": 50,
+              "n": 29795,
+              "positive_rate": 0.9607316663869777,
+              "n_boot": 1000
+            },
+            "arm1_tfidf_test_overlap_astcfg": {
+              "auroc": 0.6189858993020565,
+              "bootstrap_mean": 0.6164061010559545,
+              "ci95": [
+                0.5215935155667115,
+                0.7050993606077297
+              ],
+              "n_tasks": 50,
+              "n": 29795,
+              "positive_rate": 0.9607316663869777,
+              "n_boot": 1000
+            },
+            "arm2_knn_resolve_plus_overlap": {
+              "auroc": 0.6404927107826671,
+              "bootstrap_mean": 0.6411178686850101,
+              "ci95": [
+                0.5741402619895085,
+                0.7068583853792859
+              ],
+              "n_tasks": 50,
+              "n": 29795,
+              "positive_rate": 0.9607316663869777,
+              "n_boot": 1000
+            }
+          }
+        }
+      },
+      "per_test_discriminative": {
+        "tuned_C": 0.1,
+        "splits": {
+          "nebius_test": {
+            "n_rows": 612438,
+            "positive_rate": 0.8990183496125322,
+            "arm0a_patch_size": {
+              "auroc": 0.6711306075174388,
+              "bootstrap_mean": 0.6713384495040681,
+              "ci95": [
+                0.6421485949163995,
+                0.6984631657220346
+              ],
+              "n_tasks": 715,
+              "n": 612438,
+              "positive_rate": 0.8990183496125322,
+              "n_boot": 1000
+            },
+            "arm1_tfidf_test_overlap_astcfg": {
+              "auroc": 0.6951799551733784,
+              "bootstrap_mean": 0.6944997505541322,
+              "ci95": [
+                0.6618652393812937,
+                0.7253383791615434
+              ],
+              "n_tasks": 715,
+              "n": 612438,
+              "positive_rate": 0.8990183496125322,
+              "n_boot": 1000
+            },
+            "arm2_knn_resolve_plus_overlap": {
+              "auroc": 0.5396706058791549,
+              "bootstrap_mean": 0.5395013138889782,
+              "ci95": [
+                0.5054348690015524,
+                0.5737441542394085
+              ],
+              "n_tasks": 715,
+              "n": 612438,
+              "positive_rate": 0.8990183496125322,
+              "n_boot": 1000
+            }
+          },
+          "harbor_test_4b": {
+            "n_rows": 17200,
+            "positive_rate": 0.9091860465116279,
+            "arm0a_patch_size": {
+              "auroc": 0.7717714687244489,
+              "bootstrap_mean": 0.7646680898753291,
+              "ci95": [
+                0.6583271949689045,
+                0.8529862548255507
+              ],
+              "n_tasks": 49,
+              "n": 17200,
+              "positive_rate": 0.9091860465116279,
+              "n_boot": 1000
+            },
+            "arm1_tfidf_test_overlap_astcfg": {
+              "auroc": 0.6943104463846643,
+              "bootstrap_mean": 0.697812082203224,
+              "ci95": [
+                0.5715572014341099,
+                0.8132818006777985
+              ],
+              "n_tasks": 49,
+              "n": 17200,
+              "positive_rate": 0.9091860465116279,
+              "n_boot": 1000
+            },
+            "arm2_knn_resolve_plus_overlap": {
+              "auroc": 0.6262614140118647,
+              "bootstrap_mean": 0.6209856184027567,
+              "ci95": [
+                0.514833616152736,
+                0.7234466520478899
+              ],
+              "n_tasks": 49,
+              "n": 17200,
+              "positive_rate": 0.9091860465116279,
+              "n_boot": 1000
+            }
+          },
+          "harbor_test_9b": {
+            "n_rows": 18010,
+            "positive_rate": 0.9503053858967241,
+            "arm0a_patch_size": {
+              "auroc": 0.7302050049207056,
+              "bootstrap_mean": 0.7246550371629794,
+              "ci95": [
+                0.6413519669077018,
+                0.793205069280457
+              ],
+              "n_tasks": 48,
+              "n": 18010,
+              "positive_rate": 0.9503053858967241,
+              "n_boot": 1000
+            },
+            "arm1_tfidf_test_overlap_astcfg": {
+              "auroc": 0.6911663622847088,
+              "bootstrap_mean": 0.6805316595420929,
+              "ci95": [
+                0.5511066037567471,
+                0.7914933505106664
+              ],
+              "n_tasks": 48,
+              "n": 18010,
+              "positive_rate": 0.9503053858967241,
+              "n_boot": 1000
+            },
+            "arm2_knn_resolve_plus_overlap": {
+              "auroc": 0.6647586732537207,
+              "bootstrap_mean": 0.6645437468575827,
+              "ci95": [
+                0.5696395073348582,
+                0.754679191392604
+              ],
+              "n_tasks": 48,
+              "n": 18010,
+              "positive_rate": 0.9503053858967241,
+              "n_boot": 1000
+            }
+          }
+        }
+      }
+    }
+  },
+  "best_of_k": {
+    "nebius_test": {
+      "k=1": {
+        "uniform_random_at_k": {
+          "mean": 0.10042218867535131,
+          "bootstrap_mean": 0.10078981702765574,
+          "ci95": [
+            0.08742344107851896,
+            0.11496335931230808
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.09591642924976258,
+          "bootstrap_mean": 0.0960721747388414,
+          "ci95": [
+            0.07977207977207977,
+            0.11490978157644824
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.09211775878442545,
+          "bootstrap_mean": 0.09184710351377018,
+          "ci95": [
+            0.07405033238366572,
+            0.10921177587844255
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.11301044634377967,
+          "bootstrap_mean": 0.11290123456790124,
+          "ci95": [
+            0.09399335232668567,
+            0.13200379867046533
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.08831908831908832,
+          "bootstrap_mean": 0.08867521367521368,
+          "ci95": [
+            0.07215099715099715,
+            0.10541310541310542
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.09211775878442545,
+          "bootstrap_mean": 0.0925925925925926,
+          "ci95": [
+            0.07597340930674264,
+            0.11016144349477683
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=2": {
+        "uniform_random_at_k": {
+          "mean": 0.13850570083903285,
+          "bootstrap_mean": 0.137964809574198,
+          "ci95": [
+            0.11997540191364416,
+            0.15627037472033448
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.1291547958214625,
+          "bootstrap_mean": 0.12891737891737892,
+          "ci95": [
+            0.10826210826210826,
+            0.14817188983855648
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.13200379867046533,
+          "bootstrap_mean": 0.13210826210826213,
+          "ci95": [
+            0.11203703703703705,
+            0.1519705603038936
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.14150047483380818,
+          "bootstrap_mean": 0.14125546058879393,
+          "ci95": [
+            0.11965811965811966,
+            0.16334283000949668
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.12060778727445394,
+          "bootstrap_mean": 0.12088224121557455,
+          "ci95": [
+            0.10161443494776828,
+            0.1396011396011396
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.13200379867046533,
+          "bootstrap_mean": 0.1320807217473884,
+          "ci95": [
+            0.1120607787274454,
+            0.15384615384615385
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=4": {
+        "uniform_random_at_k": {
+          "mean": 0.17434097602437454,
+          "bootstrap_mean": 0.17442368357899332,
+          "ci95": [
+            0.15507071272924422,
+            0.19510457044817384
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.16524216524216523,
+          "bootstrap_mean": 0.16498385565052232,
+          "ci95": [
+            0.14245014245014245,
+            0.18803418803418803
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.16144349477682812,
+          "bootstrap_mean": 0.16117378917378916,
+          "ci95": [
+            0.13865147198480532,
+            0.18330959164292496
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.1737891737891738,
+          "bootstrap_mean": 0.17369895536562205,
+          "ci95": [
+            0.150997150997151,
+            0.19753086419753085
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.157644824311491,
+          "bootstrap_mean": 0.15784615384615386,
+          "ci95": [
+            0.13580246913580246,
+            0.1794871794871795
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.16049382716049382,
+          "bootstrap_mean": 0.15969990503323836,
+          "ci95": [
+            0.13862773029439696,
+            0.18233618233618235
+          ],
+          "n_tasks": 1053,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      }
+    },
+    "harbor_test_4b": {
+      "k=1": {
+        "uniform_random_at_k": {
+          "mean": 0.3813928571428572,
+          "bootstrap_mean": 0.3797720952380953,
+          "ci95": [
+            0.2729160714285714,
+            0.4809169642857143
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.44,
+          "bootstrap_mean": 0.44074,
+          "ci95": [
+            0.3,
+            0.58
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.42,
+          "bootstrap_mean": 0.42008000000000006,
+          "ci95": [
+            0.28,
+            0.58
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.36,
+          "bootstrap_mean": 0.35828000000000004,
+          "ci95": [
+            0.22,
+            0.5
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.32,
+          "bootstrap_mean": 0.32267999999999997,
+          "ci95": [
+            0.2,
+            0.46
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.42,
+          "bootstrap_mean": 0.418,
+          "ci95": [
+            0.28,
+            0.56
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=2": {
+        "uniform_random_at_k": {
+          "mean": 0.48318315018315017,
+          "bootstrap_mean": 0.4821348534798535,
+          "ci95": [
+            0.36363214285714285,
+            0.6077226190476189
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.5,
+          "bootstrap_mean": 0.50094,
+          "ci95": [
+            0.36,
+            0.64
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.48,
+          "bootstrap_mean": 0.47664,
+          "ci95": [
+            0.34,
+            0.62
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.46,
+          "bootstrap_mean": 0.46146000000000004,
+          "ci95": [
+            0.34,
+            0.6
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.4,
+          "bootstrap_mean": 0.39964000000000005,
+          "ci95": [
+            0.26,
+            0.54
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.48,
+          "bootstrap_mean": 0.47708000000000006,
+          "ci95": [
+            0.34,
+            0.62
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=4": {
+        "uniform_random_at_k": {
+          "mean": 0.5594202464202465,
+          "bootstrap_mean": 0.5588261468531468,
+          "ci95": [
+            0.4330910006660007,
+            0.6816976023976024
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.58,
+          "bootstrap_mean": 0.57462,
+          "ci95": [
+            0.44,
+            0.72
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.56,
+          "bootstrap_mean": 0.55598,
+          "ci95": [
+            0.42,
+            0.68
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.56,
+          "bootstrap_mean": 0.55966,
+          "ci95": [
+            0.42,
+            0.7
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.5,
+          "bootstrap_mean": 0.50052,
+          "ci95": [
+            0.36,
+            0.64
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.56,
+          "bootstrap_mean": 0.5565399999999999,
+          "ci95": [
+            0.42,
+            0.6804999999999995
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      }
+    },
+    "harbor_test_9b": {
+      "k=1": {
+        "uniform_random_at_k": {
+          "mean": 0.4927857142857143,
+          "bootstrap_mean": 0.48987375,
+          "ci95": [
+            0.36665446428571435,
+            0.603114880952381
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.52,
+          "bootstrap_mean": 0.51988,
+          "ci95": [
+            0.38,
+            0.66
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.5,
+          "bootstrap_mean": 0.50504,
+          "ci95": [
+            0.36,
+            0.64
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.6,
+          "bootstrap_mean": 0.5995,
+          "ci95": [
+            0.44,
+            0.74
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.44,
+          "bootstrap_mean": 0.44096,
+          "ci95": [
+            0.3,
+            0.58
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.5,
+          "bootstrap_mean": 0.49712,
+          "ci95": [
+            0.36,
+            0.64
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=2": {
+        "uniform_random_at_k": {
+          "mean": 0.5816200466200466,
+          "bootstrap_mean": 0.5819064735264735,
+          "ci95": [
+            0.4527282176157176,
+            0.7002951257076259
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.6,
+          "bootstrap_mean": 0.59548,
+          "ci95": [
+            0.46,
+            0.72
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.62,
+          "bootstrap_mean": 0.6175,
+          "ci95": [
+            0.48,
+            0.76
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.6,
+          "bootstrap_mean": 0.60112,
+          "ci95": [
+            0.46,
+            0.74
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.56,
+          "bootstrap_mean": 0.5609,
+          "ci95": [
+            0.42,
+            0.7
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.62,
+          "bootstrap_mean": 0.6180999999999999,
+          "ci95": [
+            0.48,
+            0.76
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=4": {
+        "uniform_random_at_k": {
+          "mean": 0.6487642357642358,
+          "bootstrap_mean": 0.647873625041625,
+          "ci95": [
+            0.5336576756576756,
+            0.7648633033633032
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.66,
+          "bootstrap_mean": 0.6578999999999998,
+          "ci95": [
+            0.52,
+            0.78
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.66,
+          "bootstrap_mean": 0.65986,
+          "ci95": [
+            0.52,
+            0.78
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.64,
+          "bootstrap_mean": 0.6420799999999999,
+          "ci95": [
+            0.52,
+            0.78
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.58,
+          "bootstrap_mean": 0.58018,
+          "ci95": [
+            0.46,
+            0.72
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.66,
+          "bootstrap_mean": 0.6629400000000001,
+          "ci95": [
+            0.54,
+            0.78
+          ],
+          "n_tasks": 50,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      }
+    }
+  },
+  "task_b_fixed_prefix": {
+    "t8": {
+      "tuned_C_arm1": 0.1,
+      "val_auroc_arm1": 0.6221496837588404,
+      "audit": {
+        "n_rows": 72630,
+        "all_prefix_len_eq_t": true,
+        "length_shortcut_auroc_if_constant": 0.5,
+        "by_split": {
+          "nebius_train": {
+            "n_active": 40550,
+            "resolve_rate": 0.15639950678175094,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "nebius_val": {
+            "n_active": 8129,
+            "resolve_rate": 0.22819534998154756,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "nebius_test": {
+            "n_active": 22351,
+            "resolve_rate": 0.15489239855040043,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "harbor_test_4b": {
+            "n_active": 800,
+            "resolve_rate": 0.3775,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          },
+          "harbor_test_9b": {
+            "n_active": 800,
+            "resolve_rate": 0.49,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 8,
+            "prefix_len_max": 8
+          }
+        },
+        "size_mb": 32.16
+      },
+      "splits": {
+        "nebius_test": {
+          "n_active": 22351,
+          "resolve_rate": 0.15489239855040043,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5237533825496816,
+            "bootstrap_mean": 0.5238501450037645,
+            "ci95": [
+              0.4918829388461818,
+              0.5551547770367832
+            ],
+            "n_tasks": 1053,
+            "n": 22351,
+            "positive_rate": 0.15489239855040043,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.6753914955561939,
+            "bootstrap_mean": 0.6748572560057337,
+            "ci95": [
+              0.6415231277737908,
+              0.7074595149503502
+            ],
+            "n_tasks": 1053,
+            "n": 22351,
+            "positive_rate": 0.15489239855040043,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5098778524872986,
+            "bootstrap_mean": 0.5104532910351156,
+            "ci95": [
+              0.47557110575284095,
+              0.5447701619206909
+            ],
+            "n_tasks": 1053,
+            "n": 22351,
+            "positive_rate": 0.15489239855040043,
+            "n_boot": 1000
+          }
+        },
+        "harbor_test_4b": {
+          "n_active": 796,
+          "resolve_rate": 0.3793969849246231,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5945216773467035,
+            "bootstrap_mean": 0.5921790518855444,
+            "ci95": [
+              0.5160930352041283,
+              0.6608639339167273
+            ],
+            "n_tasks": 50,
+            "n": 796,
+            "positive_rate": 0.3793969849246231,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.5862871008392097,
+            "bootstrap_mean": 0.5821596573384622,
+            "ci95": [
+              0.4878918783553281,
+              0.6776335304944094
+            ],
+            "n_tasks": 50,
+            "n": 796,
+            "positive_rate": 0.3793969849246231,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5038039252486796,
+            "bootstrap_mean": 0.5037900296483206,
+            "ci95": [
+              0.39978589849747276,
+              0.6120242235286617
+            ],
+            "n_tasks": 50,
+            "n": 796,
+            "positive_rate": 0.3793969849246231,
+            "n_boot": 1000
+          }
+        },
+        "harbor_test_9b": {
+          "n_active": 795,
+          "resolve_rate": 0.4930817610062893,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5271433635488935,
+            "bootstrap_mean": 0.5279739215544736,
+            "ci95": [
+              0.4408274943939037,
+              0.6109464113430627
+            ],
+            "n_tasks": 50,
+            "n": 795,
+            "positive_rate": 0.4930817610062893,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.5457980959133033,
+            "bootstrap_mean": 0.544890016338635,
+            "ci95": [
+              0.43949490860495327,
+              0.6495877005526625
+            ],
+            "n_tasks": 50,
+            "n": 795,
+            "positive_rate": 0.4930817610062893,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.4845514508532942,
+            "bootstrap_mean": 0.48336699829411406,
+            "ci95": [
+              0.3915228958285486,
+              0.5758686777678979
+            ],
+            "n_tasks": 50,
+            "n": 795,
+            "positive_rate": 0.4930817610062893,
+            "n_boot": 1000
+          }
+        }
+      }
+    },
+    "t12": {
+      "tuned_C_arm1": 0.3,
+      "val_auroc_arm1": 0.6005096649906027,
+      "audit": {
+        "n_rows": 57298,
+        "all_prefix_len_eq_t": true,
+        "length_shortcut_auroc_if_constant": 0.5,
+        "by_split": {
+          "nebius_train": {
+            "n_active": 31382,
+            "resolve_rate": 0.11901727104709706,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "nebius_val": {
+            "n_active": 6284,
+            "resolve_rate": 0.1834818586887333,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "nebius_test": {
+            "n_active": 18039,
+            "resolve_rate": 0.11940794944287378,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "harbor_test_4b": {
+            "n_active": 794,
+            "resolve_rate": 0.37405541561712846,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          },
+          "harbor_test_9b": {
+            "n_active": 799,
+            "resolve_rate": 0.48936170212765956,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 12,
+            "prefix_len_max": 12
+          }
+        },
+        "size_mb": 40.195
+      },
+      "splits": {
+        "nebius_test": {
+          "n_active": 18039,
+          "resolve_rate": 0.11940794944287378,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5197828285883712,
+            "bootstrap_mean": 0.5188086139722229,
+            "ci95": [
+              0.4881005553247832,
+              0.5521666618381007
+            ],
+            "n_tasks": 1048,
+            "n": 18039,
+            "positive_rate": 0.11940794944287378,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.6657857120102735,
+            "bootstrap_mean": 0.6664067469572996,
+            "ci95": [
+              0.6286051844129101,
+              0.699633505258541
+            ],
+            "n_tasks": 1048,
+            "n": 18039,
+            "positive_rate": 0.11940794944287378,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5107140780020277,
+            "bootstrap_mean": 0.5102032775789672,
+            "ci95": [
+              0.47157742107609246,
+              0.5505239306587081
+            ],
+            "n_tasks": 1048,
+            "n": 18039,
+            "positive_rate": 0.11940794944287378,
+            "n_boot": 1000
+          }
+        },
+        "harbor_test_4b": {
+          "n_active": 790,
+          "resolve_rate": 0.3759493670886076,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5479541868994202,
+            "bootstrap_mean": 0.5477465617991102,
+            "ci95": [
+              0.46611619123728676,
+              0.627451210776081
+            ],
+            "n_tasks": 50,
+            "n": 790,
+            "positive_rate": 0.3759493670886076,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.5460623817621789,
+            "bootstrap_mean": 0.5467646452449265,
+            "ci95": [
+              0.44256742304237573,
+              0.6524113959117481
+            ],
+            "n_tasks": 50,
+            "n": 790,
+            "positive_rate": 0.3759493670886076,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5735003858736112,
+            "bootstrap_mean": 0.5718621435399122,
+            "ci95": [
+              0.4644631485921575,
+              0.6766444826643536
+            ],
+            "n_tasks": 50,
+            "n": 790,
+            "positive_rate": 0.3759493670886076,
+            "n_boot": 1000
+          }
+        },
+        "harbor_test_9b": {
+          "n_active": 794,
+          "resolve_rate": 0.4924433249370277,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5243760035031382,
+            "bootstrap_mean": 0.5223973904081741,
+            "ci95": [
+              0.42845629840749516,
+              0.6164034999609548
+            ],
+            "n_tasks": 50,
+            "n": 794,
+            "positive_rate": 0.4924433249370277,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.5633262043624225,
+            "bootstrap_mean": 0.5591263514114997,
+            "ci95": [
+              0.4542860446105486,
+              0.6675670681789777
+            ],
+            "n_tasks": 50,
+            "n": 794,
+            "positive_rate": 0.4924433249370277,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5393151110913672,
+            "bootstrap_mean": 0.5387348786267617,
+            "ci95": [
+              0.4272754240033146,
+              0.6457367371988527
+            ],
+            "n_tasks": 50,
+            "n": 794,
+            "positive_rate": 0.4924433249370277,
+            "n_boot": 1000
+          }
+        }
+      }
+    },
+    "t16": {
+      "tuned_C_arm1": 1.0,
+      "val_auroc_arm1": 0.6109582818326836,
+      "audit": {
+        "n_rows": 45080,
+        "all_prefix_len_eq_t": true,
+        "length_shortcut_auroc_if_constant": 0.5,
+        "by_split": {
+          "nebius_train": {
+            "n_active": 24317,
+            "resolve_rate": 0.08800427684336061,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "nebius_val": {
+            "n_active": 4851,
+            "resolve_rate": 0.14038342609771182,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "nebius_test": {
+            "n_active": 14382,
+            "resolve_rate": 0.08302044221944097,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "harbor_test_4b": {
+            "n_active": 756,
+            "resolve_rate": 0.34656084656084657,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          },
+          "harbor_test_9b": {
+            "n_active": 774,
+            "resolve_rate": 0.47416020671834624,
+            "prefix_len_eq_t_frac": 1.0,
+            "prefix_len_min": 16,
+            "prefix_len_max": 16
+          }
+        },
+        "size_mb": 42.654
+      },
+      "splits": {
+        "nebius_test": {
+          "n_active": 14382,
+          "resolve_rate": 0.08302044221944097,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5218089804497159,
+            "bootstrap_mean": 0.521206292366252,
+            "ci95": [
+              0.49286475431820165,
+              0.5517269841025616
+            ],
+            "n_tasks": 1038,
+            "n": 14382,
+            "positive_rate": 0.08302044221944097,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.675319779567131,
+            "bootstrap_mean": 0.6742783356082876,
+            "ci95": [
+              0.6406761754673211,
+              0.7062657310014896
+            ],
+            "n_tasks": 1038,
+            "n": 14382,
+            "positive_rate": 0.08302044221944097,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5087068709740188,
+            "bootstrap_mean": 0.5083938016670055,
+            "ci95": [
+              0.47083017039657826,
+              0.5464059021304488
+            ],
+            "n_tasks": 1038,
+            "n": 14382,
+            "positive_rate": 0.08302044221944097,
+            "n_boot": 1000
+          }
+        },
+        "harbor_test_4b": {
+          "n_active": 752,
+          "resolve_rate": 0.3484042553191489,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5171288362673313,
+            "bootstrap_mean": 0.5156709172014287,
+            "ci95": [
+              0.4349152443967007,
+              0.5959712714852983
+            ],
+            "n_tasks": 50,
+            "n": 752,
+            "positive_rate": 0.3484042553191489,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.5632730954977412,
+            "bootstrap_mean": 0.5613843880422464,
+            "ci95": [
+              0.4622968403611957,
+              0.6638526002506266
+            ],
+            "n_tasks": 50,
+            "n": 752,
+            "positive_rate": 0.3484042553191489,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.6110764916653685,
+            "bootstrap_mean": 0.6094939773310193,
+            "ci95": [
+              0.500820634544334,
+              0.7146006186573368
+            ],
+            "n_tasks": 50,
+            "n": 752,
+            "positive_rate": 0.3484042553191489,
+            "n_boot": 1000
+          }
+        },
+        "harbor_test_9b": {
+          "n_active": 769,
+          "resolve_rate": 0.47724317295188556,
+          "prefix_len_eq_t_frac": 1.0,
+          "length_shortcut_auroc": 0.5,
+          "arm0_prefix_counts": {
+            "auroc": 0.5187346645519,
+            "bootstrap_mean": 0.5193962261418044,
+            "ci95": [
+              0.4261855030719664,
+              0.6115326498159026
+            ],
+            "n_tasks": 50,
+            "n": 769,
+            "positive_rate": 0.47724317295188556,
+            "n_boot": 1000
+          },
+          "arm0b_total_steps": {
+            "disabled": true,
+            "reason": "Arm 0b is disabled on fixed-prefix slices"
+          },
+          "arm1_tfidf_prefix": {
+            "auroc": 0.603420228557485,
+            "bootstrap_mean": 0.599131315874095,
+            "ci95": [
+              0.49725950933967794,
+              0.7006464458704779
+            ],
+            "n_tasks": 50,
+            "n": 769,
+            "positive_rate": 0.47724317295188556,
+            "n_boot": 1000
+          },
+          "arm2_cosine_knn15": {
+            "auroc": 0.5838721921726517,
+            "bootstrap_mean": 0.5842596700486098,
+            "ci95": [
+              0.4785464393912948,
+              0.6840506952454617
+            ],
+            "n_tasks": 50,
+            "n": 769,
+            "positive_rate": 0.47724317295188556,
+            "n_boot": 1000
+          }
+        }
+      }
+    }
+  },
+  "step2b_target_thresholds": {
+    "resolve_auroc": {
+      "nebius_test": {
+        "best_baseline": 0.7508612530988744,
+        "arm5_must_clear": 0.8008612530988745,
+        "margin": 0.05,
+        "excluded_from_floor": [
+          "arm0b_size_plus_steps_confound_reference"
+        ]
+      },
+      "harbor_test_4b": {
+        "best_baseline": 0.7471705768979959,
+        "arm5_must_clear": 0.797170576897996,
+        "margin": 0.05,
+        "excluded_from_floor": [
+          "arm0b_size_plus_steps_confound_reference"
+        ]
+      },
+      "harbor_test_9b": {
+        "best_baseline": 0.6721673044217689,
+        "arm5_must_clear": 0.7221673044217689,
+        "margin": 0.05,
+        "excluded_from_floor": [
+          "arm0b_size_plus_steps_confound_reference"
+        ]
+      }
+    },
+    "best_of_k": {
+      "nebius_test": {
+        "k=1": {
+          "best_patch_only_baseline": 0.11301044634377967,
+          "best_patch_only_name": "arm1_tfidf_astcfg_at_k",
+          "uniform_random": 0.10042218867535131,
+          "shortest_plus_smallest_step_using": 0.09591642924976258,
+          "best_including_references": 0.11301044634377967,
+          "arm5_must_clear": 0.16301044634377967,
+          "margin_pp": 5
+        },
+        "k=2": {
+          "best_patch_only_baseline": 0.14150047483380818,
+          "best_patch_only_name": "arm1_tfidf_astcfg_at_k",
+          "uniform_random": 0.13850570083903285,
+          "shortest_plus_smallest_step_using": 0.1291547958214625,
+          "best_including_references": 0.14150047483380818,
+          "arm5_must_clear": 0.19150047483380817,
+          "margin_pp": 5
+        }
+      },
+      "harbor_test_4b": {
+        "k=1": {
+          "best_patch_only_baseline": 0.42,
+          "best_patch_only_name": "arm0a_patch_size_at_k",
+          "uniform_random": 0.3813928571428572,
+          "shortest_plus_smallest_step_using": 0.44,
+          "best_including_references": 0.44,
+          "arm5_must_clear": 0.49,
+          "margin_pp": 5
+        },
+        "k=2": {
+          "best_patch_only_baseline": 0.48,
+          "best_patch_only_name": "arm0a_patch_size_at_k",
+          "uniform_random": 0.48318315018315017,
+          "shortest_plus_smallest_step_using": 0.5,
+          "best_including_references": 0.5,
+          "arm5_must_clear": 0.55,
+          "margin_pp": 5
+        }
+      },
+      "harbor_test_9b": {
+        "k=1": {
+          "best_patch_only_baseline": 0.6,
+          "best_patch_only_name": "arm1_tfidf_astcfg_at_k",
+          "uniform_random": 0.4927857142857143,
+          "shortest_plus_smallest_step_using": 0.52,
+          "best_including_references": 0.6,
+          "arm5_must_clear": 0.65,
+          "margin_pp": 5
+        },
+        "k=2": {
+          "best_patch_only_baseline": 0.62,
+          "best_patch_only_name": "arm0a_patch_size_at_k",
+          "uniform_random": 0.5816200466200466,
+          "shortest_plus_smallest_step_using": 0.6,
+          "best_including_references": 0.62,
+          "arm5_must_clear": 0.67,
+          "margin_pp": 5
+        }
+      },
+      "nebius_test_qualifying": {
+        "k=1": {
+          "best_patch_only_baseline": 0.42857142857142855,
+          "best_patch_only_name": "arm1_tfidf_astcfg_at_k",
+          "uniform_random": 0.3786159973881413,
+          "shortest_plus_smallest_step_using": 0.3611111111111111,
+          "best_including_references": 0.42857142857142855,
+          "arm5_must_clear": 0.47857142857142854,
+          "margin_pp": 5,
+          "eval_set": "qualifying_nebius_test_252"
+        },
+        "k=2": {
+          "best_patch_only_baseline": 0.5476190476190477,
+          "best_patch_only_name": "arm1_tfidf_astcfg_at_k",
+          "uniform_random": 0.5364279218922021,
+          "shortest_plus_smallest_step_using": 0.49603174603174605,
+          "best_including_references": 0.5476190476190477,
+          "arm5_must_clear": 0.5976190476190477,
+          "margin_pp": 5,
+          "eval_set": "qualifying_nebius_test_252"
+        }
+      }
+    },
+    "prefix_auroc": {
+      "t8": {
+        "nebius_test": {
+          "best_baseline": 0.6753914955561939,
+          "arm5_must_clear": 0.725391495556194,
+          "margin": 0.05
+        },
+        "harbor_test_4b": {
+          "best_baseline": 0.5945216773467035,
+          "arm5_must_clear": 0.6445216773467035,
+          "margin": 0.05
+        },
+        "harbor_test_9b": {
+          "best_baseline": 0.5457980959133033,
+          "arm5_must_clear": 0.5957980959133033,
+          "margin": 0.05
+        }
+      },
+      "t12": {
+        "nebius_test": {
+          "best_baseline": 0.6657857120102735,
+          "arm5_must_clear": 0.7157857120102735,
+          "margin": 0.05
+        },
+        "harbor_test_4b": {
+          "best_baseline": 0.5735003858736112,
+          "arm5_must_clear": 0.6235003858736112,
+          "margin": 0.05
+        },
+        "harbor_test_9b": {
+          "best_baseline": 0.5633262043624225,
+          "arm5_must_clear": 0.6133262043624226,
+          "margin": 0.05
+        }
+      },
+      "t16": {
+        "nebius_test": {
+          "best_baseline": 0.675319779567131,
+          "arm5_must_clear": 0.725319779567131,
+          "margin": 0.05
+        },
+        "harbor_test_4b": {
+          "best_baseline": 0.6110764916653685,
+          "arm5_must_clear": 0.6610764916653685,
+          "margin": 0.05
+        },
+        "harbor_test_9b": {
+          "best_baseline": 0.603420228557485,
+          "arm5_must_clear": 0.653420228557485,
+          "margin": 0.05
+        }
+      }
+    },
+    "per_test_auroc": {
+      "nebius_test": {
+        "best_baseline_discriminative": 0.6951799551733784,
+        "arm5_must_clear": 0.7451799551733784,
+        "margin": 0.05
+      },
+      "harbor_test_4b": {
+        "best_baseline_discriminative": 0.7717714687244489,
+        "arm5_must_clear": 0.821771468724449,
+        "margin": 0.05
+      },
+      "harbor_test_9b": {
+        "best_baseline_discriminative": 0.7302050049207056,
+        "arm5_must_clear": 0.7802050049207057,
+        "margin": 0.05
+      }
+    }
+  },
+  "tuning": {
+    "arm0a_C": 0.1,
+    "arm0a_val_auroc": 0.6615332827542069,
+    "arm0b_C": 10.0,
+    "arm0b_val_auroc": 0.6940252508913444,
+    "arm1_C": 0.1,
+    "arm1_val_auroc": 0.7208752924941662
+  },
+  "elapsed_sec": 4432.65,
+  "task_a_qualifying_nebius_test": {
+    "definition": "nebius_test instances with >=4 valid-patch attempts and both resolved and unresolved labels",
+    "resolve": {
+      "n_tasks": 252,
+      "n_rows": 10390,
+      "arm0a_patch_size": {
+        "global": {
+          "auroc": 0.6367739552540316,
+          "bootstrap_mean": 0.6362515869725448,
+          "ci95": [
+            0.6046074940688491,
+            0.6667794598708968
+          ],
+          "n_tasks": 252,
+          "n": 10390,
+          "positive_rate": 0.3645813282001925,
+          "n_boot": 1000
+        },
+        "within_task": {
+          "mean_within_task_auroc": 0.5872037150474984,
+          "n_tasks_scored": 252,
+          "ci95": [
+            0.5595391258536198,
+            0.615341043486432
+          ]
+        }
+      },
+      "arm1_tfidf_astcfg": {
+        "global": {
+          "auroc": 0.6907536898837414,
+          "bootstrap_mean": 0.6909750877912214,
+          "ci95": [
+            0.6595992238483595,
+            0.7199096390398803
+          ],
+          "n_tasks": 252,
+          "n": 10390,
+          "positive_rate": 0.3645813282001925,
+          "n_boot": 1000
+        },
+        "within_task": {
+          "mean_within_task_auroc": 0.6830114683654793,
+          "n_tasks_scored": 252,
+          "ci95": [
+            0.6541931189889105,
+            0.710091246870373
+          ]
+        }
+      },
+      "arm2_cosine_knn15": {
+        "global": {
+          "auroc": 0.5194287705847033,
+          "bootstrap_mean": 0.519456733414119,
+          "ci95": [
+            0.4861530401483881,
+            0.5536933306622036
+          ],
+          "n_tasks": 252,
+          "n": 10390,
+          "positive_rate": 0.3645813282001925,
+          "n_boot": 1000
+        },
+        "within_task": {
+          "mean_within_task_auroc": 0.5481293630831018,
+          "n_tasks_scored": 252,
+          "ci95": [
+            0.5255597208474264,
+            0.5708860424501356
+          ]
+        }
+      }
+    },
+    "best_of_k": {
+      "k=1": {
+        "uniform_random_at_k": {
+          "mean": 0.3786159973881413,
+          "bootstrap_mean": 0.37854354270542995,
+          "ci95": [
+            0.34471998860425485,
+            0.41281577389873464
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.3611111111111111,
+          "bootstrap_mean": 0.3598293650793651,
+          "ci95": [
+            0.30158730158730157,
+            0.42063492063492064
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.34523809523809523,
+          "bootstrap_mean": 0.3448015873015873,
+          "ci95": [
+            0.2896825396825397,
+            0.40476190476190477
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.42857142857142855,
+          "bootstrap_mean": 0.42921428571428577,
+          "ci95": [
+            0.36904761904761907,
+            0.4881944444444443
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.32936507936507936,
+          "bootstrap_mean": 0.32895238095238094,
+          "ci95": [
+            0.27380952380952384,
+            0.38095238095238093
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.34523809523809523,
+          "bootstrap_mean": 0.3451190476190476,
+          "ci95": [
+            0.2857142857142857,
+            0.40476190476190477
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=2": {
+        "uniform_random_at_k": {
+          "mean": 0.5364279218922021,
+          "bootstrap_mean": 0.5359848746826873,
+          "ci95": [
+            0.49580452809972475,
+            0.5760850381039091
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.49603174603174605,
+          "bootstrap_mean": 0.49614682539682536,
+          "ci95": [
+            0.43253968253968256,
+            0.5595238095238095
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.5079365079365079,
+          "bootstrap_mean": 0.5086150793650793,
+          "ci95": [
+            0.4444444444444444,
+            0.5675595238095237
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.5476190476190477,
+          "bootstrap_mean": 0.5486468253968253,
+          "ci95": [
+            0.4880952380952381,
+            0.6111111111111112
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.4642857142857143,
+          "bootstrap_mean": 0.46403968253968264,
+          "ci95": [
+            0.4007936507936508,
+            0.5238095238095238
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.5079365079365079,
+          "bootstrap_mean": 0.5093095238095238,
+          "ci95": [
+            0.4523809523809524,
+            0.5674603174603174
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      },
+      "k=4": {
+        "uniform_random_at_k": {
+          "mean": 0.6848454275939142,
+          "bootstrap_mean": 0.6837672610745312,
+          "ci95": [
+            0.6452376580452232,
+            0.7241372441595771
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "random"
+        },
+        "shortest_plus_smallest_at_k": {
+          "mean": 0.6468253968253969,
+          "bootstrap_mean": 0.6456230158730158,
+          "ci95": [
+            0.587202380952381,
+            0.7023809523809523
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "uses_total_steps": true,
+          "selector_family": "step-using"
+        },
+        "arm0a_patch_size_at_k": {
+          "mean": 0.6309523809523809,
+          "bootstrap_mean": 0.633170634920635,
+          "ci95": [
+            0.5792658730158731,
+            0.6944444444444444
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm1_tfidf_astcfg_at_k": {
+          "mean": 0.6825396825396826,
+          "bootstrap_mean": 0.6829563492063493,
+          "ci95": [
+            0.623015873015873,
+            0.7420634920634921
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "arm2_cosine_knn15_at_k": {
+          "mean": 0.6150793650793651,
+          "bootstrap_mean": 0.6150476190476191,
+          "ci95": [
+            0.5555555555555556,
+            0.6706349206349206
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        },
+        "smallest_patch_at_k": {
+          "mean": 0.626984126984127,
+          "bootstrap_mean": 0.6287857142857143,
+          "ci95": [
+            0.5714285714285714,
+            0.6865079365079365
+          ],
+          "n_tasks": 252,
+          "n_boot": 1000,
+          "selector_family": "patch-only"
+        }
+      }
+    }
+  },
+  "notes": {
+    "arm2_nebius_bm25": "Nebius Arm 2 primary score is cosine TF-IDF k-NN (k=15). BM25 k-NN was run on Harbor zero-shot splits; Nebius BM25 was not fully rescored because cosine is the reported Arm 2 floor.",
+    "best_of_k_primary": "Primary powered Best-of-k is reported on the 252 qualifying nebius_test tasks; all-task Best-of-k is retained as a secondary table.",
+    "test_repo_count": "nebius_test uses 36 repos because 15-25 repos cannot hold 250 both-label multi-attempt instances."
+  }
+}

@@ -1,9 +1,5 @@
-# Archive (Historical Research Provenance)
+# Historical records
 
-This directory preserves superseded drafts and early exploratory scripts for transparency and research provenance. Canonical **v1.0** artifacts live at the repository root and under `paper/`, `experiments/`, `results/`, `figures/`, and `notebooks/`.
-
-- `root/` — Earlier `README.md` snapshots (`m5b`, `v1_firstperson`, `v2_pre_demo`, `v3_m6b`) and `requirements_m5b_archive.txt`.
-- `paper/` — `build_v2_paper.py` (v2.0 DOCX/PDF build script; earlier drafts removed).
-- `experiments/` — Exploratory Milestone 7A prototypes superseded by canonical scripts in [`../experiments/`](../experiments/):
-  - `exp11a_honest_value_gate.py`, `exp11a_honest_v2.py`, `exp11a_clean_ablation.py` (superseded by `exp11a_final.py`)
-  - `exp11b_wild_repo_media_utilities.py`, `exp11c_swebench_wild_audit.py` (superseded by `exp11d`–`exp11g`)
+- [Software-JEPA v2.0](v2.0-exploratory/README.md) preserves the complete tracked tree from commit 13b060f68614ef11f50cac7b70dce3863895ead1. Run the original commands from that directory. [DOI](https://doi.org/10.5281/zenodo.25674632)
+- [Trajectory diagnostics](exp15_diagnostics/README.md) preserves earlier experiment 15 runs and optional GPU tests.
+- [Research history](../docs/research_history.md) explains the separation.

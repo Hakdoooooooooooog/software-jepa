@@ -1,4 +1,4 @@
-name: Verify v2.0 Artifacts
+name: Verify Trajectory-JEPA and archived Software-JEPA
 
 on:
   push:
@@ -22,9 +22,15 @@ jobs:
           pip install matplotlib numpy python-docx pytest pillow
 
       - name: Run full zero-cheat, style, SHA256, and JSON consistency suite
-        run: pytest -v tests/
+        run: python -m pytest -v
 
-      - name: Regenerate v1.0 and v2.0 publication figures from verified JSON logs
+      - name: Regenerate v1.0, v2.0, and v3.0 publication figures from verified JSON logs
         run: |
+          cd archive/v2.0-exploratory
           python scripts/plot_paper_figures.py --results-dir results --out-dir figures
           python scripts/plot_v2_figures.py --results-dir results --out-dir figures
+          cd ../..
+          python scripts/audit_trajectory.py
+          git diff --exit-code -- results/trajectory_audit.json
+          python scripts/plot_exp15_figures.py --results-dir results --out-dir figures --archive-dir archive/exp15_diagnostics
+          python scripts/plot_exp15c_figures.py --results-dir results --out-dir figures
