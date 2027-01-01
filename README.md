@@ -6,6 +6,12 @@ Adding a learned summary of the first 8, 12 or 16 actions to frozen Qwen feature
 
 [Research paper](paper/arxiv/trajectory_jepa_paper.pdf) ? [Two-page brief](paper/arxiv/trajectory_jepa_executive_brief.pdf) ? [Results](results/README.md) ? [Reproduce the study](REPRODUCIBILITY.md)
 
+## Mission and vision
+
+**Our mission** is to test whether learning from a coding agent's early actions and their observed outcomes helps predict issue resolution. We compare against simpler methods and report where the gains hold up across agents and repositories.
+
+**Our vision** is to help developers choose which attempts to continue when a coding agent tries several ways to solve an issue. We want those decisions to save time and compute without reducing the number of issues resolved, even on unfamiliar agents and repositories.
+
 ## What the model adds
 
 A 1.41M-parameter GRU learns from unlabeled transitions on 46,481 training trajectories. The full corpus contains 81,636 trajectories. A linear probe predicts resolution using the frozen representation and the same inputs available to the raw Qwen baseline. The two Harbor agents share 50 tasks from two held-out repositories.
