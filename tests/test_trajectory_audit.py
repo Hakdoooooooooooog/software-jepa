@@ -120,3 +120,22 @@ def test_paired_replay_matches_original_and_paper():
     assert counts == {"nebius_test": 9, "harbor_test_4b": 2, "harbor_test_9b": 3}
     tex = (ROOT / "paper/arxiv/main.tex").read_text(encoding="utf8")
     assert "14/27 settings" in tex and "All six full-label Harbor intervals include zero" in tex
+
+
+def test_v3_manifest_and_architecture():
+    files = json.loads((ROOT / "results/v3.0.0-artifacts.json").read_text())["files"]
+    assert len(files) == 83
+    assert all(re.fullmatch("[0-9a-f]{64}", h) for h in files.values())
+    assert sum(k.endswith(".npy") for k in files) == 42
+    assert sum("paired_recovery_v3/" in k and k.endswith(".npz") for k in files) == 27
+    for name in ("paired.json", "comparison.json"):
+        data = (ROOT / "results/replay" / name).read_bytes().replace(b"\r\n", b"\n")
+        assert files["outputs/paired_recovery_v3/" + name] == hashlib.sha256(data).hexdigest()
+    replay = json.loads((ROOT / "results/exp15_step2c_early_abort_results.json").read_text())
+    for name, prefix in replay["execution"]["checkpoint_sha16"].items():
+        assert files["outputs/frozen_probe/" + name].startswith(prefix)
+    tex = (ROOT / "paper/arxiv/main.tex").read_text()
+    for phrase in ("two-layer causal GRU", "192 hidden units", "64-dimensional code",
+                   "MLP with GELU", "observed consequences", "two-step training loss"):
+        assert phrase in tex
+    assert "single-layer causal GRU" not in tex and "bilinear inverse" not in tex

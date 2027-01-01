@@ -191,6 +191,26 @@ def replay_summary(d):
             "All six full-label Harbor intervals include zero.")
 
 
+ARCHITECTURE = (
+    "A two-layer causal GRU with 192 hidden units per layer processes each step with the issue context. "
+    "An unnormalized projector maps its output to a 128-dimensional state. A separate encoder maps "
+    "each step embedding to a 64-dimensional code. The inverse dynamics module (IDM) is a two-layer "
+    "MLP with GELU that maps consecutive states to a predicted step code."
+)
+OBJECTIVE = (
+    "The first two terms measure mean squared error at one and two steps. Symmetric InfoNCE "
+    "matches the IDM prediction to the next step code using normalized dot products within each batch. "
+    "R sums normalized SIGReg penalties on states and state differences, plus half the step-code penalty "
+    "and half the SADL loss. The full model has 1,414,114 parameters and uses no EMA target encoder."
+)
+CAVEAT = (
+    "The step code combines the action with observed consequences, including tool output and test signals. "
+    "The next state already incorporates that same step. Retrieval can therefore exploit shared information "
+    "and does not establish that the model can predict the effect of a proposed action before execution. "
+    "The success probe uses only completed steps through the scoring horizon."
+)
+
+
 def abstract(d):
     return (
         "Can the first few actions of a coding agent predict whether it will resolve an issue? "
@@ -454,14 +474,16 @@ Let a coding-agent episode consist of action turns $1, \dots, T$. At monitoring 
 Four columns are strictly barred from every feature matrix and standardizer: \texttt{{n\_stored\_steps}}, \texttt{{prefix\_len}}, \texttt{{total\_steps}}, and \texttt{{valid\_patch}}. All feature standardization uses \texttt{{nebius\_train}} statistics only. The outcome variable \texttt{{total\_steps}} is accessed exclusively post hoc inside \texttt{{exp15c}} step-savings accounting.
 
 \subsection{{EMA-Free Causal GRU-JEPA Architecture and Training Objective}}
-A single-layer causal GRU maps projected step embeddings and issue context to hidden states $h_\tau \in \mathbb{{R}}^{{256}}$, followed by an unnormalized MLP projector $g_\theta$ (zero \texttt{{LayerNorm}} on latent outputs) yielding latent state $z_\tau = g_\theta(h_\tau) \in \mathbb{{R}}^{{128}}$ \citep{{lecun2022ami,sun2026sadl}}. An action encoder maps step transitions to $a_\tau \in \mathbb{{R}}^{{128}}$. A residual latent predictor predicts the next latent state $\hat{{z}}_{{\tau+1}} = z_\tau + f_\psi(z_\tau, a_\tau)$, while a bilinear inverse-dynamics module (IDM) scores latent transitions against candidate actions across the batch.
+{ARCHITECTURE}
 
-The total pretraining objective combines next-state prediction, symmetric InfoNCE inverse-dynamics action retrieval, and isotropic Gaussian regularization via normalized Epps-Pulley SIGReg \citep{{balestriero2025lejepa}}:
+The residual predictor adds a learned increment to the current latent state. The first prediction uses the current step code. The second uses the predicted state and the observed next step code. This is a two-step training loss with observed inputs, not an autonomous rollout. With detached prediction targets, the pretraining objective is
 \begin{{equation}}
-\mathcal{{L}}_{{\mathrm{{total}}}} = \mathcal{{L}}_{{\mathrm{{pred}}}}(\hat{{z}}_{{\tau+1}}, z_{{\tau+1}}) + \lambda_{{\mathrm{{IDM}}}}\,\mathcal{{L}}_{{\mathrm{{InfoNCE}}}}(z_\tau, z_{{\tau+1}}, a_\tau) + \lambda_{{\mathrm{{SIG}}}}\,\mathcal{{L}}_{{\mathrm{{SIGReg}}}}(Z) + \lambda_{{\mathrm{{SADL}}}}\,\mathcal{{L}}_{{\mathrm{{SADL}}}}(Z),
+\mathcal{{L}} = L_{{1}} + 0.5 L_{{2}} + 0.5 L_{{\mathrm{{IDM}}}} + R.
 \label{{eq:total}}
 \end{{equation}}
-where $\mathcal{{L}}_{{\mathrm{{InfoNCE}}}}$ operates symmetrically over batch-diagonal positive pairs $(z_\tau, z_{{\tau+1}}, a_\tau)$ against $B-1$ in-batch negatives (eliminating the mean-action collapse observed under MSE IDM regression), and $\mathcal{{L}}_{{\mathrm{{SIGReg}}}}$ applies Epps-Pulley characteristic-function testing across random unit projections with variance scaling to prevent dimensional collapse \citep{{balestriero2025lejepa,sun2026sadl}}. No exponential moving average (EMA) target encoder is used. The complete encoder, predictor, action encoder, and IDM total exactly 1,414,114 trainable parameters.
+{OBJECTIVE} \citep{{balestriero2025lejepa,sun2026sadl}}
+
+\textbf{{Interpretation of retrieval.}} {CAVEAT}
 
 \subsection{{Frozen Linear Probing and Hybrid Fusion}}
 Pretraining runs strictly on unlabeled \texttt{{nebius\_train}} transitions for 12 epochs per seed (no resolution labels). After pretraining, encoder weights are frozen and evaluated with GPU L2-regularized logistic regression tuned solely on \texttt{{nebius\_val}} over a 12-point grid $C \in [10^{{-6}}, 10]$. Three latent summary representations are probed:
@@ -522,7 +544,7 @@ The study compares six methods using prefix information: (1) Step 2A non-neural 
 
 \section{{Early success prediction across agents}}
 \subsection{{Dynamics Rescue vs.\ Collapsed MSE and Random Encoders}}
-Replacing MSE inverse-dynamics regression with symmetric InfoNCE IDM and normalized Epps-Pulley SIGReg improves held-out retrieval. On \texttt{{nebius\_val}} (256 trajectories, 2,994 transitions), top-1 IDM action retrieval jumps from {d['v1_idm']:.4f} (v1 MSE collapse) and {rg['idm_retrieval']['mean']:.4f} (untrained GRU, {rg['ratio_vs_random']['mean']:.2f}$\times$ random) to \textbf{{{pr['idm_retrieval']['mean']:.4f}}} ({pr['ratio_vs_random']['mean']:.1f}$\times$ random baseline {pr['random_baseline']['mean']:.4f}). Effective ranks confirm rich, non-collapsed geometry across all four subspaces: $\mathrm{{er}}_H = {pr['er_H']['mean']:.2f}$, $\mathrm{{er}}_Z = {pr['er_Z']['mean']:.2f}$, $\mathrm{{er}}_R = {pr['er_R']['mean']:.2f}$, and $\mathrm{{er}}_A = {pr['er_A']['mean']:.2f}$.
+Replacing MSE inverse-dynamics regression with symmetric InfoNCE IDM and normalized Epps-Pulley SIGReg improves held-out retrieval. On \texttt{{nebius\_val}} (256 trajectories, 2,994 transitions), top-1 IDM step-code retrieval jumps from {d['v1_idm']:.4f} (v1 MSE collapse) and {rg['idm_retrieval']['mean']:.4f} (untrained GRU, {rg['ratio_vs_random']['mean']:.2f}$\times$ random) to \textbf{{{pr['idm_retrieval']['mean']:.4f}}} ({pr['ratio_vs_random']['mean']:.1f}$\times$ random baseline {pr['random_baseline']['mean']:.4f}). Effective ranks confirm rich, non-collapsed geometry across all four subspaces: $\mathrm{{er}}_H = {pr['er_H']['mean']:.2f}$, $\mathrm{{er}}_Z = {pr['er_Z']['mean']:.2f}$, $\mathrm{{er}}_R = {pr['er_R']['mean']:.2f}$, and $\mathrm{{er}}_A = {pr['er_A']['mean']:.2f}$.
 
 \subsection{{Headline 100\% Budget Monitoring and Cross-Agent Transfer}}
 Table 2 compares Hybrid directly with raw Qwen. At step 16 the respective AUROCs are 0.7152 versus 0.7038 on Nebius, 0.7310 versus 0.7237 on Harbor 4B and 0.6719 versus 0.6635 on Harbor 9B. The corresponding gains are 1.14, 0.72 and 0.84 AUROC points, with sample standard deviations across seeds of 0.38, 0.27 and 0.64 points. The separate five-point threshold over classical features is reached in 6/6 Harbor comparisons and none on Nebius. Raw Qwen already meets five of the six Harbor targets.
@@ -888,9 +910,11 @@ code {{ font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1
 <p>Four columns are strictly excluded from all feature matrices and standardizers: <code>n_stored_steps</code>, <code>prefix_len</code>, <code>total_steps</code>, and <code>valid_patch</code>. Standardization fits exclusively on <code>nebius_train</code>. Post-hoc evaluation of <code>total_steps</code> occurs strictly inside <code>exp15c</code> step-savings accounting and never enters any encoder or linear head.</p>
 
 <h3>2.2 EMA-Free Causal GRU-JEPA and Training Objective</h3>
-<p>A single-layer causal GRU maps projected step embeddings and issue context to hidden states h<sub>&tau;</sub> &isin; &#8477;<sup>256</sup>. An unnormalized MLP projector (zero <code>LayerNorm</code> on latent outputs) maps h<sub>&tau;</sub> to z<sub>&tau;</sub> &isin; &#8477;<sup>128</sup> (LeCun, 2022; Sun et al., 2026). An action encoder maps step transitions to a<sub>&tau;</sub> &isin; &#8477;<sup>128</sup>, a residual predictor estimates z&#770;<sub>&tau;+1</sub> = z<sub>&tau;</sub> + f<sub>&psi;</sub>(z<sub>&tau;</sub>, a<sub>&tau;</sub>), and a bilinear inverse-dynamics module (IDM) scores latent transitions against batch actions:</p>
-<div class="eq"><span class="num">(1)</span>L<sub>total</sub> = L<sub>pred</sub>(z&#770;<sub>&tau;+1</sub>, z<sub>&tau;+1</sub>) + &lambda;<sub>IDM</sub> L<sub>InfoNCE</sub>(z<sub>&tau;</sub>, z<sub>&tau;+1</sub>, a<sub>&tau;</sub>) + &lambda;<sub>SIG</sub> L<sub>SIGReg</sub>(Z) + &lambda;<sub>SADL</sub> L<sub>SADL</sub>(Z)</div>
-<p>Symmetric InfoNCE replaces MSE IDM regression to eliminate mean-action collapse, while Epps-Pulley SIGReg regularizes random unit projections toward isotropic Gaussians (Balestriero &amp; LeCun, 2025). No EMA target encoder is used. The full module totals exactly 1,414,114 trainable parameters.</p>
+<p>{ARCHITECTURE}</p>
+<p>The residual predictor adds a learned increment to the current latent state. The first prediction uses the current step code. The second uses the predicted state and the observed next step code. This two-step loss uses observed inputs and detached prediction targets.</p>
+<div class="eq"><span class="num">(1)</span>L = L<sub>1</sub> + 0.5 L<sub>2</sub> + 0.5 L<sub>IDM</sub> + R</div>
+<p>{OBJECTIVE}</p>
+<p><b>Interpretation of retrieval.</b> {CAVEAT}</p>
 
 <h3>2.3 Frozen Linear Probing and Hybrid Fusion</h3>
 <p>Pretraining uses unlabeled <code>nebius_train</code> transitions for 12 epochs per seed. Encoder weights are then frozen and scored with GPU L2-regularized logistic regression tuned exclusively on <code>nebius_val</code> across a 12-point grid C &isin; [10<sup>&minus;6</sup>, 10]. Three probe geometries are compared: pure 128d <b>z<sub>last</sub></b> (zero counters, zero pooling), 387d <b>Frozen JEPA</b> ([z<sub>t</sub>, z&#772;<sub>1:t</sub>, z<sub>t</sub>&minus;z<sub>1</sub>, n<sub>num</sub>], a 12&times; compression versus 4,611d raw features), and 4,995d <b>Hybrid Fusion</b> (384d frozen JEPA summary concatenated with raw step/issue embeddings and 3 prefix scalars).</p>
@@ -921,7 +945,7 @@ code {{ font-family: "Courier New", monospace; font-size: 8.4pt; background: #f1
 
 <h2>4. Early success prediction across agents</h2>
 <h3>4.1 Representation Dynamics Rescue</h3>
-<p>Replacing MSE inverse-dynamics regression with symmetric InfoNCE IDM and normalized Epps-Pulley SIGReg improves held-out retrieval. On <code>nebius_val</code> (256 trajectories, 2,994 transitions), top-1 IDM action retrieval climbs from {d['v1_idm']:.4f} (v1 MSE collapse) and {rg['idm_retrieval']['mean']:.4f} (Random GRU, {rg['ratio_vs_random']['mean']:.2f}&times; random) to <b>{pr['idm_retrieval']['mean']:.4f}</b> (<b>{pr['ratio_vs_random']['mean']:.1f}&times;</b> random baseline {pr['random_baseline']['mean']:.4f}). Effective ranks stay healthy across all four spaces: er<sub>H</sub> = {pr['er_H']['mean']:.2f}, er<sub>Z</sub> = {pr['er_Z']['mean']:.2f}, er<sub>R</sub> = {pr['er_R']['mean']:.2f}, and er<sub>A</sub> = {pr['er_A']['mean']:.2f}.</p>
+<p>Replacing MSE inverse-dynamics regression with symmetric InfoNCE IDM and normalized Epps-Pulley SIGReg improves held-out retrieval. On <code>nebius_val</code> (256 trajectories, 2,994 transitions), top-1 IDM step-code retrieval climbs from {d['v1_idm']:.4f} (v1 MSE collapse) and {rg['idm_retrieval']['mean']:.4f} (Random GRU, {rg['ratio_vs_random']['mean']:.2f}&times; random) to <b>{pr['idm_retrieval']['mean']:.4f}</b> (<b>{pr['ratio_vs_random']['mean']:.1f}&times;</b> random baseline {pr['random_baseline']['mean']:.4f}). Effective ranks stay healthy across all four spaces: er<sub>H</sub> = {pr['er_H']['mean']:.2f}, er<sub>Z</sub> = {pr['er_Z']['mean']:.2f}, er<sub>R</sub> = {pr['er_R']['mean']:.2f}, and er<sub>A</sub> = {pr['er_A']['mean']:.2f}.</p>
 
 <h3>4.2 Headline 100% Budget Monitoring and cross-agent transfer</h3>
 <p>Table 2 compares Hybrid directly with raw Qwen. At step 16 the respective AUROCs are 0.7152 versus 0.7038 on Nebius, 0.7310 versus 0.7237 on Harbor 4B and 0.6719 versus 0.6635 on Harbor 9B. The corresponding gains are 1.14, 0.72 and 0.84 AUROC points, with sample standard deviations across seeds of 0.38, 0.27 and 0.64 points. The separate five-point threshold over classical features is reached in 6/6 Harbor comparisons and none on Nebius. Raw Qwen already meets five of the six Harbor targets.</p>
@@ -1063,8 +1087,10 @@ li {{ margin-bottom: 2.2pt; }}
 
 <p><b>Finding.</b> Adding trajectory features improved mean success ranking over raw Qwen in every tested setting. At step 16, both methods resolved the same fraction of Harbor tasks when eight attempts continued.</p>
 
+<p><b>Model.</b> {ARCHITECTURE}</p>
+<p><b>Scope.</b> {CAVEAT}</p>
 <div class="kpis">
-<div class="kpi"><div class="v">{pr['idm_retrieval']['mean']:.4f}</div><div class="l">IDM Retrieval ({pr['ratio_vs_random']['mean']:.1f}&times; rnd)</div></div>
+<div class="kpi"><div class="v">{pr['idm_retrieval']['mean']:.4f}</div><div class="l">Step-code retrieval ({pr['ratio_vs_random']['mean']:.1f}&times; rnd)</div></div>
 <div class="kpi"><div class="v">6 / 6</div><div class="l">Harbor targets met</div></div>
 <div class="kpi"><div class="v">27 / 27</div><div class="l">Positive mean differences</div></div>
 <div class="kpi"><div class="v">{lat['jepa_387_gpu_batched_ms_per_traj']:.3f} ms</div><div class="l">GRU + 387d probe, cached inputs</div></div>

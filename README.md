@@ -26,6 +26,8 @@ In offline replay, continuing eight attempts per eligible task gave **identical 
 
 The study counts recorded actions. Live tokens, GPU cost and elapsed time remain unmeasured.
 
+[v3.0.0 external artifact manifest](results/v3.0.0-artifacts.json) ? [Verification and recovery](REPRODUCIBILITY.md#recovering-the-v300-baseline)
+
 ## Research record
 
 Darenz Jasper Hicap ? [ORCID](https://orcid.org/0009-0000-6481-8205) ? [Citation](CITATION.cff) ? MIT

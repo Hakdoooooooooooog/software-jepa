@@ -23,6 +23,19 @@ The [paired replay](results/replay/paired.json) refit the linear probes using th
 
 Each setting uses 1,000 draws with RNG seed 1503. Task IDs are resampled with replacement, preserving all attempts and sharing each draw across both methods and all three seeds. The statistic is the mean of the three within-seed AUROC differences. The bounds are the 2.5th and 97.5th percentiles. Percentiles describe test-task uncertainty conditional on the fitted models. The 27 intervals are pointwise and share examples.
 
+## Recovering the v3.0.0 baseline
+
+The [external manifest](results/v3.0.0-artifacts.json) records 83 SHA256 hashes relative to MyDrive/exp15_step2_pack. Git stores the hashes and aggregate measurements. The underlying data, weights and predictions require separate Drive access. Preserve a copy before running any scripts that write to the pack.
+
+1. Mount Drive and run the following from the tagged checkout with Python 3.11 or later. Verify files before loading checkpoints. For a missing file, restore it from a verified backup and rerun the check.
+2. For statistical replay alone, copy outputs/paired_recovery_v3 to a new working directory and use the [scores-only command](experiments/08_exp15_neural_world_model/README.md). It uses all 27 prediction files without a GPU.
+3. For a probe rerun, extract the verified ZIP into a fresh pack directory. Copy outputs/cache_backup and outputs/frozen_probe to separate local cache and checkpoint directories. Use the tagged scripts in the experiment guide and a fresh output directory. The ZIP predates the replay scripts.
+4. If the full step array is lost, the 42 verified arrays under outputs/step_shards_25000 contain the deduplicated vectors in extractor order. In an isolated copy of the pack, restore the other four arrays and metadata, then use the saved regenerate_verified.py on Colab with the mounted pack at its documented root. Preserve the accompanying shard checksum sidecars or recreate each from the verified manifest as the 64-character digest in a file named after the shard with .sha256 appended. The recovery script uses 25,000-item shards. Verify the rebuilt cache against the manifest before treating it as identical.
+
+~~~bash
+python scripts/verify_v3_artifacts.py /content/drive/MyDrive/exp15_step2_pack
+~~~
+
 ## SHA256 with LF line endings
 
 - archive/exp15_diagnostics/exp15_step2b_pivot_taskb_results.json  `e2b4ba22ab12dcd4bc865ffbbc22d6ebf5ea3485d15a2b2fad3b24461ec36478`
