@@ -1,0 +1,15 @@
+{
+  "algorithm": "sha256",
+  "milestone": "exp16-diagnostics",
+  "root": "MyDrive/exp15_step2_pack/exp16_raw_outputs",
+  "files": {
+    "exp16a_within_task_results.json": {
+      "bytes": 1773671,
+      "sha256": "0b2fc1a1d616465fe570040f69f4ae1b00706ee03ba40dd664fa0db05af4a48c"
+    },
+    "exp16b_behavioral_features_results.json": {
+      "bytes": 7913627,
+      "sha256": "a5986e9513f01454d798e5a7ac2ac014cc2cabda899ef0a37037333941d2f33b"
+    }
+  }
+}
